@@ -88,6 +88,7 @@ work folder, then run:
 python3 prep.py                          # gathers the photos into BOOK_WORK/img/
 python3 build.py print.pdf print         # 8.5x11 with bleed
 python3 build.py screen.pdf screen       # 8.5x11, no bleed
+python3 check_pdf.py screen.pdf          # fonts distinct and embedded, text layer readable
 ```
 
 [`book/photo-picks.csv`](book/photo-picks.csv) sets which photos each visit shows, and
@@ -95,6 +96,9 @@ python3 build.py screen.pdf screen       # 8.5x11, no bleed
 [`book/build/stories.json`](book/build/stories.json) holds the introduction, section and series text.
 `picks.json` is the photo choice the v1–v3 builds started from.
 Fonts: Literata and Figtree, SIL Open Font License 1.1 (license texts in `book/build/fonts/`).
+The seven cuts carry their own internal names (Literata-Text, Literata-TextBold, Literata-Display, Figtree-Book,
+Figtree-SemiBold and so on). Through v5 several shared one name, so ReportLab embedded only three of them and set
+body text, bold and display type all in the same cut.
 
 ## License
 
