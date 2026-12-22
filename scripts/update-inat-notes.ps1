@@ -15,7 +15,7 @@
 # The script reads it from the clipboard, then clears the clipboard. It is never saved, and expires after 24 hours.
 param(
     [ValidateSet('Pull','Preview','Apply','Undo')][string]$Step = 'Pull',
-    [string[]]$Obs = @('403371636','403973288','403397836','403980005','403981218','403983794','417311126','419429111'),
+    [string[]]$Obs = @('403371636','403973288','403397836','403980005','403981218','403983794','417311126','419429111','421266314'),
     [string[]]$Book = @(   # the book's visits: notes only, to copy their link format
     '404201726','404201388','407926539','413378217','413400285','413400017','412858244','413245827',
     '404568078','406258913','405318852','405319324','406190268','406652375','411205118','411412958',
