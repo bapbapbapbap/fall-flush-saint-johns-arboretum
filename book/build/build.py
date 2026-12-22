@@ -21,6 +21,7 @@ STATE_DEFAULTS['fontName']='Body'   # QR drawings would otherwise reference an u
 from reportlab.graphics import renderPDF
 from PIL import Image, ImageOps, ImageDraw
 from datetime import date
+from urllib.parse import unquote
 
 HERE=os.path.dirname(os.path.abspath(__file__))
 BK=os.environ.get('BOOK_WORK',HERE); P=os.environ.get('PORTFOLIO',os.path.expanduser('~/mnt/timeseries porfolio'))
@@ -46,7 +47,7 @@ JOURNAL='https://www.inaturalist.org/journal/ieatfrogsandbugsanddirt/140603-fall
 REPO='github.com/bapbapbapbap/fall-flush-saint-johns-arboretum'
 
 # ---------- data ----------
-h=open(f'{P}/index.html',encoding='utf-8').read(); body=h.split('const O =')[1].split('const S =')[0]
+h=open(f'{HERE}/../../index.html',encoding='utf-8').read(); body=h.split('const O =')[1].split('const S =')[0]
 O={}
 for m in re.finditer(r'(\d+):\[(.*?)\]\],?\n',body): O[int(m.group(1))]=json.loads('['+m.group(2)+']]')
 s_js=open(f'{HERE}/S.js',encoding='utf-8').read(); s_js=s_js[s_js.index('['):s_js.rindex(']')+1]
@@ -61,30 +62,18 @@ for r in csv.DictReader(open(f'{HERE}/../photo-picks.csv')):
 STORY=json.load(open(f'{HERE}/stories.json',encoding='utf-8'))
 GRADES=json.load(open(f'{HERE}/grades.json',encoding='utf-8')); RG=set(GRADES['research'])
 BLIPS={k:v for k,v in json.load(open(f'{HERE}/blips.json',encoding='utf-8')).items() if not k.startswith('_')}
-FIX=[("Appologies","Apologies"),("Scot's pine","Scots pine")]
-def note_of(oid):
-    t=O[oid][3]
-    for a,b in FIX: t=t.replace(a,b)
-    return t.strip()
+NOTES={int(k):v for k,v in json.load(open(f'{HERE}/notes.json',encoding='utf-8')).items() if k.isdigit()}   # cross-links, from sync-notes.py
+def note_of(oid): return O[oid][3].strip()
 def esc(t): return t.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;')
 def ital(t): return re.sub(r'\*(.+?)\*',r'<i>\1</i>',esc(t))
 
-up={r['File'] for r in csv.DictReader(open(f'{P}/commons-upload/upload-log.csv',encoding='utf-8-sig')) if r['Status']=='uploaded'}
-COMMONS={}; SERIESURL={}
-for r in csv.DictReader(open(f'{P}/commons-upload/upload-batch.csv',encoding='utf-8-sig')):
-    if r['File'] in up and r['SeriesPage']:
-        u='https://commons.wikimedia.org/wiki/'+r['SeriesPage'].replace(' ','_'); COMMONS[int(r['Obs'])]=u; SERIESURL[r['Series']]=u
+# every photo's Commons file, and every visit's series gallery, from this repository's photos.csv
 SERIES_ROOT='https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series'
-CFILE={}
-for r in csv.DictReader(open(f'{P}/commons-upload/upload-log.csv',encoding='utf-8-sig')):
-    if r['Status']=='uploaded': CFILE[int(r['File'].split('_')[0])]='commons.wikimedia.org/wiki/File:'+r['Title'].replace(' ','_')
-# a phone photo reused on several iNat photos was uploaded once; manifest.csv lists every iNat photo it covers
-_mf=f'{P}/commons-upload/manifest.csv'
-if os.path.exists(_mf):
-    _byfile={r['File']:r['Title'] for r in csv.DictReader(open(f'{P}/commons-upload/upload-log.csv',encoding='utf-8-sig')) if r['Status']=='uploaded'}
-    for r in csv.DictReader(open(_mf,encoding='utf-8-sig')):
-        if r['File'] in _byfile:
-            for u in r['iNatPhotos'].split(): CFILE.setdefault(int(u.rsplit('/',1)[1]),'commons.wikimedia.org/wiki/File:'+_byfile[r['File']].replace(' ','_'))
+COMMONS={}; SERIESURL={}; CFILE={}
+for r in csv.DictReader(open(f'{HERE}/../../photos.csv',encoding='utf-8-sig')):
+    title=unquote(r['Commons'].split('/File:',1)[1]); u=SERIES_ROOT+'/'+r['Series'].replace(' ','_'); SERIESURL[r['Series']]=u
+    for p in re.findall(r'photos/(\d+)',r['iNatPhoto']): CFILE[int(p)]='commons.wikimedia.org/wiki/File:'+title   # a photo posted twice is one file
+    for o in re.findall(r'observations/(\d+)',r['iNatObservation']): COMMONS.setdefault(int(o),u)
 
 FIG={}
 for g in GROUPS:
@@ -273,7 +262,22 @@ def best(asp,idx,W,H,hero=True):
 ST_T=ParagraphStyle('t',fontName='Disp',fontSize=19,leading=22,textColor=INK)
 ST_S=ParagraphStyle('s',fontName='Ital',fontSize=10,leading=13,textColor=DIM)
 ST_N=ParagraphStyle('n',fontName='Body',fontSize=8.9,leading=12.8,textColor=INK)
+ST_L=ParagraphStyle('l',fontName='Fig',fontSize=7,leading=10.2,textColor=DIM)
 NUMW=1.18*inch
+def links_html(bk,oid):
+    """the visit's links on iNaturalist, under the same labels, as page numbers; a link out of the book goes to iNaturalist"""
+    by={}
+    for lab,o,txt in NOTES.get(oid,{}).get('links',[]): by.setdefault(lab,[]).append((o,txt))
+    out=[]
+    for lab,v in by.items():
+        names={}
+        for o,txt in v:
+            nm=O[o][2] if o in PH_OF else re.sub(r', \d{4}-\d\d-\d\d$','',txt)
+            names.setdefault('' if lab in('Before','After') else nm,[]).append(
+                f'<a href="#o:{o}" color="#9c6d14">p.\u00a0{bk.pm.get(f"o:{o}","00")}</a>' if o in PH_OF else
+                f'<a href="https://www.inaturalist.org/observations/{o}" color="#9c6d14">iNat\u00a0{o}</a>')
+        out.append(f'<font name="FigS">{lab}</font>\u00a0 '+'; '.join((esc(n)+', ' if n else '')+', '.join(p) for n,p in names.items()))
+    return '   ·   '.join(out)
 
 WOW=set(LAYOUT['full_bleed'])
 ONE_PAGE={int(o) for o in LAYOUT.get('one_page',[])}   # visits kept to one page even when the lead photo comes out smaller
@@ -307,6 +311,8 @@ class Visit:
         if nt:
             y-=6; nh='<br/>'.join(esc(x) for x in nt.split('\n'))
             y-=(bk.para(nh,tx,y,tw*0.92,ST_N) if draw else Paragraph(nh,ST_N).wrap(tw*0.92,9999)[1])
+        lk=links_html(bk,v.oid)
+        if lk: y-=5; y-=(bk.para(lk,tx,y,tw*0.92,ST_L) if draw else Paragraph(lk,ST_L).wrap(tw*0.92,9999)[1])
         return max(ytop-y,74)+0.26*inch
 
 def draw_photos(bk,pl,l,ytop,oid):

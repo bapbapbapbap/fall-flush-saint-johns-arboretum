@@ -6,6 +6,7 @@ commons-upload/, phone-originals/, slender fullres/ and inat-2048/ (iNaturalist'
   python3 prep.py"""
 import csv, os, re, json, glob
 from PIL import Image, ImageOps
+Image.MAX_IMAGE_PIXELS = None
 from concurrent.futures import ProcessPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -21,6 +22,9 @@ def index(folder):
         if m: found.setdefault(m.group(1), p)
     return found
 SOURCES = [index(f'{REPO}/photos')] + [index(f'{P}/{d}') for d in ('commons-upload', 'phone-originals', 'slender fullres', 'inat-2048')]
+# a phone photo posted to two observations is one file in photos/, listed with both iNaturalist photos in photos.csv
+SOURCES[0].update({p: f"{REPO}/{r['File']}" for r in csv.DictReader(open(f'{REPO}/photos.csv', encoding='utf-8-sig'))
+                   for p in re.findall(r'photos/(\d+)', r['iNatPhoto'])})
 def source(pid):
     for s in SOURCES:
         if pid in s: return s[pid]

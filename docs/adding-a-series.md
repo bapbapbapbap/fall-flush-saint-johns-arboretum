@@ -62,6 +62,14 @@ In order: `verify-originals.ps1`, `scrub-for-commons.ps1`, `tag-for-commons.ps1`
 - Observations that are not research grade get a genus category only.
 
 ## 3. The book
+The book and iNaturalist carry the same notes and the same cross-links; iNaturalist is the master copy. After any change
+to the notes, pull them (step 1) and run, in `book/build/`:
+
+`python sync-notes.py inat-pull/observations.json`
+
+It copies the notes into `index.html` and the links into `notes.json`; `build.py` prints them under each note, as page
+numbers. Never edit a note in `index.html` by hand.
+
 | File | What to add |
 |---|---|
 | `index.html` | the observations (`O`) and the series (`S`) |

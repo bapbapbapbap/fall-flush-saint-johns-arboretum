@@ -1,0 +1,1375 @@
+{
+ "_comment": "Cross-links between visits, read from the iNaturalist notes by sync-notes.py. Do not edit: change the note on iNaturalist and sync.",
+ "403994561": {
+  "links": [
+   [
+    "After",
+    407834792,
+    "Northern tooth, 2026-10-11"
+   ],
+   [
+    "Same day",
+    403994840,
+    "Artist's bracket, 2026-09-27"
+   ],
+   [
+    "Same site",
+    407931877,
+    "Artist's bracket, 2026-10-11"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Northern_tooth"
+ },
+ "403994840": {
+  "links": [
+   [
+    "After",
+    407931877,
+    "Artist's bracket, 2026-10-11"
+   ],
+   [
+    "Same day",
+    403994561,
+    "Northern tooth, 2026-09-27"
+   ],
+   [
+    "Same site",
+    407834792,
+    "Northern tooth, 2026-10-11"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Northern_tooth"
+ },
+ "403997319": {
+  "links": [],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Genus_Phallus"
+ },
+ "404201388": {
+  "links": [
+   [
+    "After",
+    407926539,
+    "Shaggy scalycap, 2026-10-12"
+   ],
+   [
+    "After",
+    413378217,
+    "Shaggy scalycap, 2026-11-06"
+   ],
+   [
+    "Same day",
+    404201726,
+    "Dyer's polypore, 2026-09-28"
+   ],
+   [
+    "Same site",
+    413400017,
+    "Dyer's polypore, 2026-11-07"
+   ],
+   [
+    "Same site",
+    413400285,
+    "American red squirrel, 2026-11-07"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Shaggy_scalycap"
+ },
+ "404201726": {
+  "links": [
+   [
+    "After",
+    413400017,
+    "Dyer's polypore, 2026-11-07"
+   ],
+   [
+    "Same day",
+    404201388,
+    "Shaggy scalycap, 2026-09-28"
+   ],
+   [
+    "Same site",
+    407926539,
+    "Shaggy scalycap, 2026-10-12"
+   ],
+   [
+    "Same site",
+    413378217,
+    "Shaggy scalycap, 2026-11-06"
+   ],
+   [
+    "Same site",
+    413400285,
+    "American red squirrel, 2026-11-07"
+   ]
+  ],
+  "commons": ""
+ },
+ "404568078": {
+  "links": [
+   [
+    "After",
+    405319324,
+    "Golden pholiota, 2026-10-02"
+   ],
+   [
+    "After",
+    406190268,
+    "Golden pholiota, 2026-10-05"
+   ],
+   [
+    "After",
+    406652375,
+    "Golden pholiota, 2026-10-07"
+   ],
+   [
+    "After",
+    411205118,
+    "Golden pholiota, 2026-10-27"
+   ],
+   [
+    "After",
+    411412958,
+    "Golden pholiota, 2026-10-28"
+   ],
+   [
+    "After",
+    411772058,
+    "Golden pholiota, 2026-10-30"
+   ],
+   [
+    "Host",
+    406258913,
+    "Amur maple, 2026-09-29"
+   ],
+   [
+    "Compare",
+    405318852,
+    "Golden pholiota, different tree, 2026-10-02"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Golden_pholiota"
+ },
+ "406258913": {
+  "links": [
+   [
+    "Hosting",
+    404568078,
+    "Golden pholiota, 2026-09-29"
+   ],
+   [
+    "Hosting",
+    405319324,
+    "Golden pholiota, 2026-10-02"
+   ],
+   [
+    "Hosting",
+    406190268,
+    "Golden pholiota, 2026-10-05"
+   ],
+   [
+    "Hosting",
+    406652375,
+    "Golden pholiota, 2026-10-07"
+   ],
+   [
+    "Hosting",
+    411205118,
+    "Golden pholiota, 2026-10-27"
+   ],
+   [
+    "Hosting",
+    411412958,
+    "Golden pholiota, 2026-10-28"
+   ],
+   [
+    "Hosting",
+    411772058,
+    "Golden pholiota, 2026-10-30"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Golden_pholiota"
+ },
+ "404863558": {
+  "links": [
+   [
+    "After",
+    406441839,
+    "Purple-veiled slippery jack, mature, 2026-10-06"
+   ],
+   [
+    "After",
+    406442095,
+    "Purple-veiled slippery jack, mature, 2026-10-06"
+   ],
+   [
+    "After",
+    406442311,
+    "Purple-veiled slippery jack, young, veil intact, 2026-10-06"
+   ],
+   [
+    "After",
+    406442454,
+    "Purple-veiled slippery jack, mature, 2026-10-06"
+   ],
+   [
+    "Host",
+    406451182,
+    "Scots pine, 2026-10-06"
+   ],
+   [
+    "Host",
+    406671093,
+    "Scots pine, 2026-10-07"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Purple-veiled_slippery_jack"
+ },
+ "404863900": {
+  "links": [
+   [
+    "After",
+    406439107,
+    "Coral tooth, 2026-10-06"
+   ],
+   [
+    "After",
+    407929200,
+    "Coral tooth, 2026-10-11"
+   ],
+   [
+    "Same day",
+    404864120,
+    "Bear's head tooth, 2026-09-30"
+   ],
+   [
+    "Same site",
+    406439825,
+    "Bear's head tooth, 2026-10-06"
+   ],
+   [
+    "Same site",
+    407930375,
+    "Bear's head tooth, 2026-10-11"
+   ],
+   [
+    "Compare",
+    404000011,
+    "Coral tooth, 2026-09-27"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Coral_tooth"
+ },
+ "404864120": {
+  "links": [
+   [
+    "After",
+    406439825,
+    "Bear's head tooth, 2026-10-06"
+   ],
+   [
+    "After",
+    407930375,
+    "Bear's head tooth, 2026-10-11"
+   ],
+   [
+    "Same day",
+    404863900,
+    "Coral tooth, 2026-09-30"
+   ],
+   [
+    "Same site",
+    406439107,
+    "Coral tooth, 2026-10-06"
+   ],
+   [
+    "Same site",
+    407929200,
+    "Coral tooth, 2026-10-11"
+   ],
+   [
+    "Compare",
+    404000011,
+    "Coral tooth, 2026-09-27"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Bear's_head_tooth"
+ },
+ "405318852": {
+  "links": [
+   [
+    "Compare",
+    404568078,
+    "Golden pholiota, 2026-09-29"
+   ],
+   [
+    "Compare",
+    405319324,
+    "Golden pholiota, 2026-10-02"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Golden_pholiota"
+ },
+ "405319324": {
+  "links": [
+   [
+    "Before",
+    404568078,
+    "Golden pholiota, 2026-09-29"
+   ],
+   [
+    "After",
+    406190268,
+    "Golden pholiota, 2026-10-05"
+   ],
+   [
+    "After",
+    406652375,
+    "Golden pholiota, 2026-10-07"
+   ],
+   [
+    "After",
+    411205118,
+    "Golden pholiota, 2026-10-27"
+   ],
+   [
+    "After",
+    411412958,
+    "Golden pholiota, 2026-10-28"
+   ],
+   [
+    "After",
+    411772058,
+    "Golden pholiota, 2026-10-30"
+   ],
+   [
+    "Host",
+    406258913,
+    "Amur maple, 2026-09-29"
+   ],
+   [
+    "Compare",
+    405318852,
+    "Golden pholiota, different tree, 2026-10-02"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Golden_pholiota"
+ },
+ "405789023": {
+  "links": [
+   [
+    "Host",
+    410012355,
+    "Northern red oak, 2026-10-04"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Human"
+ },
+ "406190268": {
+  "links": [
+   [
+    "Before",
+    404568078,
+    "Golden pholiota, 2026-09-29"
+   ],
+   [
+    "Before",
+    405319324,
+    "Golden pholiota, 2026-10-02"
+   ],
+   [
+    "After",
+    406652375,
+    "Golden pholiota, 2026-10-07"
+   ],
+   [
+    "After",
+    411205118,
+    "Golden pholiota, 2026-10-27"
+   ],
+   [
+    "After",
+    411412958,
+    "Golden pholiota, 2026-10-28"
+   ],
+   [
+    "After",
+    411772058,
+    "Golden pholiota, 2026-10-30"
+   ],
+   [
+    "Host",
+    406258913,
+    "Amur maple, 2026-09-29"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Golden_pholiota"
+ },
+ "406200623": {
+  "links": [],
+  "commons": ""
+ },
+ "406439107": {
+  "links": [
+   [
+    "Before",
+    404863900,
+    "Coral tooth, 2026-09-30"
+   ],
+   [
+    "After",
+    407929200,
+    "Coral tooth, 2026-10-11"
+   ],
+   [
+    "Same day",
+    406439825,
+    "Bear's head tooth, 2026-10-06"
+   ],
+   [
+    "Same site",
+    404864120,
+    "Bear's head tooth, 2026-09-30"
+   ],
+   [
+    "Same site",
+    407930375,
+    "Bear's head tooth, 2026-10-11"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Coral_tooth"
+ },
+ "406439825": {
+  "links": [
+   [
+    "Before",
+    404864120,
+    "Bear's head tooth, 2026-09-30"
+   ],
+   [
+    "After",
+    407930375,
+    "Bear's head tooth, 2026-10-11"
+   ],
+   [
+    "Same day",
+    406439107,
+    "Coral tooth, 2026-10-06"
+   ],
+   [
+    "Same site",
+    404863900,
+    "Coral tooth, 2026-09-30"
+   ],
+   [
+    "Same site",
+    407929200,
+    "Coral tooth, 2026-10-11"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Bear's_head_tooth"
+ },
+ "406441839": {
+  "links": [
+   [
+    "Before",
+    404863558,
+    "Purple-veiled slippery jack, young buttons, 2026-09-30"
+   ],
+   [
+    "Same day",
+    406442095,
+    "Purple-veiled slippery jack, mature, 2026-10-06"
+   ],
+   [
+    "Same day",
+    406442311,
+    "Purple-veiled slippery jack, young, veil intact, 2026-10-06"
+   ],
+   [
+    "Same day",
+    406442454,
+    "Purple-veiled slippery jack, mature, 2026-10-06"
+   ],
+   [
+    "Host",
+    406451182,
+    "Scots pine, 2026-10-06"
+   ],
+   [
+    "Host",
+    406671093,
+    "Scots pine, 2026-10-07"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Purple-veiled_slippery_jack"
+ },
+ "406442095": {
+  "links": [
+   [
+    "Before",
+    404863558,
+    "Purple-veiled slippery jack, young buttons, 2026-09-30"
+   ],
+   [
+    "Same day",
+    406441839,
+    "Purple-veiled slippery jack, mature, 2026-10-06"
+   ],
+   [
+    "Same day",
+    406442311,
+    "Purple-veiled slippery jack, young, veil intact, 2026-10-06"
+   ],
+   [
+    "Same day",
+    406442454,
+    "Purple-veiled slippery jack, mature, 2026-10-06"
+   ],
+   [
+    "Host",
+    406451182,
+    "Scots pine, 2026-10-06"
+   ],
+   [
+    "Host",
+    406671093,
+    "Scots pine, 2026-10-07"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Purple-veiled_slippery_jack"
+ },
+ "406442311": {
+  "links": [
+   [
+    "Before",
+    404863558,
+    "Purple-veiled slippery jack, young buttons, 2026-09-30"
+   ],
+   [
+    "Same day",
+    406441839,
+    "Purple-veiled slippery jack, mature, 2026-10-06"
+   ],
+   [
+    "Same day",
+    406442095,
+    "Purple-veiled slippery jack, mature, 2026-10-06"
+   ],
+   [
+    "Same day",
+    406442454,
+    "Purple-veiled slippery jack, mature, 2026-10-06"
+   ],
+   [
+    "Host",
+    406451182,
+    "Scots pine, 2026-10-06"
+   ],
+   [
+    "Host",
+    406671093,
+    "Scots pine, 2026-10-07"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Purple-veiled_slippery_jack"
+ },
+ "406451182": {
+  "links": [
+   [
+    "Hosting",
+    404863558,
+    "Purple-veiled slippery jack, young buttons, 2026-09-30"
+   ],
+   [
+    "Hosting",
+    406441839,
+    "Purple-veiled slippery jack, mature, 2026-10-06"
+   ],
+   [
+    "Hosting",
+    406442095,
+    "Purple-veiled slippery jack, mature, 2026-10-06"
+   ],
+   [
+    "Hosting",
+    406442311,
+    "Purple-veiled slippery jack, young, veil intact, 2026-10-06"
+   ],
+   [
+    "Hosting",
+    406442454,
+    "Purple-veiled slippery jack, mature, 2026-10-06"
+   ]
+  ],
+  "commons": ""
+ },
+ "406442454": {
+  "links": [
+   [
+    "Before",
+    404863558,
+    "Purple-veiled slippery jack, young buttons, 2026-09-30"
+   ],
+   [
+    "Same day",
+    406441839,
+    "Purple-veiled slippery jack, mature, 2026-10-06"
+   ],
+   [
+    "Same day",
+    406442095,
+    "Purple-veiled slippery jack, mature, 2026-10-06"
+   ],
+   [
+    "Same day",
+    406442311,
+    "Purple-veiled slippery jack, young, veil intact, 2026-10-06"
+   ],
+   [
+    "Host",
+    406451182,
+    "Scots pine, 2026-10-06"
+   ],
+   [
+    "Host",
+    406671093,
+    "Scots pine, 2026-10-07"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Purple-veiled_slippery_jack"
+ },
+ "406652375": {
+  "links": [
+   [
+    "Before",
+    404568078,
+    "Golden pholiota, 2026-09-29"
+   ],
+   [
+    "Before",
+    405319324,
+    "Golden pholiota, 2026-10-02"
+   ],
+   [
+    "Before",
+    406190268,
+    "Golden pholiota, 2026-10-05"
+   ],
+   [
+    "After",
+    411205118,
+    "Golden pholiota, 2026-10-27"
+   ],
+   [
+    "After",
+    411412958,
+    "Golden pholiota, 2026-10-28"
+   ],
+   [
+    "After",
+    411772058,
+    "Golden pholiota, 2026-10-30"
+   ],
+   [
+    "Host",
+    406258913,
+    "Amur maple, 2026-09-29"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Golden_pholiota"
+ },
+ "407920498": {
+  "links": [
+   [
+    "After",
+    407920767,
+    "Ravenel's stinkhorn, 2026-10-01"
+   ],
+   [
+    "After",
+    407921838,
+    "Ravenel's stinkhorn, 2026-10-02"
+   ],
+   [
+    "After",
+    407922832,
+    "Ravenel's stinkhorn, 2026-10-11"
+   ],
+   [
+    "After",
+    407919587,
+    "Ravenel's stinkhorn, 2026-10-12"
+   ],
+   [
+    "After",
+    408396413,
+    "Ravenel's stinkhorn, 2026-10-14"
+   ],
+   [
+    "After",
+    411204946,
+    "Ravenel's stinkhorn, 2026-10-25"
+   ],
+   [
+    "Same site",
+    407925409,
+    "Shiny blue bottle fly, 2026-10-11"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Ravenel's_stinkhorn"
+ },
+ "407920767": {
+  "links": [
+   [
+    "Before",
+    407920498,
+    "Ravenel's stinkhorn, 2026-09-30"
+   ],
+   [
+    "After",
+    407921838,
+    "Ravenel's stinkhorn, 2026-10-02"
+   ],
+   [
+    "After",
+    407922832,
+    "Ravenel's stinkhorn, 2026-10-11"
+   ],
+   [
+    "After",
+    407919587,
+    "Ravenel's stinkhorn, 2026-10-12"
+   ],
+   [
+    "After",
+    408396413,
+    "Ravenel's stinkhorn, 2026-10-14"
+   ],
+   [
+    "After",
+    411204946,
+    "Ravenel's stinkhorn, 2026-10-25"
+   ],
+   [
+    "Same site",
+    407925409,
+    "Shiny blue bottle fly, 2026-10-11"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Ravenel's_stinkhorn"
+ },
+ "407921838": {
+  "links": [
+   [
+    "Before",
+    407920498,
+    "Ravenel's stinkhorn, 2026-09-30"
+   ],
+   [
+    "Before",
+    407920767,
+    "Ravenel's stinkhorn, 2026-10-01"
+   ],
+   [
+    "After",
+    407922832,
+    "Ravenel's stinkhorn, 2026-10-11"
+   ],
+   [
+    "After",
+    407919587,
+    "Ravenel's stinkhorn, 2026-10-12"
+   ],
+   [
+    "After",
+    408396413,
+    "Ravenel's stinkhorn, 2026-10-14"
+   ],
+   [
+    "After",
+    411204946,
+    "Ravenel's stinkhorn, 2026-10-25"
+   ],
+   [
+    "Same site",
+    407925409,
+    "Shiny blue bottle fly, 2026-10-11"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Ravenel's_stinkhorn"
+ },
+ "407925409": {
+  "links": [
+   [
+    "Same day",
+    407922832,
+    "Ravenel's stinkhorn, 2026-10-11"
+   ],
+   [
+    "Same site",
+    407920498,
+    "Ravenel's stinkhorn, 2026-09-30"
+   ],
+   [
+    "Same site",
+    407920767,
+    "Ravenel's stinkhorn, 2026-10-01"
+   ],
+   [
+    "Same site",
+    407921838,
+    "Ravenel's stinkhorn, 2026-10-02"
+   ],
+   [
+    "Same site",
+    407919587,
+    "Ravenel's stinkhorn, 2026-10-12"
+   ],
+   [
+    "Same site",
+    408396413,
+    "Ravenel's stinkhorn, 2026-10-14"
+   ],
+   [
+    "Same site",
+    411204946,
+    "Ravenel's stinkhorn, 2026-10-25"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Ravenel's_stinkhorn"
+ },
+ "407922832": {
+  "links": [
+   [
+    "Before",
+    407920498,
+    "Ravenel's stinkhorn, 2026-09-30"
+   ],
+   [
+    "Before",
+    407920767,
+    "Ravenel's stinkhorn, 2026-10-01"
+   ],
+   [
+    "Before",
+    407921838,
+    "Ravenel's stinkhorn, 2026-10-02"
+   ],
+   [
+    "After",
+    407919587,
+    "Ravenel's stinkhorn, 2026-10-12"
+   ],
+   [
+    "After",
+    408396413,
+    "Ravenel's stinkhorn, 2026-10-14"
+   ],
+   [
+    "After",
+    411204946,
+    "Ravenel's stinkhorn, 2026-10-25"
+   ],
+   [
+    "Same day",
+    407925409,
+    "Shiny blue bottle fly, 2026-10-11"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Ravenel's_stinkhorn"
+ },
+ "407929200": {
+  "links": [
+   [
+    "Before",
+    404863900,
+    "Coral tooth, 2026-09-30"
+   ],
+   [
+    "Before",
+    406439107,
+    "Coral tooth, 2026-10-06"
+   ],
+   [
+    "Same day",
+    407930375,
+    "Bear's head tooth, 2026-10-11"
+   ],
+   [
+    "Same site",
+    404864120,
+    "Bear's head tooth, 2026-09-30"
+   ],
+   [
+    "Same site",
+    406439825,
+    "Bear's head tooth, 2026-10-06"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Coral_tooth"
+ },
+ "407930375": {
+  "links": [
+   [
+    "Before",
+    404864120,
+    "Bear's head tooth, 2026-09-30"
+   ],
+   [
+    "Before",
+    406439825,
+    "Bear's head tooth, 2026-10-06"
+   ],
+   [
+    "Same day",
+    407929200,
+    "Coral tooth, 2026-10-11"
+   ],
+   [
+    "Same site",
+    404863900,
+    "Coral tooth, 2026-09-30"
+   ],
+   [
+    "Same site",
+    406439107,
+    "Coral tooth, 2026-10-06"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Bear's_head_tooth"
+ },
+ "407931877": {
+  "links": [
+   [
+    "Before",
+    403994840,
+    "Artist's bracket, 2026-09-27"
+   ],
+   [
+    "Same day",
+    407834792,
+    "Northern tooth, 2026-10-11"
+   ],
+   [
+    "Same site",
+    403994561,
+    "Northern tooth, 2026-09-27"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Northern_tooth"
+ },
+ "407834792": {
+  "links": [
+   [
+    "Before",
+    403994561,
+    "Northern tooth, 2026-09-27"
+   ],
+   [
+    "Same day",
+    407931877,
+    "Artist's bracket, 2026-10-11"
+   ],
+   [
+    "Same site",
+    403994840,
+    "Artist's bracket, 2026-09-27"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Northern_tooth"
+ },
+ "407926539": {
+  "links": [
+   [
+    "Before",
+    404201388,
+    "Shaggy scalycap, 2026-09-28"
+   ],
+   [
+    "After",
+    413378217,
+    "Shaggy scalycap, 2026-11-06"
+   ],
+   [
+    "Same site",
+    404201726,
+    "Dyer's polypore, 2026-09-28"
+   ],
+   [
+    "Same site",
+    413400017,
+    "Dyer's polypore, 2026-11-07"
+   ],
+   [
+    "Same site",
+    413400285,
+    "American red squirrel, 2026-11-07"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Shaggy_scalycap"
+ },
+ "407919587": {
+  "links": [
+   [
+    "Before",
+    407920498,
+    "Ravenel's stinkhorn, 2026-09-30"
+   ],
+   [
+    "Before",
+    407920767,
+    "Ravenel's stinkhorn, 2026-10-01"
+   ],
+   [
+    "Before",
+    407921838,
+    "Ravenel's stinkhorn, 2026-10-02"
+   ],
+   [
+    "Before",
+    407922832,
+    "Ravenel's stinkhorn, 2026-10-11"
+   ],
+   [
+    "After",
+    408396413,
+    "Ravenel's stinkhorn, 2026-10-14"
+   ],
+   [
+    "After",
+    411204946,
+    "Ravenel's stinkhorn, 2026-10-25"
+   ],
+   [
+    "Same site",
+    407925409,
+    "Shiny blue bottle fly, 2026-10-11"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Ravenel's_stinkhorn"
+ },
+ "408396413": {
+  "links": [
+   [
+    "Before",
+    407920498,
+    "Ravenel's stinkhorn, 2026-09-30"
+   ],
+   [
+    "Before",
+    407920767,
+    "Ravenel's stinkhorn, 2026-10-01"
+   ],
+   [
+    "Before",
+    407921838,
+    "Ravenel's stinkhorn, 2026-10-02"
+   ],
+   [
+    "Before",
+    407922832,
+    "Ravenel's stinkhorn, 2026-10-11"
+   ],
+   [
+    "Before",
+    407919587,
+    "Ravenel's stinkhorn, 2026-10-12"
+   ],
+   [
+    "After",
+    411204946,
+    "Ravenel's stinkhorn, 2026-10-25"
+   ],
+   [
+    "Same site",
+    407925409,
+    "Shiny blue bottle fly, 2026-10-11"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Ravenel's_stinkhorn"
+ },
+ "408967118": {
+  "links": [],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Pear-shaped_puffball"
+ },
+ "410012355": {
+  "links": [
+   [
+    "Hosting",
+    405789023,
+    "American yellow fly agaric, 2026-10-04"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Human"
+ },
+ "411204946": {
+  "links": [
+   [
+    "Before",
+    407920498,
+    "Ravenel's stinkhorn, 2026-09-30"
+   ],
+   [
+    "Before",
+    407920767,
+    "Ravenel's stinkhorn, 2026-10-01"
+   ],
+   [
+    "Before",
+    407921838,
+    "Ravenel's stinkhorn, 2026-10-02"
+   ],
+   [
+    "Before",
+    407922832,
+    "Ravenel's stinkhorn, 2026-10-11"
+   ],
+   [
+    "Before",
+    407919587,
+    "Ravenel's stinkhorn, 2026-10-12"
+   ],
+   [
+    "Before",
+    408396413,
+    "Ravenel's stinkhorn, 2026-10-14"
+   ],
+   [
+    "Same site",
+    407925409,
+    "Shiny blue bottle fly, 2026-10-11"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Ravenel's_stinkhorn"
+ },
+ "411205118": {
+  "links": [
+   [
+    "Before",
+    404568078,
+    "Golden pholiota, 2026-09-29"
+   ],
+   [
+    "Before",
+    405319324,
+    "Golden pholiota, 2026-10-02"
+   ],
+   [
+    "Before",
+    406190268,
+    "Golden pholiota, 2026-10-05"
+   ],
+   [
+    "Before",
+    406652375,
+    "Golden pholiota, 2026-10-07"
+   ],
+   [
+    "After",
+    411412958,
+    "Golden pholiota, 2026-10-28"
+   ],
+   [
+    "After",
+    411772058,
+    "Golden pholiota, 2026-10-30"
+   ],
+   [
+    "Host",
+    406258913,
+    "Amur maple, 2026-09-29"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Golden_pholiota"
+ },
+ "411412958": {
+  "links": [
+   [
+    "Before",
+    404568078,
+    "Golden pholiota, 2026-09-29"
+   ],
+   [
+    "Before",
+    405319324,
+    "Golden pholiota, 2026-10-02"
+   ],
+   [
+    "Before",
+    406190268,
+    "Golden pholiota, 2026-10-05"
+   ],
+   [
+    "Before",
+    406652375,
+    "Golden pholiota, 2026-10-07"
+   ],
+   [
+    "Before",
+    411205118,
+    "Golden pholiota, 2026-10-27"
+   ],
+   [
+    "After",
+    411772058,
+    "Golden pholiota, 2026-10-30"
+   ],
+   [
+    "Host",
+    406258913,
+    "Amur maple, 2026-09-29"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Golden_pholiota"
+ },
+ "411772058": {
+  "links": [
+   [
+    "Before",
+    404568078,
+    "Golden pholiota, 2026-09-29"
+   ],
+   [
+    "Before",
+    405319324,
+    "Golden pholiota, 2026-10-02"
+   ],
+   [
+    "Before",
+    406190268,
+    "Golden pholiota, 2026-10-05"
+   ],
+   [
+    "Before",
+    406652375,
+    "Golden pholiota, 2026-10-07"
+   ],
+   [
+    "Before",
+    411205118,
+    "Golden pholiota, 2026-10-27"
+   ],
+   [
+    "Before",
+    411412958,
+    "Golden pholiota, 2026-10-28"
+   ],
+   [
+    "Host",
+    406258913,
+    "Amur maple, 2026-09-29"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Golden_pholiota"
+ },
+ "412858244": {
+  "links": [
+   [
+    "After",
+    413245827,
+    "Slender pholiota, 2026-11-06"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Slender_pholiota"
+ },
+ "413245827": {
+  "links": [
+   [
+    "Before",
+    412858244,
+    "Slender pholiota, 2026-11-04"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Slender_pholiota"
+ },
+ "413378217": {
+  "links": [
+   [
+    "Before",
+    404201388,
+    "Shaggy scalycap, 2026-09-28"
+   ],
+   [
+    "Before",
+    407926539,
+    "Shaggy scalycap, 2026-10-12"
+   ],
+   [
+    "Same site",
+    404201726,
+    "Dyer's polypore, 2026-09-28"
+   ],
+   [
+    "Same site",
+    413400017,
+    "Dyer's polypore, 2026-11-07"
+   ],
+   [
+    "Same site",
+    413400285,
+    "American red squirrel, 2026-11-07"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Shaggy_scalycap"
+ },
+ "413400285": {
+  "links": [
+   [
+    "Same day",
+    413400017,
+    "Dyer's polypore, 2026-11-07"
+   ],
+   [
+    "Same site",
+    404201388,
+    "Shaggy scalycap, 2026-09-28"
+   ],
+   [
+    "Same site",
+    404201726,
+    "Dyer's polypore, 2026-09-28"
+   ],
+   [
+    "Same site",
+    407926539,
+    "Shaggy scalycap, 2026-10-12"
+   ],
+   [
+    "Same site",
+    413378217,
+    "Shaggy scalycap, 2026-11-06"
+   ]
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Shaggy_scalycap"
+ },
+ "413400017": {
+  "links": [
+   [
+    "Before",
+    404201726,
+    "Dyer's polypore, 2026-09-28"
+   ],
+   [
+    "Same day",
+    413400285,
+    "American red squirrel, 2026-11-07"
+   ],
+   [
+    "Same site",
+    404201388,
+    "Shaggy scalycap, 2026-09-28"
+   ],
+   [
+    "Same site",
+    407926539,
+    "Shaggy scalycap, 2026-10-12"
+   ],
+   [
+    "Same site",
+    413378217,
+    "Shaggy scalycap, 2026-11-06"
+   ]
+  ],
+  "commons": ""
+ }
+}
