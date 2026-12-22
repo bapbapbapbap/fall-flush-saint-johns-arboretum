@@ -112,7 +112,8 @@ foreach ($w in $want) {
     if (-not $o) { Write-Host 'skipped: iNat did not return it' -ForegroundColor Yellow; continue }
     if ($o.user.login -ne $Login) { Write-Host 'skipped: not your observation' -ForegroundColor Yellow; continue }
     if ((Norm $o.description) -eq (Norm $w.new)) { Write-Host 'already done'; continue }
-    if ((Norm $o.description) -ne (Norm $w.old)) { Write-Host 'skipped: its notes on iNat have changed since this file was written' -ForegroundColor Yellow; continue }
+    if (@($w.old | Where-Object { (Norm $o.description) -eq (Norm $_) }).Count -eq 0) {   # old may list several versions
+        Write-Host 'skipped: its notes on iNat have changed since this file was written' -ForegroundColor Yellow; continue }
     Write-Host "$($o.taxon.name), $($o.observed_on)"
     Write-Host '--- now'; Write-Host $o.description -ForegroundColor DarkGray
     Write-Host '--- will become'; Write-Host $w.new -ForegroundColor Green
