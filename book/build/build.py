@@ -262,21 +262,23 @@ def best(asp,idx,W,H,hero=True):
 ST_T=ParagraphStyle('t',fontName='Disp',fontSize=19,leading=22,textColor=INK)
 ST_S=ParagraphStyle('s',fontName='Ital',fontSize=10,leading=13,textColor=DIM)
 ST_N=ParagraphStyle('n',fontName='Body',fontSize=8.9,leading=12.8,textColor=INK)
-ST_L=ParagraphStyle('l',fontName='Fig',fontSize=7,leading=10.2,textColor=DIM)
+ST_L=ParagraphStyle('l',fontName='Fig',fontSize=5.9,leading=7.9,textColor=DIM)
 NUMW=1.18*inch
 def links_html(bk,oid):
-    """the visit's links on iNaturalist, under the same labels, as page numbers; a link out of the book goes to iNaturalist"""
+    """the visit's links on iNaturalist, under the same labels, as page numbers, for the footer; a link out of the book goes
+    to iNaturalist. Before and After are the dots of the timeline beside it, which are links themselves."""
     by={}
-    for lab,o,txt in NOTES.get(oid,{}).get('links',[]): by.setdefault(lab,[]).append((o,txt))
+    for lab,o,txt in NOTES.get(oid,{}).get('links',[]):
+        if lab not in('Before','After'): by.setdefault(lab,[]).append((o,txt))
     out=[]
     for lab,v in by.items():
         names={}
         for o,txt in v:
             nm=O[o][2] if o in PH_OF else re.sub(r', \d{4}-\d\d-\d\d$','',txt)
-            names.setdefault('' if lab in('Before','After') else nm,[]).append(
-                f'<a href="#o:{o}" color="#9c6d14">p.\u00a0{bk.pm.get(f"o:{o}","00")}</a>' if o in PH_OF else
+            names.setdefault(nm,[]).append(
+                f'<a href="#o:{o}" color="#9c6d14">{bk.pm.get(f"o:{o}","00")}</a>' if o in PH_OF else
                 f'<a href="https://www.inaturalist.org/observations/{o}" color="#9c6d14">iNat\u00a0{o}</a>')
-        out.append(f'<font name="FigS">{lab}</font>\u00a0 '+'; '.join((esc(n)+', ' if n else '')+', '.join(p) for n,p in names.items()))
+        out.append(f'<font name="FigS">{lab}</font>\u00a0 '+'; '.join(esc(n)+' '+('p.\u00a0' if '#o:' in p[0] else '')+', '.join(p) for n,p in names.items()))
     return '   ·   '.join(out)
 
 WOW=set(LAYOUT['full_bleed'])
@@ -311,8 +313,6 @@ class Visit:
         if nt:
             y-=6; nh='<br/>'.join(esc(x) for x in nt.split('\n'))
             y-=(bk.para(nh,tx,y,tw*0.92,ST_N) if draw else Paragraph(nh,ST_N).wrap(tw*0.92,9999)[1])
-        lk=links_html(bk,v.oid)
-        if lk: y-=5; y-=(bk.para(lk,tx,y,tw*0.92,ST_L) if draw else Paragraph(lk,ST_L).wrap(tw*0.92,9999)[1])
         return max(ytop-y,74)+0.26*inch
 
 def draw_photos(bk,pl,l,ytop,oid):
@@ -333,14 +333,14 @@ def timeline(bk,story,cur,x,y,w):
         d=day(story,o); xx=x+(w*d/sp if sp else w/2); k=stack.get(d,0); stack[d]=k+1
         yy=y+k*4.2
         if o==cur: continue
-        c.setFillColor(DIM); c.circle(xx,yy,1.35,stroke=0,fill=1)
+        c.setFillColor(DIM); c.circle(xx,yy,1.35,stroke=0,fill=1); c.linkRect('',f'o:{o}',(xx-2.1,yy-2.1,xx+2.1,yy+2.1),relative=0)
     stack={}
     for o in story['o']:
         d=day(story,o); xx=x+(w*d/sp if sp else w/2); k=stack.get(d,0); stack[d]=k+1
         if o==cur:
             c.setFillColor(GOLD); c.circle(xx,y+k*4.2,2.9,stroke=0,fill=1)
     c.setFont('Fig',5.8); c.setFillColor(DIM)
-    c.drawString(x,y-9,'0'); c.drawRightString(x+w,y-9,f'{sp} days' if sp else '')
+    c.drawString(x,y-9,'0'); c.drawRightString(x+w,y-9,f'{sp} day'+'s'*(sp>1) if sp else '')
 
 def running(bk,story):
     l,r,b,t=bk.box()
@@ -378,6 +378,10 @@ def visit_pages(bk,v,top0=None):
             QS=0.56*inch; url=f'https://www.inaturalist.org/observations/{v.oid}'
             bk.qr(url,r-QS,B+0.26*inch,QS,INK)
             c.setFont('Fig',5.6); c.setFillColor(DIM); c.drawRightString(r-QS-5,B+0.34*inch,f'iNat {v.oid}')
+            lk=links_html(bk,v.oid)
+            if lk:                                     # between the timeline and the QR code, clear of the page number
+                fx=l+(2.75*inch if v.multi else 0); fw=r-QS-0.2*inch-fx
+                bk.para(lk,fx,B+0.66*inch+8,fw,ST_L)       # first line level with the timeline
         bk.end()
         if i==0:
             for p in v.wow: bleed_page(bk,v,p)
@@ -453,7 +457,7 @@ def opener(bk,story):
     sp=fdate(first) if dt(first)[:10]==dt(last)[:10] else f"{fdate(first)} – {fdate(last)}"
     days=span(story)
     nph=sum(len(O[o][4]) for o in obs); nin=sum(len(PH_OF[o]) for o in obs)
-    stat=f"{len(obs)} visit{'s' if len(obs)>1 else ''}   ·   {sp}, 2026" + (f"   ·   {days} days" if days else '') + f"   ·   {nph} photos taken, {nin} shown"
+    stat=f"{len(obs)} visit{'s' if len(obs)>1 else ''}   ·   {sp}, 2026" + (f"   ·   {days} day{'s' if days>1 else ''}" if days else '') + f"   ·   {nph} photos taken, {nin} shown"
     bk.text(l,y-9,stat,'Fig',8.4,DIM); y-=0.42*inch
     tw=W*0.80
     for p in story_paras(bk,story['id']): y-=bk.para(p,l,y,tw,ST_STORY)+ST_STORY.spaceAfter

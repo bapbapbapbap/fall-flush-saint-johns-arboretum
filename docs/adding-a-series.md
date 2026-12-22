@@ -70,7 +70,7 @@ to the notes, pull them (step 1) and run, in `book/build/`:
 
 `python sync-notes.py inat-pull/observations.json`
 
-It copies the notes into `index.html` and the links into `notes.json`; `build.py` prints them under each note, as page
+It copies the notes into `index.html` and the links into `notes.json`; `build.py` prints them in the footer, as page
 numbers. Never edit a note in `index.html` by hand.
 
 | File | What to add |
