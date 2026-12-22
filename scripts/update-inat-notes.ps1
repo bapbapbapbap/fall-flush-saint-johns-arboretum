@@ -106,7 +106,8 @@ if ($Step -eq 'Pull') {
     if ($miss.Count) { Write-Host "Not returned by iNat: $($miss -join ', ')" -ForegroundColor Yellow }
     $zip = Join-Path $Root 'inat-pull.zip'
     Compress-Archive -Path (Join-Path $dir '*') -DestinationPath $zip -Force
-    Write-Host "`nNothing on iNat was changed. Go back to the chat and say done." -ForegroundColor Green
+    Write-Host "`nRead back $($found.Count) observations." -ForegroundColor Green
+    if (-not $NoPause) { Write-Host 'Go back to the chat and say done.' -ForegroundColor Green }
     Pause-End; exit 0
 }
 
@@ -136,7 +137,18 @@ foreach ($w in $want) {
     $todo += $w
 }
 Write-Host "`n$($todo.Count) of $($want.Count) to change."
-if ($Step -eq 'Preview' -or -not $todo.Count) { Write-Host 'Nothing on iNat was changed.'; Pause-End; exit 0 }
+# photos to add: inat-photos.json, [{"id": "403981218", "file": "far shot.jpg"}]; each is added once (inat-photos-added.txt)
+$added = Join-Path $Root 'inat-photos-added.txt'
+$doneP = @(if (Test-Path -LiteralPath $added) { Get-Content -LiteralPath $added })
+$addP = @()
+if ($Step -ne 'Undo' -and (Test-Path -LiteralPath (Join-Path $Root 'inat-photos.json'))) {
+    $addP = @(Read-Notes 'inat-photos.json' | Where-Object { $doneP -notcontains "$($_.id) $($_.file)" })
+    foreach ($a in $addP) {
+        if (-not (Test-Path -LiteralPath (In-Root $a.file))) { Stop-WithMessage "Can't find the photo $($a.file)" }
+        Write-Host "Photo to add: $($a.file)  ->  https://www.inaturalist.org/observations/$($a.id)" -ForegroundColor Magenta
+    }
+}
+if ($Step -eq 'Preview' -or (-not $todo.Count -and -not $addP.Count)) { Write-Host 'Nothing on iNat was changed.'; Pause-End; exit 0 }
 
 # ------------------------------------------------------------ log in, back up, change one, look, change the rest
 $page = 'https://www.inaturalist.org/users/api_token'
@@ -155,10 +167,12 @@ while (-not $me) {
 $clip = $null; try { Set-Clipboard -Value ' ' } catch { }   # don't leave the token on the clipboard
 if ($me.login -ne $Login) { Stop-WithMessage "Signed in as $($me.login), expected $Login. Nothing was changed." }
 Write-Host "Signed in as $($me.login)." -ForegroundColor Green
+if ($todo.Count) {
 $bk = Join-Path $Root ('inat-notes-backup-{0}.json' -f (Get-Date -Format 'yyyyMMdd-HHmmss'))
 $save = @($todo | ForEach-Object { [pscustomobject]@{ id = $_.id; old = [string]$live[$_.id].description; new = $_.new; oldset = $(if ($_.set) { Pin-Now $live[$_.id] } else { $null }) } })
 [IO.File]::WriteAllText($bk, (ConvertTo-Json -InputObject $save -Depth 4), $Utf8)
 Write-Host "Current notes saved to $bk"
+}
 
 $n = 0
 foreach ($w in $todo) {
@@ -181,6 +195,21 @@ foreach ($w in $todo) {
         if ((Read-Host 'Type GO to do the rest, anything else to stop') -ne 'GO') { $tok = $null; Write-Host 'Stopped. Run again to continue.'; Pause-End; exit 0 }
     }
 }
+foreach ($a in $addP) {
+    try {
+        $o = @(Get-Obs @([string]$a.id) $tok)[0]
+        if ($o.user.login -ne $Login) { Write-Host "$($a.id): not your observation, photo not added" -ForegroundColor Yellow; continue }
+        $was = @($o.observation_photos).Count
+        $bd = '----inat' + [guid]::NewGuid().ToString('N')
+        $head = "--$bd`r`nContent-Disposition: form-data; name=`"observation_photo[observation_id]`"`r`n`r`n$($a.id)`r`n--$bd`r`nContent-Disposition: form-data; name=`"file`"; filename=`"$(Split-Path -Leaf $a.file)`"`r`nContent-Type: image/jpeg`r`n`r`n"
+        $ms = New-Object IO.MemoryStream
+        foreach ($part in $Utf8.GetBytes($head), [IO.File]::ReadAllBytes((In-Root $a.file)), $Utf8.GetBytes("`r`n--$bd--`r`n")) { $ms.Write($part, 0, $part.Length) }
+        $c = New-Client $tok; $c.Headers['Content-Type'] = "multipart/form-data; boundary=$bd"
+        $null = $c.UploadData("$Api/observation_photos", 'POST', $ms.ToArray())
+        Add-Content -LiteralPath $added -Value "$($a.id) $($a.file)"
+        Write-Host "Added $($a.file) to $($a.id), which had $was photos" -ForegroundColor Green
+    } catch { Write-Host "$($a.file) was NOT confirmed as added: $($_.Exception.Message)  Check https://www.inaturalist.org/observations/$($a.id) before running this again." -ForegroundColor Yellow }
+}
 $tok = $null
-Write-Host "`nDone. To put the old notes back: -Step Undo -Backup `"$(Split-Path -Leaf $bk)`""
+if ($bk) { Write-Host "`nDone. To put the old notes back: -Step Undo -Backup `"$(Split-Path -Leaf $bk)`"" } else { Write-Host "`nDone." }
 Pause-End
