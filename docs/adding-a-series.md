@@ -43,8 +43,8 @@ Every link goes both ways. The text in brackets is the common name, then the dat
 3. Write the changes to `inat-notes.json`, in the same folder:
    `[{"id": "403983794", "old": "the note now, exactly", "new": "the note after"}]`
 4. Check them: `python check-inat-links.py inat-pull/observations.json inat-notes.json`
-5. Double-click the `.cmd` again. It shows old and new, asks for your API token
-   (<https://www.inaturalist.org/users/api_token>), changes one, waits for you to look at it, then does the rest.
+5. Double-click the `.cmd` again. It shows old and new and opens your API token page
+   (<https://www.inaturalist.org/users/api_token>): copy everything on it, go back and press Enter. It changes one, waits for you to look at it, then does the rest.
 6. To go back: `-Step Undo -Backup "inat-notes-backup-....json"`
 
 It changes notes only. An API update without `ignore_photos` can remove an observation's photos; the script always

@@ -10,8 +10,8 @@
 # photos alone (ignore_photos), and the photo list is checked after each change; any difference stops the run.
 # An observation edited since inat-notes.json was written is skipped, never overwritten.
 #
-# Token: sign in at inaturalist.org, open https://www.inaturalist.org/users/api_token, copy the long string.
-# Paste it only into this window. It is kept in memory only, never saved, and expires after 24 hours.
+# Token: sign in at inaturalist.org, copy everything on https://www.inaturalist.org/users/api_token
+# The script reads it from the clipboard, then clears the clipboard. It is never saved, and expires after 24 hours.
 param(
     [ValidateSet('Pull','Preview','Apply','Undo')][string]$Step = 'Pull',
     [string[]]$Obs = @('403371636','403973288','403397836','403980005','403981218','403983794'),
@@ -122,15 +122,20 @@ Write-Host "`n$($todo.Count) of $($want.Count) to change."
 if ($Step -eq 'Preview' -or -not $todo.Count) { Write-Host 'Nothing on iNat was changed.'; Pause-End; exit 0 }
 
 # ------------------------------------------------------------ log in, back up, change one, look, change the rest
-if ($Api -like 'https://api.inaturalist.org/*') {
-    Write-Host "`nOpening your token page. Copy the long string in quotes after api_token, or the whole line."
-    try { Start-Process 'https://www.inaturalist.org/users/api_token' } catch { Write-Host 'Open https://www.inaturalist.org/users/api_token yourself.' }
+$page = 'https://www.inaturalist.org/users/api_token'
+Write-Host "`nOpening your token page: $page"
+if ($Api -like 'https://api.inaturalist.org/*') { try { Start-Process $page } catch { Write-Host 'It did not open by itself; open that address in your browser.' } }
+$me = $null; $tok = $null
+while (-not $me) {
+    Write-Host "`nOn that page press Ctrl+A, then Ctrl+C. Then come back here. Don't paste anything." -ForegroundColor Cyan
+    if ((Read-Host 'Press Enter when it is copied (or type Q to quit)') -eq 'Q') { Stop-WithMessage 'Stopped. Nothing was changed.' }
+    $clip = [string]((Get-Clipboard) -join '')
+    if ($clip -match 'eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+') { $tok = $Matches[0] }
+    else { Write-Host 'No token found in what you copied. Are you signed in to iNaturalist in that browser?' -ForegroundColor Yellow; continue }
+    try { $me = ((New-Client $tok).DownloadString("$Api/users/me") | ConvertFrom-Json).results[0] }
+    catch { Write-Host "iNaturalist refused that token: $($_.Exception.Message)`nRefresh the token page and copy it again." -ForegroundColor Yellow; $tok = $null }
 }
-$sec = Read-Host "`nPaste your iNaturalist API token (not shown)" -AsSecureString
-$b = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec)
-try { $tok = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($b).Trim() } finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($b) }
-if ($tok -match '"api_token"\s*:\s*"([^"]+)"') { $tok = $Matches[1] }
-try { $me = ((New-Client $tok).DownloadString("$Api/users/me") | ConvertFrom-Json).results[0] } catch { Stop-WithMessage "Login failed: $($_.Exception.Message)" }
+$clip = $null; try { Set-Clipboard -Value ' ' } catch { }   # don't leave the token on the clipboard
 if ($me.login -ne $Login) { Stop-WithMessage "Signed in as $($me.login), expected $Login. Nothing was changed." }
 Write-Host "Signed in as $($me.login)." -ForegroundColor Green
 $bk = Join-Path $Root ('inat-notes-backup-{0}.json' -f (Get-Date -Format 'yyyyMMdd-HHmmss'))
