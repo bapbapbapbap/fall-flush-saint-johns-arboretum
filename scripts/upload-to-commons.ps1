@@ -195,7 +195,7 @@ function Send-Upload($b) {
     $mp.Add($fc, 'file', $b.File)
     return Read-Json ($client.PostAsync($Api, $mp).Result)
 }
-$n = 0; $ok = 0; $skip = 0; $fail = 0; $paused = $done.Count -gt 0 -or $NoPause
+$n = 0; $ok = 0; $skip = 0; $fail = 0; $paused = [bool]$NoPause
 foreach ($b in $todo) {
     $n++
     Write-Progress -Activity 'Uploading to Commons' -Status "$n of $($todo.Count): $($b.Title)" -PercentComplete (100 * $n / $todo.Count)
