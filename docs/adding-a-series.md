@@ -33,6 +33,21 @@ https://www.inaturalist.org/observations/406439825 (Bear's head tooth, 2026-10-0
 
 Every link goes both ways. The text in brackets is the common name, then the date of the observation linked to.
 
+### Weather
+A note gets a weather line when it says something about the weather, or when the weather explains what changed since the
+last visit. Not otherwise. It goes after the field note and before the link blocks, always in this form:
+
+```
+Weather: 0.26 in of rain on Oct 26 and 0.42 in on Oct 27, after only 0.09 in from Oct 4 to Oct 22.
+National Weather Service, St. Cloud Regional Airport, about 15 miles east: https://www.weather.gov/media/mpx/Climate/STC/oct2026.pdf
+```
+
+- One station throughout: St. Cloud Regional Airport (KSTC). Inches to two decimals, °F to the whole degree.
+- Numbers only. Say what fell and how warm it was, not that it caused anything. Any claim beyond the numbers carries its
+  own source on its own line.
+- In the book, the `Weather:` line prints with the note; the link prints once, with the sources at the back. Openers use
+  the same station and units. Rain is drawn above the time map on series of three weeks or more (branch `rain-lines`).
+
 ### Changing many notes at once
 [`update-inat-notes.ps1`](../scripts/update-inat-notes.ps1) uses the iNaturalist API.
 
