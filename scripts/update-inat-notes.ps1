@@ -1,0 +1,162 @@
+# update-inat-notes.ps1
+# Bulk-updates the notes (description) on your iNaturalist observations through the iNaturalist API.
+#
+#   -Step Pull      (default) read-only, no login. Saves the current notes and iNat's photo copies to inat-pull.zip.
+#   -Step Preview   read-only, no login. Shows old and new text for every observation in inat-notes.json.
+#   -Step Apply     asks for your API token, changes ONE observation, waits for you to look at it, then does the rest.
+#   -Step Undo      puts back the notes saved in a backup file: -Step Undo -Backup "inat-notes-backup-....json"
+#
+# Only the notes are changed. Photos, IDs, dates and locations are never sent, every request tells iNat to leave the
+# photos alone (ignore_photos), and the photo list is checked after each change; any difference stops the run.
+# An observation edited since inat-notes.json was written is skipped, never overwritten.
+#
+# Token: sign in at inaturalist.org, open https://www.inaturalist.org/users/api_token, copy the long string.
+# Paste it only into this window. It is kept in memory only, never saved, and expires after 24 hours.
+param(
+    [ValidateSet('Pull','Preview','Apply','Undo')][string]$Step = 'Pull',
+    [string[]]$Obs = @('403371636','403973288','403397836','403980005','403981218','403983794'),
+    [string[]]$Book = @(   # the book's visits: notes only, to copy their link format
+    '404201726','404201388','407926539','413378217','413400285','413400017','412858244','413245827',
+    '404568078','406258913','405318852','405319324','406190268','406652375','411205118','411412958',
+    '411772058','404863900','406439107','407929200','404864120','406439825','407930375','403994561',
+    '403994840','407931877','407834792','404863558','406441839','406442095','406442311','406451182',
+    '406442454','408967118','403997319','407920498','407920767','407921838','407925409','407922832',
+    '407919587','408396413','411204946','410012355','405789023','406200623'),
+    [string]$NotesFile = 'inat-notes.json',
+    [string]$Backup = '',
+    [string]$Login = 'ieatfrogsandbugsanddirt',
+    [string]$Api = 'https://api.inaturalist.org/v1',
+    [string]$PhotoBase = 'https://inaturalist-open-data.s3.amazonaws.com/photos',
+    [double]$DelaySec = 1.5,
+    [switch]$NoPause
+)
+$ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
+try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12 } catch { }
+$Root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Utf8 = New-Object Text.UTF8Encoding $false
+$Agent = 'fall-flush-saint-johns-arboretum notes updater'
+function Pause-End { if (-not $NoPause) { $null = Read-Host 'Press Enter to close' } }
+function Stop-WithMessage([string]$m) { Write-Host "`n$m" -ForegroundColor Yellow; Pause-End; exit 1 }
+function In-Root([string]$p) { if ([IO.Path]::IsPathRooted($p)) { $p } else { Join-Path $Root $p } }
+function Norm([string]$t) { return ($t -replace "`r`n", "`n").Trim() }
+function New-Client([string]$token) {
+    $w = New-Object Net.WebClient; $w.Encoding = $Utf8
+    $w.Headers['User-Agent'] = $Agent; $w.Headers['Accept'] = 'application/json'
+    if ($token) { $w.Headers['Authorization'] = $token }
+    return $w
+}
+function Get-Obs([string[]]$ids, [string]$token) {
+    $all = @()
+    for ($k = 0; $k -lt $ids.Count; $k += 25) {
+        $part = @($ids[$k..([math]::Min($k + 24, $ids.Count - 1))])
+        $r = (New-Client $token).DownloadString("$Api/observations/$($part -join ',')") | ConvertFrom-Json
+        $all += @($r.results)
+        if ($k + 25 -lt $ids.Count) { Start-Sleep -Milliseconds ([int]($DelaySec * 1000)) }
+    }
+    return $all
+}
+function Photo-Ids($o) { return (@($o.observation_photos | ForEach-Object { [string]$_.photo.id }) | Sort-Object) -join ' ' }
+function Read-Notes([string]$file) {
+    $p = In-Root $file
+    if (-not (Test-Path -LiteralPath $p)) { Stop-WithMessage "Can't find $p" }
+    $parsed = [IO.File]::ReadAllText($p, $Utf8) | ConvertFrom-Json
+    return @($parsed | ForEach-Object { $_ })
+}
+
+if ($Step -eq 'Pull') {
+    $dir = Join-Path $Root 'inat-pull'; New-Item -ItemType Directory -Force -Path $dir | Out-Null
+    $found = @(Get-Obs @(@($Obs) + @($Book) | Select-Object -Unique) '')
+    $out = @()
+    foreach ($o in $found) {
+        $ph = @($o.observation_photos | Sort-Object position | ForEach-Object { [string]$_.photo.id })
+        $out += [pscustomobject]@{
+            id = $o.id; observer = $o.user.login; time = $o.time_observed_at; location = $o.location; grade = $o.quality_grade
+            taxon = $o.taxon.name; common = $o.taxon.preferred_common_name; description = $o.description; photos = $ph
+            ids = @($o.identifications | ForEach-Object { "$($_.user.login): $($_.taxon.name) (current: $($_.current)) $($_.body)" })
+            fields = @($o.ofvs | ForEach-Object { "$($_.name) = $($_.value)" })
+        }
+        Write-Host ("{0}  {1}  {2}  {3} photos" -f $o.id, $o.time_observed_at, $o.taxon.name, $ph.Count)
+        if ($Obs -notcontains [string]$o.id) { continue }
+        $k = 0
+        foreach ($p in $ph) {
+            $k++; $f = Join-Path $dir ('{0}_{1:D2}_{2}.jpg' -f $o.id, $k, $p)
+            if (-not (Test-Path -LiteralPath $f)) {
+                try { (New-Client '').DownloadFile("$PhotoBase/$p/original.jpg", $f) }
+                catch { if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f }; Write-Host "  photo $p didn't download: $($_.Exception.Message)" -ForegroundColor Yellow }
+            }
+        }
+    }
+    [IO.File]::WriteAllText((Join-Path $dir 'observations.json'), (ConvertTo-Json -InputObject @($out) -Depth 6), $Utf8)
+    $miss = @(@($Obs) + @($Book) | Where-Object { @($found | ForEach-Object { [string]$_.id }) -notcontains $_ })
+    if ($miss.Count) { Write-Host "Not returned by iNat: $($miss -join ', ')" -ForegroundColor Yellow }
+    $zip = Join-Path $Root 'inat-pull.zip'
+    Compress-Archive -Path (Join-Path $dir '*') -DestinationPath $zip -Force
+    Write-Host "`nNothing on iNat was changed. Go back to the chat and say done." -ForegroundColor Green
+    Pause-End; exit 0
+}
+
+# ------------------------------------------------------------ what to change
+if ($Step -eq 'Undo') {
+    if (-not $Backup) { Stop-WithMessage 'Say which backup: -Step Undo -Backup "inat-notes-backup-....json"' }
+    $want = @(Read-Notes $Backup | ForEach-Object { [pscustomobject]@{ id = [string]$_.id; old = $_.new; new = $_.old } })
+} else {
+    $want = @(Read-Notes $NotesFile | ForEach-Object { [pscustomobject]@{ id = [string]$_.id; old = $_.old; new = $_.new } })
+}
+if (-not $want.Count) { Stop-WithMessage 'No notes to change.' }
+$live = @{}; foreach ($o in (Get-Obs @($want.id) '')) { $live[[string]$o.id] = $o }
+$todo = @()
+foreach ($w in $want) {
+    $o = $live[$w.id]
+    Write-Host "`n==== $($w.id)" -ForegroundColor Cyan
+    if (-not $o) { Write-Host 'skipped: iNat did not return it' -ForegroundColor Yellow; continue }
+    if ($o.user.login -ne $Login) { Write-Host 'skipped: not your observation' -ForegroundColor Yellow; continue }
+    if ((Norm $o.description) -eq (Norm $w.new)) { Write-Host 'already done'; continue }
+    if ((Norm $o.description) -ne (Norm $w.old)) { Write-Host 'skipped: its notes on iNat have changed since this file was written' -ForegroundColor Yellow; continue }
+    Write-Host "$($o.taxon.name), $($o.observed_on)"
+    Write-Host '--- now'; Write-Host $o.description -ForegroundColor DarkGray
+    Write-Host '--- will become'; Write-Host $w.new -ForegroundColor Green
+    $todo += $w
+}
+Write-Host "`n$($todo.Count) of $($want.Count) to change."
+if ($Step -eq 'Preview' -or -not $todo.Count) { Write-Host 'Nothing on iNat was changed.'; Pause-End; exit 0 }
+
+# ------------------------------------------------------------ log in, back up, change one, look, change the rest
+if ($Api -like 'https://api.inaturalist.org/*') {
+    Write-Host "`nOpening your token page. Copy the long string in quotes after api_token, or the whole line."
+    try { Start-Process 'https://www.inaturalist.org/users/api_token' } catch { Write-Host 'Open https://www.inaturalist.org/users/api_token yourself.' }
+}
+$sec = Read-Host "`nPaste your iNaturalist API token (not shown)" -AsSecureString
+$b = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec)
+try { $tok = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($b).Trim() } finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($b) }
+if ($tok -match '"api_token"\s*:\s*"([^"]+)"') { $tok = $Matches[1] }
+try { $me = ((New-Client $tok).DownloadString("$Api/users/me") | ConvertFrom-Json).results[0] } catch { Stop-WithMessage "Login failed: $($_.Exception.Message)" }
+if ($me.login -ne $Login) { Stop-WithMessage "Signed in as $($me.login), expected $Login. Nothing was changed." }
+Write-Host "Signed in as $($me.login)." -ForegroundColor Green
+$bk = Join-Path $Root ('inat-notes-backup-{0}.json' -f (Get-Date -Format 'yyyyMMdd-HHmmss'))
+$save = @($todo | ForEach-Object { [pscustomobject]@{ id = $_.id; old = [string]$live[$_.id].description; new = $_.new } })
+[IO.File]::WriteAllText($bk, (ConvertTo-Json -InputObject $save -Depth 4), $Utf8)
+Write-Host "Current notes saved to $bk"
+
+$n = 0
+foreach ($w in $todo) {
+    $n++
+    $before = Photo-Ids $live[$w.id]
+    $body = ConvertTo-Json -Compress -Depth 4 @{ ignore_photos = 1; observation = @{ description = $w.new } }
+    try {
+        $c = New-Client $tok; $c.Headers['Content-Type'] = 'application/json; charset=utf-8'
+        $null = $c.UploadData("$Api/observations/$($w.id)", 'PUT', $Utf8.GetBytes($body))
+        Start-Sleep -Milliseconds ([int]($DelaySec * 1000))
+        $after = @(Get-Obs @($w.id) $tok)[0]
+    } catch { $tok = $null; Stop-WithMessage "$($w.id) FAILED: $($_.Exception.Message)`nStopped. Run again to continue; finished ones are skipped." }
+    if ((Photo-Ids $after) -ne $before) { $tok = $null; Stop-WithMessage "$($w.id): the photo list looks different. STOPPED. Check https://www.inaturalist.org/observations/$($w.id)" }
+    if ((Norm $after.description) -ne (Norm $w.new)) { Write-Host "[$n/$($todo.Count)] $($w.id) sent, but iNat still shows the old text (it can lag a minute)" -ForegroundColor Yellow }
+    else { Write-Host "[$n/$($todo.Count)] $($w.id) updated, photos unchanged" -ForegroundColor Green }
+    if ($n -eq 1 -and $todo.Count -gt 1) {
+        Write-Host "`nLook at the first one: https://www.inaturalist.org/observations/$($w.id)" -ForegroundColor Cyan
+        if ((Read-Host 'Type GO to do the rest, anything else to stop') -ne 'GO') { $tok = $null; Write-Host 'Stopped. Run again to continue.'; Pause-End; exit 0 }
+    }
+}
+$tok = $null
+Write-Host "`nDone. To put the old notes back: -Step Undo -Backup `"$(Split-Path -Leaf $bk)`""
+Pause-End
