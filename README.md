@@ -16,7 +16,7 @@ This repository is the project's home: the book, the photos, and everything used
 print and share. DOI: [10.5281/zenodo.24735471](https://doi.org/10.5281/zenodo.24735471), which always resolves to the newest version
 (archived on [Zenodo](https://doi.org/10.5281/zenodo.24735471)).
 
-- 228 photos across 56 visits, one visit to a page (a single-visit series shares its page with its opener), each led by its first photo with the days (minutes, for one morning's series) since its series began set large. Each page's photos are arranged to fill it.
+- 228 photos across 56 visits, one visit to a page (a single-visit series shares its page with its opener), each led by its first photo with the days since its series began set large. Each page's photos are arranged to fill it.
 - Every series opens with its visits drawn to scale on a day axis; every visit page carries the same axis with that visit marked.
 - Fifteen photos are printed full-bleed, and five series close with a time-lapse plate (`book/build/layout.json`).
 - The cover shows every visit in the book, all 56, in an even grid, 8 by 7.
@@ -25,7 +25,7 @@ print and share. DOI: [10.5281/zenodo.24735471](https://doi.org/10.5281/zenodo.2
 - Print PDF: 8.5×11 in, 122 pages (the last blank), with bleed (8.625×11.25 in), fonts embedded, ready for a print shop or print-on-demand.
 - Screen PDF: the same book, 121 pages, trimmed to 8.5×11 in, without bleed, for reading on a screen or printing at home.
 - Visits whose identification is research grade on iNaturalist are marked as such, with the date checked in the colophon (`book/build/grades.json`; refresh with `python grades.py`).
-- Two new sections in v6: After the rain (an ant flight, a chicken of the woods two days apart, and one fallen tree counted in minutes) at the front, and Thin ice (velvet foot over the lake, November 27 to December 21) at the back, closing on the daily temperature against normal (`book/build/ice.json`, `temps.json`).
+- Two new sections in v6: After the rain (an ant flight, a chicken of the woods two days apart, and one fallen tree with both) at the front, and Thin ice (velvet foot over the lake, November 27 to December 21) at the back, closing on the daily temperature against normal (`book/build/ice.json`, `temps.json`).
 - Photos on the pages v5 had keep their v5 size and place (`book/build/v5-pages.json`).
 - Four short cited notes in the series openers (`book/build/blips.json`).
 - A five-page microscopy section after the slender pholiota: the spore print, the launch, the fall, the spores at 100×, and the Minnesota record (`book/build/micro.json`).

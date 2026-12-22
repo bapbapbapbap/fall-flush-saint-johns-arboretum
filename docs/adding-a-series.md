@@ -97,7 +97,7 @@ numbers. Never edit a note in `index.html` by hand.
 | `book/build/layout.json` | full-bleed photos, plates |
 | `book/build/blips.json` | cited notes, if any |
 
-A series that happened in one morning takes `unit:"minute"` in `S.js`. Keep the number of pages added before an old section
+A series that all happened on one day is shown by date and clock time, with no day count. Keep the number of pages added before an old section
 even, so old pages stay on their side of the spread; `v5-pages.json` holds their photos in place. `layout.json` explains its
 other switches (`hand`, `cover`, `rain`). `ice.json` and `temps.json` make the last page of Thin ice.
 
@@ -112,5 +112,5 @@ its distance. An identification that others dispute goes in at the level everyon
 - Openers and section pages: "he", what happened, short. Field notes: "I", his own words. Cited notes: no person, only facts.
 - Ordering lines ("the first", "the last", "the shortest") go stale when a series is added. Search `stories.json` for them.
 - v6 order: **After the rain** (`ant-flight`: 403397836; `chicken-of-the-woods`: 403371636, 403973288; `fallen-tree`: 403980005,
-  403981218, 403983794, counted in minutes 0, 4 and 12), Pholiota, Peak fall colors 2026, Stinky dick, **Thin ice**
+  403981218, 403983794, one morning), Pholiota, Peak fall colors 2026, Stinky dick, **Thin ice**
   (`velvet-foot`: 417311126, 419429111, 421266314), About the author.

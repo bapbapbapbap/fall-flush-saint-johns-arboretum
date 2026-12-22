@@ -127,12 +127,13 @@ def fdate(oid): x=d_of(oid); return x.strftime('%b ')+str(x.day)
 def ftime(oid):
     h,mi=map(int,dt(oid)[11:16].split(':')); return f"{(h%12) or 12}:{mi:02d} {'AM' if h<12 else 'PM'}"
 def first_of(story): return min(story['o'],key=dt)
-def unit(story): return story.get('unit','day')          # 'minute' for a series that all happened in one morning
-def day(story,oid):
-    a=first_of(story)
-    if unit(story)=='minute': m=lambda o: int(dt(o)[11:13])*60+int(dt(o)[14:16]); return m(oid)-m(a)
-    return (d_of(oid)-d_of(a)).days
-def span(story): return max(day(story,o) for o in story['o'])
+def day(story,oid): return (d_of(oid)-d_of(first_of(story))).days
+def oneday(story): return len(story['o'])>1 and len({d_of(o) for o in story['o']})==1    # shown by date and clock time, never counted
+def at(story,oid):
+    """where a visit falls on its series' line: in days, or by the clock when the whole series is one day"""
+    if oneday(story): m=lambda o: int(dt(o)[11:13])*60+int(dt(o)[14:16]); return m(oid)-m(first_of(story))
+    return day(story,oid)
+def span(story): return max(at(story,o) for o in story['o'])
 
 # ---------- page machinery ----------
 class Book:
@@ -316,13 +317,14 @@ class Visit:
         c=bk.c; o=O[v.oid]; tx=l+NUMW; tw=W-NUMW
         y=ytop
         if draw:
-            if v.multi:
-                bk.text(l,y-7,unit(v.story).upper(),'FigS',7,GOLD,cs=1.6)
+            if v.multi and not oneday(v.story):
+                bk.text(l,y-7,'DAY','FigS',7,GOLD,cs=1.6)
                 bk.text(l-2,y-52,str(v.day),'Disp',50,INK)
                 bk.text(l,y-68,f"{v.k} / {len(v.story['o'])}",'Fig',7.5,DIM,cs=0.6)
             else:
                 bk.text(l,y-7,fdate(v.oid).split()[0].upper(),'FigS',7,GOLD,cs=1.6)
                 bk.text(l-2,y-52,fdate(v.oid).split()[1],'Disp',50,INK)
+                if v.multi: bk.text(l,y-68,f"{v.k} / {len(v.story['o'])}",'Fig',7.5,DIM,cs=0.6)
         meta=f"{fdate(v.oid).upper()}, 2026   ·   {ftime(v.oid)}"
         if draw: bk.text(tx,y-7,meta,'FigS',7,GOLD,cs=1.0)
         y-=13
@@ -351,17 +353,18 @@ def timeline(bk,story,cur,x,y,w):
     c.setStrokeColor(FAINT); c.setLineWidth(0.5); c.line(x,y,x+w,y)
     stack={}
     for o in story['o']:
-        d=day(story,o); xx=x+(w*d/sp if sp else w/2); k=stack.get(d,0); stack[d]=k+1
+        d=at(story,o); xx=x+(w*d/sp if sp else w/2); k=stack.get(d,0); stack[d]=k+1
         yy=y+k*4.2
         if o==cur: continue
         c.setFillColor(DIM); c.circle(xx,yy,1.35,stroke=0,fill=1); c.linkRect('',f'o:{o}',(xx-2.1,yy-2.1,xx+2.1,yy+2.1),relative=0)
     stack={}
     for o in story['o']:
-        d=day(story,o); xx=x+(w*d/sp if sp else w/2); k=stack.get(d,0); stack[d]=k+1
+        d=at(story,o); xx=x+(w*d/sp if sp else w/2); k=stack.get(d,0); stack[d]=k+1
         if o==cur:
             c.setFillColor(GOLD); c.circle(xx,y+k*4.2,2.9,stroke=0,fill=1)
     c.setFont('Fig',5.8); c.setFillColor(DIM)
-    c.drawString(x,y-9,'0'); c.drawRightString(x+w,y-9,f'{sp} {unit(story)}'+'s'*(sp>1) if sp else '')
+    if oneday(story): c.drawString(x,y-9,ftime(first_of(story))); c.drawRightString(x+w,y-9,ftime(max(story['o'],key=dt)))
+    else: c.drawString(x,y-9,'0'); c.drawRightString(x+w,y-9,f'{sp} day'+'s'*(sp>1) if sp else '')
 
 def running(bk,story):
     l,r,b,t=bk.box()
@@ -420,7 +423,7 @@ def bleed_page(bk,v,p):
     bk.bleedimg(f'{BK}/img/full_{p}.jpg',0.22,0.55,f'w{p}'); c.linkURL(fullres(p),(0,0,PW,PH),relative=0)
     bk.figpage.setdefault(p,bk.n); bk.placed.append((v.oid,p,Image.open(f'{BK}/img/full_{p}.jpg').size[1]/(PH/72),PW/72,PH/72))
     l=bk.x0+(INN if bk.recto else OUT); r=bk.x0+TW-(OUT if bk.recto else INN)
-    lab=(f"{unit(v.story).upper()} {v.day}   ·   " if v.multi else '')+fdate(v.oid).upper()
+    lab=(f"DAY {v.day}   ·   " if v.multi and not oneday(v.story) else '')+fdate(v.oid).upper()
     bk.text(l,B+0.42*inch,v.story['n'].upper()+'   ·   '+lab,'FigS',6.8,Color(1,1,1,0.82),cs=1.5)
     c.setFont('Fig',6.2); c.setFillColor(Color(1,1,1,0.6)); c.drawRightString(r,B+0.42*inch,str(FIG[p]))
     c.showPage(); bk.n+=1
@@ -486,7 +489,7 @@ def opener(bk,story):
     sp=fdate(first) if dt(first)[:10]==dt(last)[:10] else f"{fdate(first)} – {fdate(last)}"
     days=span(story)
     nph=sum(len(O[o][4]) for o in obs); nin=sum(len(PH_OF[o]) for o in obs)
-    stat=f"{len(obs)} visit{'s' if len(obs)>1 else ''}   ·   {sp}, 2026" + (f"   ·   {days} {unit(story)}{'s' if days>1 else ''}" if days else '') + f"   ·   {nph} photos taken, {nin} shown"
+    stat=f"{len(obs)} visit{'s' if len(obs)>1 else ''}   ·   {sp}, 2026" + (f"   ·   {days} day{'s' if days>1 else ''}" if days and not oneday(story) else '') + f"   ·   {nph} photos taken, {nin} shown"
     bk.text(l,y-9,stat,'Fig',8.4,DIM); y-=0.42*inch
     tw=W*0.80
     for p in story_paras(bk,story['id']): y-=bk.para(p,l,y,tw,ST_STORY)+ST_STORY.spaceAfter
@@ -510,7 +513,7 @@ def rainfall(bk,story,ax,y,sp):
 def timemap(bk,story,l,W,ybot,ylim):
     c=bk.c; obs=story['o']; n=len(obs); sp=span(story)
     # thumbnails as large as the page leaves room for: full width shared out, up to 3:4 tall
-    side=(W-G*(n-1))/n; th=min(side*4/3,(ylim-ybot)-(1.95 if SHOWRAIN and unit(story)=='day' and sp>=21 else 1.42)*inch)
+    side=(W-G*(n-1))/n; th=min(side*4/3,(ylim-ybot)-(1.95 if SHOWRAIN and not oneday(story) and sp>=21 else 1.42)*inch)
     if th<side*0.75: side=th/0.75
     if story['id'] in LAYOUT.get('strip_height',{}): th=min(th,LAYOUT['strip_height'][story['id']])
     rowW=n*side+(n-1)*G; x0=l+(W-rowW)/2
@@ -521,25 +524,27 @@ def timemap(bk,story,l,W,ybot,ylim):
     c.setStrokeColor(INK); c.setLineWidth(0.6); c.line(ax0,yaxis,ax1,yaxis)
     # day ticks every 7 days, faint
     c.setFont('Fig',6.2)
-    for d in range(0,sp+1,7 if sp>14 else (1 if sp<=7 else 2)):
+    for d in [] if oneday(story) else range(0,sp+1,7 if sp>14 else (1 if sp<=7 else 2)):
         c.setStrokeColor(FAINT); c.setLineWidth(0.4); c.line(ax(d),yaxis,ax(d),yaxis+3)
-    days=sorted({day(story,o) for o in obs})
+    days=sorted({at(story,o) for o in obs}); clock={at(story,o):ftime(o) for o in obs} if oneday(story) else {}
     lastx=-99; lev=0
     for d in days:
         c.setFillColor(GOLD); c.circle(ax(d),yaxis,2.4,stroke=0,fill=1)
         lev=lev+1 if ax(d)-lastx<15 else 0; lastx=ax(d)
         if lev: c.setStrokeColor(FAINT); c.setLineWidth(0.4); c.line(ax(d),yaxis+3,ax(d),yaxis+5+lev*9)
-        bk.text(ax(d),yaxis+7+lev*9,f'{d}','FigS',7.5,GOLD,center=True)
-    bk.text(ax0,yaxis+20+9*max(0,lev),unit(story).upper(),'FigS',6,DIM,cs=1.4)
-    if SHOWRAIN and unit(story)=='day' and sp>=21: rainfall(bk,story,ax,yaxis+1.02*inch,sp)
+        if clock:
+            tw_=c.stringWidth(clock[d],'FigS',7.5); bk.text(min(max(ax(d)-tw_/2,ax0),ax1-tw_),yaxis+7+lev*9,clock[d],'FigS',7.5,GOLD)
+        else: bk.text(ax(d),yaxis+7+lev*9,f'{d}','FigS',7.5,GOLD,center=True)
+    bk.text(ax0,yaxis+20+9*max(0,lev),fdate(obs[0]).upper() if clock else 'DAY','FigS',6,DIM,cs=1.4)
+    if SHOWRAIN and not oneday(story) and sp>=21: rainfall(bk,story,ax,yaxis+1.02*inch,sp)
     for k,o in enumerate(obs):
         x=x0+k*(side+G); p=PH_OF[o][0]
         c.setStrokeColor(FAINT); c.setLineWidth(0.45)
         c.line(x+side/2,ythumb+th,x+side/2,ythumb+th+0.16*inch)
-        c.line(x+side/2,ythumb+th+0.16*inch,ax(day(story,o)),yaxis-3)
+        c.line(x+side/2,ythumb+th+0.16*inch,ax(at(story,o)),yaxis-3)
         c.drawImage(thumb(p,side,th),x,ythumb,side,th)
         c.linkRect('',f'o:{o}',(x,ythumb,x+side,ythumb+th),relative=0)
-        bk.text(x,ythumb-9,fdate(o).upper(),'FigS',6,GOLD,cs=0.5)
+        bk.text(x,ythumb-9,clock[at(story,o)] if clock else fdate(o).upper(),'FigS',6,GOLD,cs=0.5)
         c.setFont('Fig',6); c.setFillColor(DIM); c.drawRightString(x+side,ythumb-9,f'p. {bk.pm.get("o:"+str(o),"")}')
         nm=subj(o)
         if nm.lower()!=story['n'].lower():
@@ -666,8 +671,8 @@ def plate_cover(bk,ground):
         px_=round(side/72*330); cr=cv.get('crops',{}).get(str(o))
         yb=yt-lab-side; c.drawImage(crop(PH_OF[o][0],*cr,px_) if cr else sqc(PH_OF[o][0],px_),x,yb,side,side)
         c.linkRect('',f'o:{o}',(x,yb,x+side,yb+side),relative=0)
-        st_=next(x for x in S if o in x['o']); d=str(day(st_,o)-day(st_,f0))+(' min' if unit(st_)=='minute' else ''); c.setFont('FigS',6.4); tw_=c.stringWidth(d,'FigS',6.4)
-        if cv.get('all') and start and (nxt is None or nxt[3]): continue      # seen once: no day to count
+        st_=next(x for x in S if o in x['o']); d=str(day(st_,o)-day(st_,f0)); c.setFont('FigS',6.4); tw_=c.stringWidth(d,'FigS',6.4)
+        if cv.get('all') and (oneday(st_) or start and (nxt is None or nxt[3])): continue      # seen on one day only: no days to count
         c.setFillColor(Color(0.05,0.08,0.06,0.62)); c.rect(x,yb,tw_+6,10,stroke=0,fill=1)
         c.setFillColor(gold); c.drawString(x+3,yb+3,d)
     L=x0+M+edge; R=x0+TW-M-edge   # title and byline on the mosaic's edges
@@ -1070,14 +1075,14 @@ def build(path,pm):
      "Photographs and field notes by Jacob Hadjiyanis, Saint John's Arboretum, Collegeville, Minnesota, September 25 – December 21, 2026, and through the microscope on December 3. The oak and the fly agaric in About the author were found elsewhere in Minnesota. Every photograph was taken on a Samsung Galaxy S24 Ultra.",
      "Photographs and text are licensed under Creative Commons Attribution 4.0 (CC BY 4.0). Credit: Jacob Hadjiyanis.",
      "This book records what grew and how it changed; it is not a guide to identification or edibility. Many wild mushrooms are toxic, some fatally, and dangerous species can closely resemble edible ones.",
-     "Each visit carries its date, time, and the number of days since the first visit in its series (minutes, for One fallen tree), with a QR code to its record on iNaturalist (observer: ieatfrogsandbugsanddirt), where identifications, locations and every photo of the visit live. Click any photograph for its full-resolution original. Full-resolution photographs are on Wikimedia Commons as User:Manly unicorn 496. All links are listed at the back of the book.",
+     "Each visit carries its date, time, and the number of days since the first visit in its series, with a QR code to its record on iNaturalist (observer: ieatfrogsandbugsanddirt), where identifications, locations and every photo of the visit live. Click any photograph for its full-resolution original. Full-resolution photographs are on Wikimedia Commons as User:Manly unicorn 496. All links are listed at the back of the book.",
      f"Identifications are the photographer's. A visit marked <i>research grade</i> has had its identification confirmed by the iNaturalist community as of {asof.strftime('%B')} {asof.day}, {asof.year}; other visits carry the photographer's identification. The QR code on each visit shows its current status.",
      "Weather is from one station throughout, the National Weather Service's at St. Cloud Regional Airport, about 15 miles east of the arboretum.",
      f"DOI: doi.org/{DOI}",
      f'This book on iNaturalist: <a href="{JOURNAL}" color="#9c6d14">the journal post “Fall Flush at Saint John\'s Arboretum (2026), a free photo book”</a> by ieatfrogsandbugsanddirt, with a photo from every series.',
      f"Project files, scripts and source for this book: {REPO}",
      f"This book shows {len(FIG)-2} of the {sum(len(v[4]) for v in O.values())} photographs taken on these visits, each led by the photo its observation leads with on iNaturalist, and two taken through the microscope. Every photograph carries a figure number; the Image sources list at the back gives each figure's iNaturalist and Wikimedia Commons link.",
-     "Cover: every visit in the book, under its subject's name, each by its lead photograph; the small numbers are days since the first visit, or minutes where they say so."]
+     "Cover: every visit in the book, under its subject's name, each by its lead photograph; the small numbers are days since the first visit."]
     yy=b+sum(Paragraph(p,cs).wrap(W*0.72,9999)[1]+6 for p in txt)
     for p in txt: yy-=bk.para(p,l,yy,W*0.72,cs)+6
     QD=0.85*inch; bk.qr('https://doi.org/'+DOI,r-QD,b,QD,INK)
