@@ -98,34 +98,26 @@
  },
  "rain": true,
  "cover": {
-  "first": [
-   [
-    "Chicken of the woods",
-    [
-     403371636,
-     403973288
-    ]
-   ],
-   [
-    "One fallen tree",
-    [
-     403980005,
-     403981218
-    ]
-   ]
+  "all": true,
+  "one_run": [
+   "fallen-tree",
+   "ant-flight"
   ],
-  "last": [
-   [
-    "Velvet foot",
-    [
-     417311126,
-     421266314
-    ]
+  "names": {
+   "American yellow fly agaric": "Fly agaric",
+   "American red squirrel": "Red squirrel",
+   "Northern red oak": "Red oak",
+   "Shiny blue bottle fly": "Blue bottle fly",
+   "Pear-shaped puffball": "Puffball",
+   "Stinkhorn (genus Phallus)": "Stinkhorn egg"
+  },
+  "crops": {
+   "406200623": [
+    0.575,
+    0.385,
+    0.4
    ]
-  ],
-  "leave_out": [
-   407920498
-  ]
+  }
  },
  "hand": {
   "403371636": [

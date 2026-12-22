@@ -607,6 +607,19 @@ def lapse_rows():
                 obs=[o for o in st['o'] if subj(o)==nm]
                 if len(obs)>1 and nm!='Human': rows.append((nm,obs))
     return rows
+def every_row():
+    """every visit in the book: one row per subject, series in the book's order, visits in order within each"""
+    rows=[]; short=LAYOUT['cover'].get('names',{}); one=LAYOUT['cover'].get('one_run',[])
+    for g in GROUPS:
+        for st in [x for x in S if x['g']==g]:
+            names=[]
+            for o in st['o']:
+                nm=st['n'] if st['id'] in one else subj(o)
+                if nm not in names: names.append(nm)
+            if st['id']!='human': names.sort(key=lambda n_: n_.lower()!=st['n'].lower())
+            for nm in names: rows.append((short.get(nm,nm),[o for o in st['o'] if st['id'] in one or subj(o)==nm]))
+    assert sum(len(v) for _,v in rows)==len(PH_OF)
+    return rows
 def sqc(p,px,z=0.9):
     out=f'{BK}/img/sqc_{p}_{px}.jpg'
     if not os.path.exists(out):
@@ -623,6 +636,7 @@ def plate_cover(bk,ground):
     x0=bk.x0; L=x0+0.7*inch; R=x0+TW-0.55*inch
     top=B+TH; cv=LAYOUT.get('cover',{}); hand={o for k in ('first','last') for _,v in cv.get(k,[]) for o in v}; out_=set(cv.get('leave_out',[]))
     rows=[(a,b) for a,b in cv.get('first',[])]+[r for r in lapse_rows() if not hand&set(r[1])]+[(a,b) for a,b in cv.get('last',[])]
+    if cv.get('all'): rows=every_row(); out_=set()
     # an even grid: every thumbnail the same size, the subjects in book order reading left to right
     # like text, each name above the thumbnail its run starts on. Column count chosen for the largest size.
     M=0.42*inch; L=x0+M; R=x0+TW-M; W=R-L
@@ -648,10 +662,12 @@ def plate_cover(bk,ground):
         nxt=cells[i+1] if i+1<N else None; same_next=nxt is not None and not nxt[3] and col<nc-1
         c.setStrokeColor(dim); c.setLineWidth(0.5); yl=yt-lab+2
         x1=x+side+(g if same_next else 0); x0_=x+(0 if not start else c.stringWidth(nm.upper(),'FigS',fs)+cs*len(nm)+5)
-        if x1>x0_: c.line(x0_,yl,x1,yl)
-        yb=yt-lab-side; c.drawImage(sqc(PH_OF[o][0],round(side/72*330)),x,yb,side,side)
+        if x1>x0_ and not cv.get('all'): c.line(x0_,yl,x1,yl)
+        px_=round(side/72*330); cr=cv.get('crops',{}).get(str(o))
+        yb=yt-lab-side; c.drawImage(crop(PH_OF[o][0],*cr,px_) if cr else sqc(PH_OF[o][0],px_),x,yb,side,side)
         c.linkRect('',f'o:{o}',(x,yb,x+side,yb+side),relative=0)
         st_=next(x for x in S if o in x['o']); d=str(day(st_,o)-day(st_,f0))+(' min' if unit(st_)=='minute' else ''); c.setFont('FigS',6.4); tw_=c.stringWidth(d,'FigS',6.4)
+        if cv.get('all') and start and (nxt is None or nxt[3]): continue      # seen once: no day to count
         c.setFillColor(Color(0.05,0.08,0.06,0.62)); c.rect(x,yb,tw_+6,10,stroke=0,fill=1)
         c.setFillColor(gold); c.drawString(x+3,yb+3,d)
     L=x0+M+edge; R=x0+TW-M-edge   # title and byline on the mosaic's edges
@@ -1061,7 +1077,7 @@ def build(path,pm):
      f'This book on iNaturalist: <a href="{JOURNAL}" color="#9c6d14">the journal post “Fall Flush at Saint John\'s Arboretum (2026), a free photo book”</a> by ieatfrogsandbugsanddirt, with a photo from every series.',
      f"Project files, scripts and source for this book: {REPO}",
      f"This book shows {len(FIG)-2} of the {sum(len(v[4]) for v in O.values())} photographs taken on these visits, each led by the photo its observation leads with on iNaturalist, and two taken through the microscope. Every photograph carries a figure number; the Image sources list at the back gives each figure's iNaturalist and Wikimedia Commons link.",
-     "Cover: every subject followed across more than one visit, under its name, from the lead photograph of each visit; the small numbers are days since the first visit, or minutes where they say so."]
+     "Cover: every visit in the book, under its subject's name, each by its lead photograph; the small numbers are days since the first visit, or minutes where they say so."]
     yy=b+sum(Paragraph(p,cs).wrap(W*0.72,9999)[1]+6 for p in txt)
     for p in txt: yy-=bk.para(p,l,yy,W*0.72,cs)+6
     QD=0.85*inch; bk.qr('https://doi.org/'+DOI,r-QD,b,QD,INK)
