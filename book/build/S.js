@@ -9,5 +9,5 @@ const S = [
  {g:"Stinky dick",id:"puffball",n:"Pear-shaped puffball",s:"Apioperdon pyriforme",tag:"Boot interaction",cover:408967118,o:[408967118]},
  {g:"Stinky dick",id:"phallus",n:"Stinkhorn egg",s:"Genus Phallus",cover:403997319,o:[403997319]},
  {g:"Stinky dick",id:"ravenels-stinkhorn",n:"Ravenel's stinkhorn",s:"Phallus ravenelii",cover:407919587,o:[407920498,407920767,407921838,407925409,407922832,407919587,408396413,411204946]},
- {g:"About the author",id:"human",n:"Human",s:"Homo sapiens",cover:406200623,o:[410012355,405789023,406200623]}
+ {g:"About the author",id:"human",n:"Human",s:"Homo sapiens",cover:406200623,o:[405789023,410012355,406200623]}
 ];

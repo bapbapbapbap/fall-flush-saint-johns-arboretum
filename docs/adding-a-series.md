@@ -103,3 +103,10 @@ introduction and colophon.
 ## What the book claims
 Only what the record shows. Field notes print as written. Weather comes from a station record, naming the station and
 its distance. An identification that others dispute goes in at the level everyone agrees on.
+
+## Voice and order
+- Openers and section pages: "he", what happened, short. Field notes: "I", his own words. Cited notes: no person, only facts.
+- Ordering lines ("the first", "the last", "the shortest") go stale when a series is added. Search `stories.json` for them.
+- v6 order: **After the rain** (`ant-flight`: 403397836; `chicken-of-the-woods`: 403371636, 403973288; `fallen-tree`: 403980005,
+  403981218, 403983794, counted in minutes 0, 4 and 12), Pholiota, Peak fall colors 2026, Stinky dick, **Thin ice**
+  (`velvet-foot`: 417311126, 419429111, 421266314), About the author.
