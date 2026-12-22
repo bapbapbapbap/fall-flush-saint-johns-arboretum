@@ -621,14 +621,14 @@ def plate_cover(bk,ground):
     gold=GOLD if ground=='paper' else HexColor('#c9963a')
     c.setFillColor(bg); c.rect(0,0,PW,PH,stroke=0,fill=1)
     x0=bk.x0; L=x0+0.7*inch; R=x0+TW-0.55*inch
-    top=B+TH; cv=LAYOUT.get('cover',{}); hand={o for k in cv for _,v in cv[k] for o in v}
+    top=B+TH; cv=LAYOUT.get('cover',{}); hand={o for k in ('first','last') for _,v in cv.get(k,[]) for o in v}; out_=set(cv.get('leave_out',[]))
     rows=[(a,b) for a,b in cv.get('first',[])]+[r for r in lapse_rows() if not hand&set(r[1])]+[(a,b) for a,b in cv.get('last',[])]
     # an even grid: every thumbnail the same size, the subjects in book order reading left to right
     # like text, each name above the thumbnail its run starts on. Column count chosen for the largest size.
     M=0.42*inch; L=x0+M; R=x0+TW-M; W=R-L
     g=0.05*inch; lab=0.22*inch
     ytop=top-0.5*inch; ybot=B+1.66*inch; HA=ytop-ybot
-    cells=[(nm,o,min(obs,key=dt),k==0) for nm,obs in rows for k,o in enumerate(obs)]; N=len(cells)
+    cells=[(nm,o,min(obs,key=dt),k==0) for nm,obs in rows for k,o in enumerate([q for q in obs if q not in out_])]; N=len(cells)
     best_=None
     for nc in range(3,11):
         nr=math.ceil(N/nc); side=min((W-g*(nc-1))/nc,(HA-lab*nr)/nr)

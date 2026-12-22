@@ -1,5 +1,50 @@
 {
  "_comment": "Cross-links between visits, read from the iNaturalist notes by sync-notes.py. Do not edit: change the note on iNaturalist and sync.",
+ "421273147": {
+  "links": [
+   [
+    "Before",
+    404568078,
+    "Golden pholiota, 2026-09-29"
+   ],
+   [
+    "Before",
+    405319324,
+    "Golden pholiota, 2026-10-02"
+   ],
+   [
+    "Before",
+    406190268,
+    "Golden pholiota, 2026-10-05"
+   ],
+   [
+    "Before",
+    406652375,
+    "Golden pholiota, 2026-10-07"
+   ],
+   [
+    "Before",
+    411205118,
+    "Golden pholiota, 2026-10-27"
+   ],
+   [
+    "Before",
+    411412958,
+    "Golden pholiota, 2026-10-28"
+   ],
+   [
+    "Before",
+    411772058,
+    "Golden pholiota, 2026-10-30"
+   ],
+   [
+    "Host",
+    406258913,
+    "Amur maple, 2026-09-29"
+   ]
+  ],
+  "commons": ""
+ },
  "403397836": {
   "links": [
    [
@@ -252,6 +297,11 @@
     "Golden pholiota, 2026-10-30"
    ],
    [
+    "After",
+    421273147,
+    "Golden pholiota, 2026-12-21"
+   ],
+   [
     "Host",
     406258913,
     "Amur maple, 2026-09-29"
@@ -300,6 +350,11 @@
     "Hosting",
     411772058,
     "Golden pholiota, 2026-10-30"
+   ],
+   [
+    "Hosting",
+    421273147,
+    "Golden pholiota, 2026-12-21"
    ]
   ],
   "commons": "https://commons.wikimedia.org/wiki/User:Manly_unicorn_496/Fall_2026_time_series/Golden_pholiota"
@@ -457,6 +512,11 @@
     "Golden pholiota, 2026-10-30"
    ],
    [
+    "After",
+    421273147,
+    "Golden pholiota, 2026-12-21"
+   ],
+   [
     "Host",
     406258913,
     "Amur maple, 2026-09-29"
@@ -510,6 +570,11 @@
     "After",
     411772058,
     "Golden pholiota, 2026-10-30"
+   ],
+   [
+    "After",
+    421273147,
+    "Golden pholiota, 2026-12-21"
    ],
    [
     "Host",
@@ -784,6 +849,11 @@
     "After",
     411772058,
     "Golden pholiota, 2026-10-30"
+   ],
+   [
+    "After",
+    421273147,
+    "Golden pholiota, 2026-12-21"
    ],
    [
     "Host",
@@ -1290,6 +1360,11 @@
     "Golden pholiota, 2026-10-30"
    ],
    [
+    "After",
+    421273147,
+    "Golden pholiota, 2026-12-21"
+   ],
+   [
     "Host",
     406258913,
     "Amur maple, 2026-09-29"
@@ -1330,6 +1405,11 @@
     "Golden pholiota, 2026-10-30"
    ],
    [
+    "After",
+    421273147,
+    "Golden pholiota, 2026-12-21"
+   ],
+   [
     "Host",
     406258913,
     "Amur maple, 2026-09-29"
@@ -1368,6 +1448,11 @@
     "Before",
     411412958,
     "Golden pholiota, 2026-10-28"
+   ],
+   [
+    "After",
+    421273147,
+    "Golden pholiota, 2026-12-21"
    ],
    [
     "Host",

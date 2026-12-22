@@ -4,7 +4,7 @@ const S = [
  {g:"After the rain",id:"fallen-tree",n:"One fallen tree",s:"Laetiporus sulphureus, Lasius",unit:"minute",cover:403980005,o:[403980005,403981218,403983794]},
  {g:"Pholiota",id:"shaggy-scalycap",n:"Shaggy scalycap",s:"Pholiota squarrosa",cover:407926539,o:[404201726,404201388,407926539,413378217,413400285,413400017]},
  {g:"Pholiota",id:"slender-pholiota",n:"Slender pholiota",s:"Pholiota spumosa",cover:412858244,o:[412858244,413245827]},
- {g:"Pholiota",id:"golden-pholiota",n:"Golden pholiota",s:"Pholiota aurivella",cover:404568078,o:[404568078,406258913,405318852,405319324,406190268,406652375,411205118,411412958,411772058]},
+ {g:"Pholiota",id:"golden-pholiota",n:"Golden pholiota",s:"Pholiota aurivella",cover:404568078,o:[404568078,406258913,405318852,405319324,406190268,406652375,411205118,411412958,411772058,421273147]},
  {g:"Peak fall colors 2026",id:"coral-tooth",n:"Coral tooth fungus",s:"Hericium coralloides",cover:404863900,o:[404863900,406439107,407929200]},
  {g:"Peak fall colors 2026",id:"bears-head-tooth",n:"Bear's head tooth",s:"Hericium americanum",cover:404864120,o:[404864120,406439825,407930375]},
  {g:"Peak fall colors 2026",id:"northern-tooth",n:"Northern tooth",s:"Climacodon septentrionalis",cover:407834792,o:[403994561,403994840,407931877,407834792]},
