@@ -63,7 +63,13 @@ STORY=json.load(open(f'{HERE}/stories.json',encoding='utf-8'))
 GRADES=json.load(open(f'{HERE}/grades.json',encoding='utf-8')); RG=set(GRADES['research'])
 BLIPS={k:v for k,v in json.load(open(f'{HERE}/blips.json',encoding='utf-8')).items() if not k.startswith('_')}
 NOTES={int(k):v for k,v in json.load(open(f'{HERE}/notes.json',encoding='utf-8')).items() if k.isdigit()}   # cross-links, from sync-notes.py
-def note_of(oid): return O[oid][3].strip()
+CUTS={int(k):v for k,v in json.load(open(f'{HERE}/cuts.json',encoding='utf-8')).items() if k.isdigit()}
+def note_of(oid):
+    t=O[oid][3]
+    for x in CUTS.get(oid,[]):
+        if x not in t: raise SystemExit(f'cuts.json: {oid} no longer has "{x[:60]}..."')
+        t=t.replace(x,'')
+    return re.sub(r' {2,}',' ',t).strip()
 def esc(t): return t.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;')
 def ital(t): return re.sub(r'\*(.+?)\*',r'<i>\1</i>',esc(t))
 
@@ -596,11 +602,16 @@ def plate_cover(bk,ground):
     y=ytop-(HA-gh)/2
     for i,(nm,o,f0,start) in enumerate(cells):
         col=i%nc; row=i//nc; x=L+edge+col*(side+g); yt=y-row*(side+lab)
-        if start: bk.text(x,yt-lab+5.5,nm.upper(),'FigS',6.6,ink,cs=1.3)
+        if start:
+            run=1
+            while i+run<N and not cells[i+run][3] and col+run<nc: run+=1
+            fs=6.6; cs=1.3; room=run*side+(run-1)*g      # a name never runs past its own thumbnails on this line
+            while c.stringWidth(nm.upper(),'FigS',fs)+cs*len(nm)>room and fs>4.4: fs-=0.1; cs=max(0.3,cs-0.06)
+            bk.text(x,yt-lab+5.5,nm.upper(),'FigS',fs,ink,cs=cs)
         # a hairline over each series' run, carried onto the next line when it wraps
         nxt=cells[i+1] if i+1<N else None; same_next=nxt is not None and not nxt[3] and col<nc-1
         c.setStrokeColor(dim); c.setLineWidth(0.5); yl=yt-lab+2
-        x1=x+side+(g if same_next else 0); x0_=x+(0 if not start else c.stringWidth(nm.upper(),'FigS',6.6)+1.3*len(nm)+5)
+        x1=x+side+(g if same_next else 0); x0_=x+(0 if not start else c.stringWidth(nm.upper(),'FigS',fs)+cs*len(nm)+5)
         if x1>x0_: c.line(x0_,yl,x1,yl)
         yb=yt-lab-side; c.drawImage(sqc(PH_OF[o][0],round(side/72*330)),x,yb,side,side)
         c.linkRect('',f'o:{o}',(x,yb,x+side,yb+side),relative=0)
