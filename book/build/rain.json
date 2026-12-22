@@ -1,0 +1,18 @@
+{
+ "_comment": "Daily rain in inches, September 24 to November 8, 2026, St. Cloud Regional Airport (KSTC), about 15 miles east; days not listed had none or a trace. Source: Iowa Environmental Mesonet daily summaries of the airport station; preliminary.",
+ "rain": {
+  "2026-09-24": 0.29,
+  "2026-09-26": 0.47,
+  "2026-09-29": 0.38,
+  "2026-10-03": 0.21,
+  "2026-10-15": 0.09,
+  "2026-10-24": 0.04,
+  "2026-10-25": 0.07,
+  "2026-10-26": 0.26,
+  "2026-10-27": 0.42,
+  "2026-10-28": 1.12,
+  "2026-11-02": 1.17,
+  "2026-11-03": 0.65,
+  "2026-11-04": 0.72
+ }
+}

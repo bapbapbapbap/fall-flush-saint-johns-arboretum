@@ -474,10 +474,20 @@ def opener(bk,story):
     else: return y-0.32*inch            # a single visit carries on, on this page, under its series opener
     bk.end()
 
+RAIN=json.load(open(f'{HERE}/rain.json',encoding='utf-8'))['rain']; RAINC=HexColor('#5f87a0')
+def rainfall(bk,story,ax,y,sp):
+    """the days' rain, hanging from a faint line above the time map: 0.42 inch of page to an inch of rain"""
+    c=bk.c; d0=d_of(first_of(story)).toordinal()
+    c.setStrokeColor(FAINT); c.setLineWidth(0.35); c.line(ax(0),y,ax(sp),y)
+    w=min(4.2,max(1.6,(ax(1)-ax(0))*0.3)); c.setFillColor(RAINC)
+    for k,v in RAIN.items():
+        d=date.fromisoformat(k).toordinal()-d0
+        if 0<=d<=sp: c.rect(min(max(ax(d)-w/2,ax(0)),ax(sp)-w),y-v*0.42*inch,w,v*0.42*inch,stroke=0,fill=1)
+    bk.text(ax(0),y+4,'RAIN','FigS',6,RAINC,cs=1.4)
 def timemap(bk,story,l,W,ybot,ylim):
     c=bk.c; obs=story['o']; n=len(obs); sp=span(story)
     # thumbnails as large as the page leaves room for: full width shared out, up to 3:4 tall
-    side=(W-G*(n-1))/n; th=min(side*4/3,(ylim-ybot)-1.42*inch)
+    side=(W-G*(n-1))/n; th=min(side*4/3,(ylim-ybot)-(1.95 if sp>=21 else 1.42)*inch)
     if th<side*0.75: side=th/0.75
     rowW=n*side+(n-1)*G; x0=l+(W-rowW)/2
     ythumb=ybot+0.3*inch                   # bottom of thumbnails
@@ -497,6 +507,7 @@ def timemap(bk,story,l,W,ybot,ylim):
         if lev: c.setStrokeColor(FAINT); c.setLineWidth(0.4); c.line(ax(d),yaxis+3,ax(d),yaxis+5+lev*9)
         bk.text(ax(d),yaxis+7+lev*9,f'{d}','FigS',7.5,GOLD,center=True)
     bk.text(ax0,yaxis+20+9*max(0,lev),'DAY','FigS',6,DIM,cs=1.4)
+    if sp>=21: rainfall(bk,story,ax,yaxis+1.02*inch,sp)
     for k,o in enumerate(obs):
         x=x0+k*(side+G); p=PH_OF[o][0]
         c.setStrokeColor(FAINT); c.setLineWidth(0.45)
