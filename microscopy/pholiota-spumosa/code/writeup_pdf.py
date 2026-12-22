@@ -28,7 +28,7 @@ FONTS = os.path.join(ROOT, "..", "..", "book", "build", "fonts")
 OUT = os.path.join(ROOT, "writeup", "Pholiota-spumosa-spores.pdf")
 
 BOOK_DOI = "10.5281/zenodo.24735471"
-DOI = "10.5281/zenodo.24811124"   # this paper (reserved on Zenodo, 3 Dec 2026)
+DOI = "10.5281/zenodo.24811123"   # this paper, all versions: always resolves to the newest
 REPO = "https://github.com/bapbapbapbap/fall-flush-saint-johns-arboretum/tree/main/microscopy/pholiota-spumosa"
 OBS, OBS2 = 412858244, 413245827
 COMMONS_100 = ("https://commons.wikimedia.org/wiki/File:Pholiota_spumosa_spores%2C_100x_oil%2C_Collegeville_MN%2C_"

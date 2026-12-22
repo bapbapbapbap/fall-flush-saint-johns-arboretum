@@ -1,7 +1,7 @@
 {
  "_comment": "The microscopy section, five pages after the slender pholiota series. *word* is italics. Every number carries its source, set like the series-opener notes; every source is listed with its link at the back. {page_min} {mag} {n} {L} {W} {print_page} are filled in by build.py. Set record.gbif_live to true once observation 412858244 is research grade and in GBIF.",
  "after": "slender-pholiota",
- "paper": "https://doi.org/10.5281/zenodo.24811124",
+ "paper": "https://doi.org/10.5281/zenodo.24811123",
  "frames": {
   "40x": 771072931,
   "100x": 771080548
@@ -91,7 +91,7 @@
      ],
      [
       "Hadjiyanis, \"Spore size of *Pholiota spumosa* from Saint John's Arboretum, Minnesota\"",
-      "https://doi.org/10.5281/zenodo.24811124"
+      "https://doi.org/10.5281/zenodo.24811123"
      ],
      [
       "Fischer et al., \"How far and how fast can mushroom spores fly?\"",
@@ -136,7 +136,7 @@
     "sources": [
      [
       "Hadjiyanis, \"Spore size of *Pholiota spumosa* from Saint John's Arboretum, Minnesota\"",
-      "https://doi.org/10.5281/zenodo.24811124"
+      "https://doi.org/10.5281/zenodo.24811123"
      ],
      [
       "BioNumbers, \"Diameter of human red blood cell\"",
@@ -196,7 +196,7 @@
    "sources": [
     [
      "Hadjiyanis, \"Spore size of *Pholiota spumosa* from Saint John's Arboretum, Minnesota\"",
-     "https://doi.org/10.5281/zenodo.24811124"
+     "https://doi.org/10.5281/zenodo.24811123"
     ],
     [
      "iNaturalist, observation 412858244",
@@ -209,7 +209,7 @@
    "sources": [
     [
      "Hadjiyanis, \"Spore size of *Pholiota spumosa* from Saint John's Arboretum, Minnesota\"",
-     "https://doi.org/10.5281/zenodo.24811124"
+     "https://doi.org/10.5281/zenodo.24811123"
     ],
     [
      "iNaturalist, observation 412858244",
