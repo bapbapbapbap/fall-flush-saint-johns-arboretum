@@ -45,9 +45,12 @@ Every link goes both ways. The text in brackets is the common name, then the dat
 4. Check them: `python check-inat-links.py inat-pull/observations.json inat-notes.json`
 5. Double-click the `.cmd` again. It shows old and new and opens your API token page
    (<https://www.inaturalist.org/users/api_token>): copy everything on it, go back and press Enter. It changes one, waits for you to look at it, then does the rest.
+   At the end it reads everything back into `inat-pull\`, to check against.
+   To move a date or pin, add to that entry
+   `"set": {"latitude": 45.58144, "longitude": -94.39454, "observed_on_string": "2026-11-03 14:48:26"}`.
 6. To go back: `-Step Undo -Backup "inat-notes-backup-....json"`
 
-It changes notes only. An API update without `ignore_photos` can remove an observation's photos; the script always
+It changes notes, and a date or pin only where `set` asks for it. An API update without `ignore_photos` can remove an observation's photos; the script always
 sends it, and stops if the photo list looks different afterwards. A note edited since step 2 is skipped. The token is
 never saved: don't put it in a file, a chat or this repository.
 

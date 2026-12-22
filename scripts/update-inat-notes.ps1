@@ -6,8 +6,9 @@
 #   -Step Apply     asks for your API token, changes ONE observation, waits for you to look at it, then does the rest.
 #   -Step Undo      puts back the notes saved in a backup file: -Step Undo -Backup "inat-notes-backup-....json"
 #
-# Only the notes are changed. Photos, IDs, dates and locations are never sent, every request tells iNat to leave the
-# photos alone (ignore_photos), and the photo list is checked after each change; any difference stops the run.
+# Only the notes are changed, plus the date and pin of an entry that has "set" in inat-notes.json:
+#   "set": {"latitude": 45.58144, "longitude": -94.39454, "observed_on_string": "2026-11-03 14:48:26"}
+# Photos and IDs are never sent, every request tells iNat to leave the photos alone (ignore_photos), and the photo list is checked after each change; any difference stops the run.
 # An observation edited since inat-notes.json was written is skipped, never overwritten.
 #
 # Token: sign in at inaturalist.org, copy everything on https://www.inaturalist.org/users/api_token
@@ -56,6 +57,19 @@ function Get-Obs([string[]]$ids, [string]$token) {
     }
     return $all
 }
+function Pin-Done($o, $s) {   # does the observation already have the date and pin in "set"?
+    if (-not $s) { return $true }
+    $at = ([string]$o.location).Split(',')
+    if ($at.Count -ne 2) { return $false }
+    $inv = [Globalization.CultureInfo]::InvariantCulture
+    return ([math]::Abs([double]::Parse($at[0], $inv) - [double]$s.latitude) -lt 0.00002) -and
+           ([math]::Abs([double]::Parse($at[1], $inv) - [double]$s.longitude) -lt 0.00002) -and
+           ($o.observed_on_details.date -and ([datetime]$o.observed_on_details.date).ToString('yyyy-MM-dd') -eq ([string]$s.observed_on_string).Substring(0, 10))
+}
+function Pin-Now($o) {
+    $at = ([string]$o.location).Split(','); $inv = [Globalization.CultureInfo]::InvariantCulture
+    return [pscustomobject]@{ latitude = [double]::Parse($at[0], $inv); longitude = [double]::Parse($at[1], $inv); observed_on_string = [string]$o.observed_on_string }
+}
 function Photo-Ids($o) { return (@($o.observation_photos | ForEach-Object { [string]$_.photo.id }) | Sort-Object) -join ' ' }
 function Read-Notes([string]$file) {
     $p = In-Root $file
@@ -99,9 +113,9 @@ if ($Step -eq 'Pull') {
 # ------------------------------------------------------------ what to change
 if ($Step -eq 'Undo') {
     if (-not $Backup) { Stop-WithMessage 'Say which backup: -Step Undo -Backup "inat-notes-backup-....json"' }
-    $want = @(Read-Notes $Backup | ForEach-Object { [pscustomobject]@{ id = [string]$_.id; old = $_.new; new = $_.old } })
+    $want = @(Read-Notes $Backup | ForEach-Object { [pscustomobject]@{ id = [string]$_.id; old = $_.new; new = $_.old; set = $_.oldset } })
 } else {
-    $want = @(Read-Notes $NotesFile | ForEach-Object { [pscustomobject]@{ id = [string]$_.id; old = $_.old; new = $_.new } })
+    $want = @(Read-Notes $NotesFile | ForEach-Object { [pscustomobject]@{ id = [string]$_.id; old = $_.old; new = $_.new; set = $_.set } })
 }
 if (-not $want.Count) { Stop-WithMessage 'No notes to change.' }
 $live = @{}; foreach ($o in (Get-Obs @($want.id) '')) { $live[[string]$o.id] = $o }
@@ -111,12 +125,14 @@ foreach ($w in $want) {
     Write-Host "`n==== $($w.id)" -ForegroundColor Cyan
     if (-not $o) { Write-Host 'skipped: iNat did not return it' -ForegroundColor Yellow; continue }
     if ($o.user.login -ne $Login) { Write-Host 'skipped: not your observation' -ForegroundColor Yellow; continue }
-    if ((Norm $o.description) -eq (Norm $w.new)) { Write-Host 'already done'; continue }
-    if (@($w.old | Where-Object { (Norm $o.description) -eq (Norm $_) }).Count -eq 0) {   # old may list several versions
+    $noteDone = (Norm $o.description) -eq (Norm $w.new)
+    if ($noteDone -and (Pin-Done $o $w.set)) { Write-Host 'already done'; continue }
+    if (-not $noteDone -and @($w.old | Where-Object { (Norm $o.description) -eq (Norm $_) }).Count -eq 0) {   # old may list several versions
         Write-Host 'skipped: its notes on iNat have changed since this file was written' -ForegroundColor Yellow; continue }
     Write-Host "$($o.taxon.name), $($o.observed_on)"
     Write-Host '--- now'; Write-Host $o.description -ForegroundColor DarkGray
     Write-Host '--- will become'; Write-Host $w.new -ForegroundColor Green
+    if ($w.set -and -not (Pin-Done $o $w.set)) { Write-Host "--- date and pin: $($o.observed_on_string) at $($o.location)  ->  $($w.set.observed_on_string) at $($w.set.latitude),$($w.set.longitude)" -ForegroundColor Magenta }
     $todo += $w
 }
 Write-Host "`n$($todo.Count) of $($want.Count) to change."
@@ -140,7 +156,7 @@ $clip = $null; try { Set-Clipboard -Value ' ' } catch { }   # don't leave the to
 if ($me.login -ne $Login) { Stop-WithMessage "Signed in as $($me.login), expected $Login. Nothing was changed." }
 Write-Host "Signed in as $($me.login)." -ForegroundColor Green
 $bk = Join-Path $Root ('inat-notes-backup-{0}.json' -f (Get-Date -Format 'yyyyMMdd-HHmmss'))
-$save = @($todo | ForEach-Object { [pscustomobject]@{ id = $_.id; old = [string]$live[$_.id].description; new = $_.new } })
+$save = @($todo | ForEach-Object { [pscustomobject]@{ id = $_.id; old = [string]$live[$_.id].description; new = $_.new; oldset = $(if ($_.set) { Pin-Now $live[$_.id] } else { $null }) } })
 [IO.File]::WriteAllText($bk, (ConvertTo-Json -InputObject $save -Depth 4), $Utf8)
 Write-Host "Current notes saved to $bk"
 
@@ -148,7 +164,9 @@ $n = 0
 foreach ($w in $todo) {
     $n++
     $before = Photo-Ids $live[$w.id]
-    $body = ConvertTo-Json -Compress -Depth 4 @{ ignore_photos = 1; observation = @{ description = $w.new } }
+    $fields = @{ description = $w.new }
+    if ($w.set) { foreach ($k in 'latitude','longitude','observed_on_string') { $fields[$k] = $w.set.$k } }
+    $body = ConvertTo-Json -Compress -Depth 4 @{ ignore_photos = 1; observation = $fields }
     try {
         $c = New-Client $tok; $c.Headers['Content-Type'] = 'application/json; charset=utf-8'
         $null = $c.UploadData("$Api/observations/$($w.id)", 'PUT', $Utf8.GetBytes($body))
@@ -156,7 +174,7 @@ foreach ($w in $todo) {
         $after = @(Get-Obs @($w.id) $tok)[0]
     } catch { $tok = $null; Stop-WithMessage "$($w.id) FAILED: $($_.Exception.Message)`nStopped. Run again to continue; finished ones are skipped." }
     if ((Photo-Ids $after) -ne $before) { $tok = $null; Stop-WithMessage "$($w.id): the photo list looks different. STOPPED. Check https://www.inaturalist.org/observations/$($w.id)" }
-    if ((Norm $after.description) -ne (Norm $w.new)) { Write-Host "[$n/$($todo.Count)] $($w.id) sent, but iNat still shows the old text (it can lag a minute)" -ForegroundColor Yellow }
+    if ((Norm $after.description) -ne (Norm $w.new) -or -not (Pin-Done $after $w.set)) { Write-Host "[$n/$($todo.Count)] $($w.id) sent, but iNat still shows the old version (it can lag a minute)" -ForegroundColor Yellow }
     else { Write-Host "[$n/$($todo.Count)] $($w.id) updated, photos unchanged" -ForegroundColor Green }
     if ($n -eq 1 -and $todo.Count -gt 1) {
         Write-Host "`nLook at the first one: https://www.inaturalist.org/observations/$($w.id)" -ForegroundColor Cyan

@@ -11,6 +11,8 @@ notes = {k: r['description'] or '' for k, r in obs.items()}
 if len(sys.argv) > 2:
     for x in json.load(open(sys.argv[2], encoding='utf-8-sig')):
         notes[x['id']] = x['new']
+        if x.get('set'):
+            obs[x['id']]['time'] = x['set']['observed_on_string']
 
 links, problems, outside = {}, [], []
 for k, text in notes.items():

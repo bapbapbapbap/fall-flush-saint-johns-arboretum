@@ -119,7 +119,7 @@ def main():
 
     story = []
     story += [P("Spore size of <i>Pholiota spumosa</i> from Saint John's Arboretum, Minnesota", h1),
-              P(f"Jacob Hadjiyanis, assisted by Claude · December 2026 · CC BY 4.0 · "
+              P(f"Jacob Hadjiyanis, assisted by Claude · December 2026 · Version 2, with the collection coordinates corrected · CC BY 4.0 · "
                 f"<a href='https://doi.org/{DOI}' color='#9c6d14'>doi:{DOI}</a>", by),
               P(f"Supplement to <i>Fall Flush at Saint John's Arboretum (2026)</i>, doi:{BOOK_DOI} · "
                 f"data and code: {REPO.replace('https://', '')}", by), Spacer(1, 10)]
@@ -149,10 +149,10 @@ def main():
 
     story += [P("1. Specimen", h2),
               P(f"A cluster in wood-chip mulch under a young cultivated Freeman maple (<i>Acer</i> × <i>freemanii</i>), "
-                f"Saint John's Arboretum, Collegeville, Stearns County, Minnesota (45.5793, −94.3949). Photographed in the field "
-                f"on 3 November 2026, 14:48–14:58 CST. Caps viscid, young gills pale yellow, stems hollow and fibrillose, "
+                f"Saint John's Arboretum, Collegeville, Stearns County, Minnesota (45.5814, −94.3945). Photographed in the field "
+                f"on 3 November 2026, 14:48–14:52 CST. Caps viscid, young gills pale yellow, stems hollow and fibrillose, "
                 f"base fuzzy. Spore print cinnamon brown, photographed on 4 November 2026 at "
-                f"14:11; the iNaturalist observation takes its date from that photo "
+                f"14:11 "
                 f"(<a href='https://www.inaturalist.org/observations/{OBS}' color='#9c6d14'>inaturalist.org/observations/{OBS}</a>; "
                 f"revisited 6 November, <a href='https://www.inaturalist.org/observations/{OBS2}' color='#9c6d14'>observations/{OBS2}</a>). "
                 f"Dried specimen and mulch sample kept by the author. Both visits are photographed in <i>Fall Flush at Saint "

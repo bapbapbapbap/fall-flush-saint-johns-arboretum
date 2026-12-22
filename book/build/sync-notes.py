@@ -15,6 +15,10 @@ text = {k: r['description'] or '' for k, r in obs.items()}
 if len(sys.argv) > 2:
     text.update({x['id']: x['new'] for x in json.load(open(sys.argv[2], encoding='utf-8-sig'))})
 
+when = {}
+if len(sys.argv) > 2:
+    when = {x['id']: x['set']['observed_on_string'].replace(' ', 'T')[:16] for x in json.load(open(sys.argv[2], encoding='utf-8-sig')) if x.get('set')}
+
 def split(t):
     note, links, label = [], [], None
     for line in t.replace('\r', '').split('\n'):
@@ -36,6 +40,7 @@ def row(m):
     if k not in obs: return m.group(0)
     o = json.loads(m.group(2)); note, links = split(text[k])
     if o[3] != note: changed.append(k); o[3] = note
+    o[0] = when.get(k, str(obs[k]['time'])[:16])
     field = next((f.split(' = ', 1)[1] for f in obs[k]['fields'] or [] if 'commons.wikimedia.org' in f), '')
     out[k] = {'links': links, 'commons': field}
     return f"{k}:{json.dumps(o, ensure_ascii=False, separators=(',', ':'))},"
