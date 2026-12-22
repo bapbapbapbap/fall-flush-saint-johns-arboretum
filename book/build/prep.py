@@ -31,6 +31,8 @@ def source(pid):
     raise SystemExit(f'no source file for photo {pid}')
 
 need = [p for r in csv.DictReader(open(f'{HERE}/../photo-picks.csv')) for p in r['photos_in_book'].split()]
+# photos he cropped before posting: the box to keep, in upright pixels of the phone original (x, y, width, height)
+FRAME = json.load(open(f'{HERE}/layout.json')).get('framing', {})
 full = {str(p) for p in json.load(open(f'{HERE}/layout.json'))['full_bleed']}
 
 def do(pid):
@@ -39,6 +41,7 @@ def do(pid):
         if os.path.exists(out): continue
         im = Image.open(source(pid)); icc = im.info.get('icc_profile')
         im = ImageOps.exif_transpose(im).convert('RGB')
+        if pid in FRAME: x, y, w, h = FRAME[pid]; im = im.crop((x, y, x + w, y + h))
         if cap and max(im.size) > cap:
             s = cap / max(im.size); im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
         im.save(out, quality=92 if cap else 94, icc_profile=icc)
