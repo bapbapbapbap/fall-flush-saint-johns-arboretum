@@ -4,6 +4,25 @@
 
 ---
 
+## After the rain
+
+### Ant Flight (*Lasius*)
+
+- <https://www.inaturalist.org/observations/403397836>
+
+### Chicken of the Woods (*Laetiporus sulphureus*)
+
+- <https://www.inaturalist.org/observations/403371636>
+- <https://www.inaturalist.org/observations/403973288>
+
+### One Fallen Tree (*Laetiporus sulphureus*, *Lasius*)
+
+- <https://www.inaturalist.org/observations/403980005>
+- <https://www.inaturalist.org/observations/403981218>
+- <https://www.inaturalist.org/observations/403983794>
+
+---
+
 ## Golden Trio
 
 ### Shaggy Scalycap (*Pholiota squarrosa*)
@@ -56,6 +75,16 @@
 ### Ravenel's Stinkhorn (*Phallus ravenelii*)
 
 - <https://www.inaturalist.org/observations/407919587>
+
+---
+
+## Thin ice
+
+### Velvet Foot (*Flammulina velutipes*)
+
+- <https://www.inaturalist.org/observations/417311126>
+- <https://www.inaturalist.org/observations/419429111>
+- <https://www.inaturalist.org/observations/421266314>
 
 ---
 

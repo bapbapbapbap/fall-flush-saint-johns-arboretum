@@ -1,5 +1,5 @@
 {
- "_comment": "Layout choices for the v4 book. full_bleed: photos (iNaturalist photo ids) printed edge to edge on their own page, right after their visit's first page; use photos with a full-resolution original. plates: series ids (from S.js) that close with a time-lapse plate, and the series whose repeat subjects it shows; \"pair\" uses pair_crops. pair_crops: the golden pholiota pair, [photo id, crop centre x, crop centre y, share of the short side kept]. Edit and rebuild. subjects: visits in a series that are not the series' own fruiting, by observation id, with the label shown under their thumbnail; they are kept out of the time-lapse rows. standing: the author's place in the arboretum's iNaturalist fungus and lichen project on the date checked, printed on the About the author page. one_page: visits (observation ids) held to a single page even if the lead photo prints smaller than usual.",
+ "_comment": "Layout choices for the v4 book. full_bleed: photos (iNaturalist photo ids) printed edge to edge on their own page, right after their visit's first page; use photos with a full-resolution original. plates: series ids (from S.js) that close with a time-lapse plate, and the series whose repeat subjects it shows; \"pair\" uses pair_crops. pair_crops: the golden pholiota pair, [photo id, crop centre x, crop centre y, share of the short side kept]. Edit and rebuild. subjects: visits in a series that are not the series' own fruiting, by observation id, with the label shown under their thumbnail; they are kept out of the time-lapse rows. standing: the author's place in the arboretum's iNaturalist fungus and lichen project on the date checked, printed on the About the author page. one_page: visits (observation ids) held to a single page even if the lead photo prints smaller than usual. strip_height: caps the thumbnails of a series opener, in points, so an old page keeps its v5 size. rain: true draws daily rain above the time map of series of three weeks or more. cover: rows set by hand before and after the ones worked out from the series. hand: visits laid out by hand, same form as v5-pages.json; the two chicken of the woods visits face each other, lead photos the same size either side of the gutter.",
  "subjects": {
   "405318852": "Another tree"
  },
@@ -12,7 +12,12 @@
   746736854,
   741835747,
   746756872,
-  745412741
+  745412741,
+  740657051,
+  740657078,
+  741801721,
+  741803967,
+  776718242
  ],
  "plates": {
   "shaggy-scalycap": [
@@ -84,6 +89,124 @@
   ]
  },
  "one_page": [
-  404863558
- ]
+  404863558,
+  403980005
+ ],
+ "strip_height": {
+  "slippery-jack": 72.7
+ },
+ "rain": false,
+ "cover": {
+  "first": [
+   [
+    "Chicken of the woods",
+    [
+     403371636,
+     403973288
+    ]
+   ],
+   [
+    "One fallen tree",
+    [
+     403980005,
+     403981218
+    ]
+   ]
+  ],
+  "last": [
+   [
+    "Velvet foot",
+    [
+     417311126,
+     421266314
+    ]
+   ]
+  ]
+ },
+ "hand": {
+  "403371636": [
+   [
+    [
+     740605604,
+     128.8,
+     78.0,
+     382.4,
+     509.9
+    ],
+    [
+     740605548,
+     0,
+     495.89,
+     122.68,
+     92.01
+    ],
+    [
+     740605445,
+     0,
+     286.94,
+     122.68,
+     163.57
+    ],
+    [
+     740605498,
+     0,
+     78.0,
+     122.68,
+     163.57
+    ]
+   ]
+  ],
+  "403973288": [
+   [
+    [
+     741791534,
+     0,
+     78.0,
+     382.4,
+     509.9
+    ]
+   ],
+   [
+    [
+     741791584,
+     0,
+     212,
+     511.2,
+     383.4
+    ]
+   ]
+  ],
+  "403397836": [
+   [
+    [
+     740656996,
+     1.14,
+     88,
+     174.75,
+     233.0
+    ],
+    [
+     740657124,
+     182.01,
+     210.62,
+     147.17,
+     110.38
+    ],
+    [
+     740657205,
+     182.01,
+     88,
+     147.17,
+     110.38
+    ],
+    [
+     740657165,
+     335.31,
+     88,
+     174.75,
+     233.0
+    ]
+   ]
+  ]
+ }
 }

@@ -97,6 +97,10 @@ numbers. Never edit a note in `index.html` by hand.
 | `book/build/layout.json` | full-bleed photos, plates |
 | `book/build/blips.json` | cited notes, if any |
 
+A series that happened in one morning takes `unit:"minute"` in `S.js`. Keep the number of pages added before an old section
+even, so old pages stay on their side of the spread; `v5-pages.json` holds their photos in place. `layout.json` explains its
+other switches (`hand`, `cover`, `rain`). `ice.json` and `temps.json` make the last page of Thin ice.
+
 Then `prep.py`, `grades.py`, `build.py`, `check_pdf.py`. Update the counts in `README.md`, `notes.md` and the book's
 introduction and colophon.
 

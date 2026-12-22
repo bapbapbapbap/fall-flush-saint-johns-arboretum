@@ -1,5 +1,120 @@
 {
  "_comment": "Cross-links between visits, read from the iNaturalist notes by sync-notes.py. Do not edit: change the note on iNaturalist and sync.",
+ "403397836": {
+  "links": [
+   [
+    "Compare",
+    403981218,
+    "Citronella ants, 2026-09-27"
+   ]
+  ],
+  "commons": ""
+ },
+ "403371636": {
+  "links": [
+   [
+    "After",
+    403973288,
+    "Chicken of the woods, 2026-09-27"
+   ]
+  ],
+  "commons": ""
+ },
+ "403973288": {
+  "links": [
+   [
+    "Before",
+    403371636,
+    "Chicken of the woods, 2026-09-25"
+   ]
+  ],
+  "commons": ""
+ },
+ "403980005": {
+  "links": [
+   [
+    "Same day",
+    403981218,
+    "Citronella ants, 2026-09-27"
+   ]
+  ],
+  "commons": ""
+ },
+ "403981218": {
+  "links": [
+   [
+    "Same day",
+    403980005,
+    "Chicken of the woods, 2026-09-27"
+   ],
+   [
+    "Same day",
+    403983794,
+    "Citronella ant, 2026-09-27"
+   ],
+   [
+    "Compare",
+    403397836,
+    "Citronella ants, 2026-09-25"
+   ]
+  ],
+  "commons": ""
+ },
+ "403983794": {
+  "links": [
+   [
+    "Same day",
+    403981218,
+    "Citronella ants, 2026-09-27"
+   ]
+  ],
+  "commons": ""
+ },
+ "417311126": {
+  "links": [
+   [
+    "After",
+    419429111,
+    "Velvet foot, 2026-12-09"
+   ],
+   [
+    "After",
+    421266314,
+    "Velvet foot, 2026-12-21"
+   ]
+  ],
+  "commons": ""
+ },
+ "419429111": {
+  "links": [
+   [
+    "Before",
+    417311126,
+    "Velvet foot, 2026-11-27"
+   ],
+   [
+    "After",
+    421266314,
+    "Velvet foot, 2026-12-21"
+   ]
+  ],
+  "commons": ""
+ },
+ "421266314": {
+  "links": [
+   [
+    "Before",
+    417311126,
+    "Velvet foot, 2026-11-27"
+   ],
+   [
+    "Before",
+    419429111,
+    "Velvet foot, 2026-12-09"
+   ]
+  ],
+  "commons": ""
+ },
  "403994561": {
   "links": [
    [

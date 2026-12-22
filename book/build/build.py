@@ -1,4 +1,4 @@
-"""Print and screen PDFs, book v5: one visit at a time, the lead photo large, time drawn to scale.
+"""Print and screen PDFs, book v6: one visit at a time, the lead photo large, time drawn to scale.
 Photos from ../photo-picks.csv, text from stories.json, blips.json and the iNaturalist notes,
 layout choices from layout.json. Run after prep.py:
   python3 build.py out.pdf print     (8.5x11 with bleed)
@@ -41,7 +41,7 @@ G=0.085*inch        # gap between photos, across
 VG=0.17*inch        # gap between rows, down (room for the figure number)
 PPI=int(os.environ.get("PPI","330"))
 TITLE="Fall Flush at Saint John's Arboretum (2026)"
-VERSION='Version 5, December 2026.'
+VERSION='Version 6, December 2026.'
 DOI='10.5281/zenodo.24735471'   # concept DOI: always resolves to the newest version
 JOURNAL='https://www.inaturalist.org/journal/ieatfrogsandbugsanddirt/140603-fall-flush-at-saint-john-s-arboretum-2026-a-free-photo-book'
 REPO='github.com/bapbapbapbap/fall-flush-saint-johns-arboretum'
@@ -64,12 +64,21 @@ GRADES=json.load(open(f'{HERE}/grades.json',encoding='utf-8')); RG=set(GRADES['r
 BLIPS={k:v for k,v in json.load(open(f'{HERE}/blips.json',encoding='utf-8')).items() if not k.startswith('_')}
 NOTES={int(k):v for k,v in json.load(open(f'{HERE}/notes.json',encoding='utf-8')).items() if k.isdigit()}   # cross-links, from sync-notes.py
 CUTS={int(k):v for k,v in json.load(open(f'{HERE}/cuts.json',encoding='utf-8')).items() if k.isdigit()}
+NOTESRC={}
 def note_of(oid):
     t=O[oid][3]
     for x in CUTS.get(oid,[]):
         if x not in t: raise SystemExit(f'cuts.json: {oid} no longer has "{x[:60]}..."')
         t=t.replace(x,'')
-    return re.sub(r' {2,}',' ',t).strip()
+    out=[]
+    for ln in t.split('\n'):                               # "Source or sentence: https://..." - the link goes to the back of the book
+        m=re.match(r'^(.*?):\s+(https?://\S+)$',ln)
+        if m:
+            NOTESRC.setdefault(m.group(2),re.sub(r', about 15 miles east$','',m.group(1)))
+            if m.group(1).startswith('National Weather Service'): continue     # the station is named once, in the colophon
+            ln=m.group(1)+'.'
+        out.append(ln)
+    return re.sub(r' {2,}',' ','\n'.join(out)).strip()
 def esc(t): return t.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;')
 def ital(t): return re.sub(r'\*(.+?)\*',r'<i>\1</i>',esc(t))
 
@@ -118,7 +127,11 @@ def fdate(oid): x=d_of(oid); return x.strftime('%b ')+str(x.day)
 def ftime(oid):
     h,mi=map(int,dt(oid)[11:16].split(':')); return f"{(h%12) or 12}:{mi:02d} {'AM' if h<12 else 'PM'}"
 def first_of(story): return min(story['o'],key=dt)
-def day(story,oid): return (d_of(oid)-d_of(first_of(story))).days
+def unit(story): return story.get('unit','day')          # 'minute' for a series that all happened in one morning
+def day(story,oid):
+    a=first_of(story)
+    if unit(story)=='minute': m=lambda o: int(dt(o)[11:13])*60+int(dt(o)[14:16]); return m(oid)-m(a)
+    return (d_of(oid)-d_of(a)).days
 def span(story): return max(day(story,o) for o in story['o'])
 
 # ---------- page machinery ----------
@@ -289,6 +302,8 @@ def links_html(bk,oid):
 
 WOW=set(LAYOUT['full_bleed'])
 ONE_PAGE={int(o) for o in LAYOUT.get('one_page',[])}   # visits kept to one page even when the lead photo comes out smaller
+PINS={int(k):v for k,v in json.load(open(f'{HERE}/v5-pages.json',encoding='utf-8')).items() if k.isdigit()}   # v5's photo positions: an old page keeps them whatever its note says now
+PINS.update({int(k):v for k,v in LAYOUT.get('hand',{}).items()})   # pages laid out by hand, same form
 class Visit:
     def __init__(v,story,oid,k):
         v.story=story; v.oid=oid; v.k=k
@@ -302,7 +317,7 @@ class Visit:
         y=ytop
         if draw:
             if v.multi:
-                bk.text(l,y-7,'DAY','FigS',7,GOLD,cs=1.6)
+                bk.text(l,y-7,unit(v.story).upper(),'FigS',7,GOLD,cs=1.6)
                 bk.text(l-2,y-52,str(v.day),'Disp',50,INK)
                 bk.text(l,y-68,f"{v.k} / {len(v.story['o'])}",'Fig',7.5,DIM,cs=0.6)
             else:
@@ -346,7 +361,7 @@ def timeline(bk,story,cur,x,y,w):
         if o==cur:
             c.setFillColor(GOLD); c.circle(xx,y+k*4.2,2.9,stroke=0,fill=1)
     c.setFont('Fig',5.8); c.setFillColor(DIM)
-    c.drawString(x,y-9,'0'); c.drawRightString(x+w,y-9,f'{sp} day'+'s'*(sp>1) if sp else '')
+    c.drawString(x,y-9,'0'); c.drawRightString(x+w,y-9,f'{sp} {unit(story)}'+'s'*(sp>1) if sp else '')
 
 def running(bk,story):
     l,r,b,t=bk.box()
@@ -365,8 +380,11 @@ def visit_pages(bk,v,top0=None):
         cands=[]
         for k in range(1,n):
             p1=best(v.asp[:k],v.ph[:k],W,H1,True); p2=best(v.asp[k:],v.ph[k:],W,H2,False)
-            if p1 and p2 and HA(p1)>=24: cands.append((p1[0]+p2[0]*0.9,[p1,p2]))
+            if p1 and p2 and (HA(p1)>=24 or not one): cands.append((p1[0]+p2[0]*0.9,[p1,p2]))
         plan=max(cands,key=lambda x:x[0])[1] if cands else [one or best(v.asp,v.ph,W,H1,False)]
+    pin=PINS.get(v.oid)
+    if pin and sorted(q[0] for pg in pin for q in pg)!=sorted(v.ph): pin=None      # its photos were changed since v5
+    if pin: plan=pin
     for i,pg in enumerate(plan):
         l,r,b,t=bk.box(); W=r-l
         if i==0 and top0: t=top0
@@ -375,9 +393,14 @@ def visit_pages(bk,v,top0=None):
             bk.mark(f'o:{v.oid}'); c.bookmarkPage(f'o:{v.oid}')
             v.header(bk,l,t,W,True); top=t-hh; Hh=H1
         else: top=t; Hh=t-b
-        _,pl,bh=pg
-        off=(Hh-bh)*0.42
-        draw_photos(bk,pl,l,top-off,v.oid)
+        if pin:
+            pl=[(p,x,-(y+h_),w,h_) for p,x,y,w,h_ in pg]; draw_photos(bk,pl,l,B,v.oid)
+            gap=(t-hh+0.26*inch)-(B+max(y+h_ for p,x,y,w,h_ in pg)) if i==0 else 99
+            if gap<5: print(f'WARNING {v.oid}: the note runs to {gap:.0f} pt above its photos')
+        else:
+            _,pl,bh=pg
+            off=(Hh-bh)*0.42
+            draw_photos(bk,pl,l,top-off,v.oid)
         # footer: the series to scale, and the record
         timeline(bk,v.story,v.oid,l,B+0.66*inch,2.4*inch)
         if i==0:
@@ -397,7 +420,7 @@ def bleed_page(bk,v,p):
     bk.bleedimg(f'{BK}/img/full_{p}.jpg',0.22,0.55,f'w{p}'); c.linkURL(fullres(p),(0,0,PW,PH),relative=0)
     bk.figpage.setdefault(p,bk.n); bk.placed.append((v.oid,p,Image.open(f'{BK}/img/full_{p}.jpg').size[1]/(PH/72),PW/72,PH/72))
     l=bk.x0+(INN if bk.recto else OUT); r=bk.x0+TW-(OUT if bk.recto else INN)
-    lab=(f"DAY {v.day}   ·   " if v.multi else '')+fdate(v.oid).upper()
+    lab=(f"{unit(v.story).upper()} {v.day}   ·   " if v.multi else '')+fdate(v.oid).upper()
     bk.text(l,B+0.42*inch,v.story['n'].upper()+'   ·   '+lab,'FigS',6.8,Color(1,1,1,0.82),cs=1.5)
     c.setFont('Fig',6.2); c.setFillColor(Color(1,1,1,0.6)); c.drawRightString(r,B+0.42*inch,str(FIG[p]))
     c.showPage(); bk.n+=1
@@ -463,7 +486,7 @@ def opener(bk,story):
     sp=fdate(first) if dt(first)[:10]==dt(last)[:10] else f"{fdate(first)} – {fdate(last)}"
     days=span(story)
     nph=sum(len(O[o][4]) for o in obs); nin=sum(len(PH_OF[o]) for o in obs)
-    stat=f"{len(obs)} visit{'s' if len(obs)>1 else ''}   ·   {sp}, 2026" + (f"   ·   {days} day{'s' if days>1 else ''}" if days else '') + f"   ·   {nph} photos taken, {nin} shown"
+    stat=f"{len(obs)} visit{'s' if len(obs)>1 else ''}   ·   {sp}, 2026" + (f"   ·   {days} {unit(story)}{'s' if days>1 else ''}" if days else '') + f"   ·   {nph} photos taken, {nin} shown"
     bk.text(l,y-9,stat,'Fig',8.4,DIM); y-=0.42*inch
     tw=W*0.80
     for p in story_paras(bk,story['id']): y-=bk.para(p,l,y,tw,ST_STORY)+ST_STORY.spaceAfter
@@ -474,11 +497,22 @@ def opener(bk,story):
     else: return y-0.32*inch            # a single visit carries on, on this page, under its series opener
     bk.end()
 
+RAIN=json.load(open(f'{HERE}/rain.json',encoding='utf-8'))['rain']; RAINC=HexColor('#5f87a0'); SHOWRAIN=LAYOUT.get('rain') or os.environ.get('RAIN')=='1'
+def rainfall(bk,story,ax,y,sp):
+    """the days' rain, hanging from a faint line above the time map: 0.42 inch of page to an inch of rain"""
+    c=bk.c; d0=d_of(first_of(story)).toordinal()
+    c.setStrokeColor(FAINT); c.setLineWidth(0.35); c.line(ax(0),y,ax(sp),y)
+    w=min(4.2,max(1.6,(ax(1)-ax(0))*0.3)); c.setFillColor(RAINC); snow=False
+    for k,v in RAIN.items():
+        d=date.fromisoformat(k).toordinal()-d0
+        if 0<=d<=sp: c.rect(min(max(ax(d)-w/2,ax(0)),ax(sp)-w),y-v*0.42*inch,w,v*0.42*inch,stroke=0,fill=1); snow=snow or k>='2026-12-12'
+    bk.text(ax(0),y+4,'RAIN AND SNOW, AS WATER' if snow else 'RAIN','FigS',6,RAINC,cs=1.4)
 def timemap(bk,story,l,W,ybot,ylim):
     c=bk.c; obs=story['o']; n=len(obs); sp=span(story)
     # thumbnails as large as the page leaves room for: full width shared out, up to 3:4 tall
-    side=(W-G*(n-1))/n; th=min(side*4/3,(ylim-ybot)-1.42*inch)
+    side=(W-G*(n-1))/n; th=min(side*4/3,(ylim-ybot)-(1.95 if SHOWRAIN and unit(story)=='day' and sp>=21 else 1.42)*inch)
     if th<side*0.75: side=th/0.75
+    if story['id'] in LAYOUT.get('strip_height',{}): th=min(th,LAYOUT['strip_height'][story['id']])
     rowW=n*side+(n-1)*G; x0=l+(W-rowW)/2
     ythumb=ybot+0.3*inch                   # bottom of thumbnails
     yaxis=ythumb+th+0.62*inch
@@ -496,7 +530,8 @@ def timemap(bk,story,l,W,ybot,ylim):
         lev=lev+1 if ax(d)-lastx<15 else 0; lastx=ax(d)
         if lev: c.setStrokeColor(FAINT); c.setLineWidth(0.4); c.line(ax(d),yaxis+3,ax(d),yaxis+5+lev*9)
         bk.text(ax(d),yaxis+7+lev*9,f'{d}','FigS',7.5,GOLD,center=True)
-    bk.text(ax0,yaxis+20+9*max(0,lev),'DAY','FigS',6,DIM,cs=1.4)
+    bk.text(ax0,yaxis+20+9*max(0,lev),unit(story).upper(),'FigS',6,DIM,cs=1.4)
+    if SHOWRAIN and unit(story)=='day' and sp>=21: rainfall(bk,story,ax,yaxis+1.02*inch,sp)
     for k,o in enumerate(obs):
         x=x0+k*(side+G); p=PH_OF[o][0]
         c.setStrokeColor(FAINT); c.setLineWidth(0.45)
@@ -516,7 +551,7 @@ def timemap(bk,story,l,W,ybot,ylim):
 def subj(o): return LAYOUT.get('subjects',{}).get(str(o),O[o][2])
 def o_of(p): return next(k for k,v in PH_OF.items() if p in v)
 SUPPORT={406258913,406451182,407925409,413400285,404201726,413400017,403994840,410012355,406200623}
-DIVIDER={'Peak fall colors 2026':749742814,'Stinky dick':750706107}
+DIVIDER={'After the rain':741801669,'Thin ice':768687697,'Peak fall colors 2026':749742814,'Stinky dick':750706107}
 def divider(bk,group,stories):
     c=bk.c; bk.mark('g:'+group); c.bookmarkPage('g:'+group)
     cand=[PH_OF[stories[0]['cover']][0]]+[PH_OF[o][0] for st in stories for o in st['o']]
@@ -586,7 +621,8 @@ def plate_cover(bk,ground):
     gold=GOLD if ground=='paper' else HexColor('#c9963a')
     c.setFillColor(bg); c.rect(0,0,PW,PH,stroke=0,fill=1)
     x0=bk.x0; L=x0+0.7*inch; R=x0+TW-0.55*inch
-    top=B+TH; rows=lapse_rows(); mx=max(len(o) for _,o in rows)
+    top=B+TH; cv=LAYOUT.get('cover',{}); hand={o for k in cv for _,v in cv[k] for o in v}
+    rows=[(a,b) for a,b in cv.get('first',[])]+[r for r in lapse_rows() if not hand&set(r[1])]+[(a,b) for a,b in cv.get('last',[])]
     # an even grid: every thumbnail the same size, the subjects in book order reading left to right
     # like text, each name above the thumbnail its run starts on. Column count chosen for the largest size.
     M=0.42*inch; L=x0+M; R=x0+TW-M; W=R-L
@@ -615,7 +651,7 @@ def plate_cover(bk,ground):
         if x1>x0_: c.line(x0_,yl,x1,yl)
         yb=yt-lab-side; c.drawImage(sqc(PH_OF[o][0],round(side/72*330)),x,yb,side,side)
         c.linkRect('',f'o:{o}',(x,yb,x+side,yb+side),relative=0)
-        d=str((d_of(o)-d_of(f0)).days); c.setFont('FigS',6.4); tw_=c.stringWidth(d,'FigS',6.4)
+        st_=next(x for x in S if o in x['o']); d=str(day(st_,o)-day(st_,f0))+(' min' if unit(st_)=='minute' else ''); c.setFont('FigS',6.4); tw_=c.stringWidth(d,'FigS',6.4)
         c.setFillColor(Color(0.05,0.08,0.06,0.62)); c.rect(x,yb,tw_+6,10,stroke=0,fill=1)
         c.setFillColor(gold); c.drawString(x+3,yb+3,d)
     L=x0+M+edge; R=x0+TW-M-edge   # title and byline on the mosaic's edges
@@ -957,6 +993,53 @@ def micro_pages(bk,story):
     paras(bk,[R_['reveal_live' if live else 'reveal']],l,y2,W*0.88,subs,ParagraphStyle('rv',parent=ST_M,fontSize=12,leading=18))
     bk.end()
 
+ICE=json.load(open(f'{HERE}/ice.json',encoding='utf-8')); TEMPS=json.load(open(f'{HERE}/temps.json',encoding='utf-8'))['days']
+def temp_figure(bk,story,x,y,w,h):
+    """each day's average temperature against the normal for that day; the space between is filled, gold above and blue below"""
+    c=bk.c; d0=d_of(first_of(story)); sp=span(story)
+    P=[((date.fromisoformat(k)-d0).days,v[2],v[2]-v[3]) for k,v in sorted(TEMPS.items())]
+    lo,hi=5,45; X=lambda d:x+w*d/sp; Y=lambda t:y+h*(t-lo)/(hi-lo)
+    for t in (10,20,30,40):
+        c.setStrokeColor(Color(1,1,1,0.10)); c.setLineWidth(0.4); c.line(x,Y(t),x+w,Y(t)); bk.text(x-5,Y(t)-2.2,str(t),'Fig',6.2,DDIM,right=True)
+    c.setStrokeColor(Color(1,1,1,0.45)); c.setLineWidth(0.5); c.setDash(1.5,2.5); c.line(x,Y(32),x+w,Y(32)); c.setDash()
+    bk.text(x+w+4,Y(32)-2.2,'32°','Fig',6.2,DINK)
+    def poly(q,col):
+        p=c.beginPath(); p.moveTo(*q[0])
+        for a in q[1:]: p.lineTo(*a)
+        p.close(); c.setFillColor(col); c.setStrokeColor(col); c.setLineWidth(0.3); c.drawPath(p,stroke=1,fill=1)
+    warm,cold=HexColor('#7b5b23'),HexColor('#4d7488')
+    for (d,a,n),(d2,a2,n2) in zip(P,P[1:]):
+        g,g2=a-n,a2-n2
+        if g*g2>=0: poly([(X(d),Y(n)),(X(d),Y(a)),(X(d2),Y(a2)),(X(d2),Y(n2))],warm if g+g2>0 else cold)
+        else:
+            f=g/(g-g2); m=(X(d+f*(d2-d)),Y(n+f*(n2-n)))
+            poly([(X(d),Y(n)),(X(d),Y(a)),m],warm if g>0 else cold); poly([m,(X(d2),Y(a2)),(X(d2),Y(n2))],warm if g2>0 else cold)
+    def line(i,col,lw):
+        c.setStrokeColor(col); c.setLineWidth(lw); c.setLineJoin(1); p=c.beginPath(); p.moveTo(X(P[0][0]),Y(P[0][i]))
+        for q in P[1:]: p.lineTo(X(q[0]),Y(q[i]))
+        c.drawPath(p,stroke=1,fill=0)
+    line(2,DDIM,0.8); line(1,DINK,1.3)
+    i=5; bk.text(X(P[i][0]),Y(P[i][1])+5,'daily average','Fig',7,DINK,center=True)
+    i=3; bk.text(X(P[i][0]),Y(P[i][2])-10,'normal','Fig',7,DDIM,center=True)
+    c.setStrokeColor(Color(1,1,1,0.35)); c.setLineWidth(0.5); c.line(x,y,x+w,y)
+    for o in story['o']:
+        d=day(story,o); c.setFillColor(DGOLD); c.circle(X(d),y,2.6,stroke=0,fill=1); c.linkRect('',f'o:{o}',(X(d)-6,y-16,X(d)+6,y+6),relative=0)
+        bk.text(X(d) if 0<d<sp else (x if d==0 else x+w),y-12,fdate(o).upper(),'FigS',6,DGOLD,cs=0.6,center=0<d<sp,right=d==sp)
+    bk.text(x,y+h+7,'TEMPERATURE, °F','FigS',6,DDIM,cs=1.4)
+def ice_page(bk,story):
+    """the last page of the section: the lake by headlamp, his sentence, the temperature against normal, and the cited note"""
+    c=bk.c; c.setFillColor(DARK); c.rect(0,0,PW,PH,stroke=0,fill=1); bk.mark('ice'); c.bookmarkPage('ice')
+    p=ICE['photo']; W0,H0=size(p); ih=PW*H0/W0; c.drawImage(img(p),0,PH-ih,PW,ih); c.linkURL(fullres(p),(0,PH-ih,PW,PH),relative=0)
+    l=bk.x0+(INN if bk.recto else OUT); r=bk.x0+TW-(OUT if bk.recto else INN); W=r-l
+    c.setFont('Fig',5.8); c.setFillColor(Color(1,1,1,0.5)); c.drawRightString(r,PH-ih-9,str(FIG[p]))
+    y=PH-ih-0.3*inch
+    y-=bk.para(esc(ICE['quote']),l,y,W*0.9,ParagraphStyle('iq',fontName='DispI',fontSize=19,leading=24,textColor=DINK))
+    fh=1.5*inch; y-=0.38*inch+fh; temp_figure(bk,story,l+14,y,W-34,fh); y-=0.32*inch
+    st=ParagraphStyle('in_',fontName='Body',fontSize=8.8,leading=12.4,textColor=Color(1,1,1,0.88))
+    y-=bk.para(blip_html(ICE['note']).replace('<font name="Fig" size="7">','<font name="Fig" size="6.6" color="#8f978b">'),l,y,W,st)
+    if y<B+0.3*inch: print(f'WARNING ice page runs {B+0.3*inch-y:.0f} pt low')
+    c.showPage(); bk.n+=1
+
 def build(path,pm):
     bk=Book(path,pm); c=bk.c
     # cover
@@ -968,16 +1051,17 @@ def build(path,pm):
     asof=date.fromisoformat(GRADES['as_of'])
     txt=[f"<b>{TITLE}</b>",
      "By Jacob Hadjiyanis, assisted by Claude. "+VERSION,
-     "Photographs and field notes by Jacob Hadjiyanis, Saint John's Arboretum, Collegeville, Minnesota, September 27 – November 7, 2026, and through the microscope on December 3. The oak and the fly agaric in About the author were found elsewhere in Minnesota. Every photograph was taken on a Samsung Galaxy S24 Ultra.",
+     "Photographs and field notes by Jacob Hadjiyanis, Saint John's Arboretum, Collegeville, Minnesota, September 25 – December 21, 2026, and through the microscope on December 3. The oak and the fly agaric in About the author were found elsewhere in Minnesota. Every photograph was taken on a Samsung Galaxy S24 Ultra.",
      "Photographs and text are licensed under Creative Commons Attribution 4.0 (CC BY 4.0). Credit: Jacob Hadjiyanis.",
      "This book records what grew and how it changed; it is not a guide to identification or edibility. Many wild mushrooms are toxic, some fatally, and dangerous species can closely resemble edible ones.",
-     "Each visit carries its date, time, and the number of days since the first visit in its series, with a QR code to its record on iNaturalist (observer: ieatfrogsandbugsanddirt), where identifications, locations and every photo of the visit live. Click any photograph for its full-resolution original. Full-resolution photographs are on Wikimedia Commons as User:Manly unicorn 496. All links are listed at the back of the book.",
+     "Each visit carries its date, time, and the number of days since the first visit in its series (minutes, for One fallen tree), with a QR code to its record on iNaturalist (observer: ieatfrogsandbugsanddirt), where identifications, locations and every photo of the visit live. Click any photograph for its full-resolution original. Full-resolution photographs are on Wikimedia Commons as User:Manly unicorn 496. All links are listed at the back of the book.",
      f"Identifications are the photographer's. A visit marked <i>research grade</i> has had its identification confirmed by the iNaturalist community as of {asof.strftime('%B')} {asof.day}, {asof.year}; other visits carry the photographer's identification. The QR code on each visit shows its current status.",
+     "Weather is from one station throughout, the National Weather Service's at St. Cloud Regional Airport, about 15 miles east of the arboretum.",
      f"DOI: doi.org/{DOI}",
      f'This book on iNaturalist: <a href="{JOURNAL}" color="#9c6d14">the journal post “Fall Flush at Saint John\'s Arboretum (2026), a free photo book”</a> by ieatfrogsandbugsanddirt, with a photo from every series.',
      f"Project files, scripts and source for this book: {REPO}",
      f"This book shows {len(FIG)-2} of the {sum(len(v[4]) for v in O.values())} photographs taken on these visits, each led by the photo its observation leads with on iNaturalist, and two taken through the microscope. Every photograph carries a figure number; the Image sources list at the back gives each figure's iNaturalist and Wikimedia Commons link.",
-     "Cover: every subject followed across more than one visit, under its name, from the lead photograph of each visit; the small numbers are days since the first visit."]
+     "Cover: every subject followed across more than one visit, under its name, from the lead photograph of each visit; the small numbers are days since the first visit, or minutes where they say so."]
     yy=b+sum(Paragraph(p,cs).wrap(W*0.72,9999)[1]+6 for p in txt)
     for p in txt: yy-=bk.para(p,l,yy,W*0.72,cs)+6
     QD=0.85*inch; bk.qr('https://doi.org/'+DOI,r-QD,b,QD,INK)
@@ -1017,6 +1101,7 @@ def build(path,pm):
             for k,o in enumerate(s['o'],1): visit_pages(bk,Visit(s,o,k),top0 if k==1 else None)
             if s['id'] in PLATES: plate_page(bk,s['id'])
             if s['id']==MICRO['after']: micro_pages(bk,s)
+            if s['id']==ICE['after']: ice_page(bk,s)
     # about the photographs
     l,r,b,t=bk.box(); W=r-l; c.bookmarkPage('about'); c.addOutlineEntry('About the photographs','about',0); bk.mark('about')
     bk.text(l,t-34,'About the photographs','Disp',30,INK)
@@ -1053,7 +1138,7 @@ def sources(bk,pm):
     CI=0.3*inch; CC=l+CI+1.62*inch
     for g in GROUPS:
         for s in [s for s in S if s['g']==g]:
-            if y-60<b: bk.end(); l,r,b,y=page(False)
+            if y-24-12-8.2*len(PH_OF[s['o'][0]])<b: bk.end(); l,r,b,y=page(False)      # a series name never stands alone at the foot of a page
             bk.text(l,y,s['n'],'Disp',12,INK); y-=11
             su=SERIESURL.get(s['n']) or next((COMMONS[o] for o in s['o'] if o in COMMONS),None)
             if su:
@@ -1100,14 +1185,17 @@ def sources(bk,pm):
     for k in BLIPS:
         for bl in BLIPS[k]:
             for lab,u in bl['sources']: srcs.setdefault(u,lab)
+    for lab,u in ICE['note']['sources']: srcs.setdefault(u,lab)
+    for u,lab in NOTESRC.items(): srcs.setdefault(u,lab+(' ('+{'sep':'September','oct':'October','nov':'November','dec':'December'}[u[-11:-8]]+' 2026)' if '/STC/' in u else ''))
     for part in ('print','throw','fall','scope','record'):
         sp=MICRO[part]
         for nt in sp.get('intro',[])+sp.get('paras',[])+sp.get('notes',[])+[sp[k] for k in ('kicker','reveal_live' if MICRO['record']['gbif_live'] else 'reveal') if isinstance(sp.get(k),dict)]:
             for lab,u in nt['sources']: srcs.setdefault(u,lab)
     if srcs:
-        if y-30-21*len(srcs)<b: bk.end(); l,r,b,y=page(False)
+        if y-90<b: bk.end(); l,r,b,y=page(False)
         bk.text(l,y,'Sources for the notes','Disp',12,INK); y-=14
         for u,lab in srcs.items():
+            if y-24<b: bk.end(); l,r,b,y=page(False)
             y+=7.6; y-=bk.para(ital(lab),l,y,r-l,ParagraphStyle('sl',fontName='Body',fontSize=7.6,leading=9.5,textColor=INK)); y-=5.6   # para's top sits a line above the old baseline
             uu=u.replace('https://',''); fs=6.6
             while c.stringWidth(uu,'Fig',fs)>r-l and fs>4.8: fs-=0.1

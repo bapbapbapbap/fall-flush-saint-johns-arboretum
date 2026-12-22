@@ -1,4 +1,7 @@
 const S = [
+ {g:"After the rain",id:"ant-flight",n:"Ant flight",s:"Lasius",cover:403397836,o:[403397836]},
+ {g:"After the rain",id:"chicken-of-the-woods",n:"Chicken of the woods",s:"Laetiporus sulphureus",cover:403371636,o:[403371636,403973288]},
+ {g:"After the rain",id:"fallen-tree",n:"One fallen tree",s:"Laetiporus sulphureus, Lasius",unit:"minute",cover:403980005,o:[403980005,403981218,403983794]},
  {g:"Pholiota",id:"shaggy-scalycap",n:"Shaggy scalycap",s:"Pholiota squarrosa",cover:407926539,o:[404201726,404201388,407926539,413378217,413400285,413400017]},
  {g:"Pholiota",id:"slender-pholiota",n:"Slender pholiota",s:"Pholiota spumosa",cover:412858244,o:[412858244,413245827]},
  {g:"Pholiota",id:"golden-pholiota",n:"Golden pholiota",s:"Pholiota aurivella",cover:404568078,o:[404568078,406258913,405318852,405319324,406190268,406652375,411205118,411412958,411772058]},
@@ -9,5 +12,6 @@ const S = [
  {g:"Stinky dick",id:"puffball",n:"Pear-shaped puffball",s:"Apioperdon pyriforme",tag:"Boot interaction",cover:408967118,o:[408967118]},
  {g:"Stinky dick",id:"phallus",n:"Stinkhorn egg",s:"Genus Phallus",cover:403997319,o:[403997319]},
  {g:"Stinky dick",id:"ravenels-stinkhorn",n:"Ravenel's stinkhorn",s:"Phallus ravenelii",cover:407919587,o:[407920498,407920767,407921838,407925409,407922832,407919587,408396413,411204946]},
- {g:"About the author",id:"human",n:"Human",s:"Homo sapiens",cover:406200623,o:[405789023,410012355,406200623]}
+ {g:"Thin ice",id:"velvet-foot",n:"Velvet foot",s:"Flammulina velutipes",cover:417311126,o:[417311126,419429111,421266314]},
+ {g:"About the author",id:"human",n:"Human",s:"Homo sapiens",cover:406200623,o:[410012355,405789023,406200623]}
 ];

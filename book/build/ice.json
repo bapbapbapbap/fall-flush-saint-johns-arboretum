@@ -1,0 +1,27 @@
+{
+ "_comment": "The last page of Thin ice. quote: his words, exactly as in the note on iNaturalist observation 421266314. note: three sentences, facts and sources only; it must not say climate change caused this ice.",
+ "after": "velvet-foot",
+ "photo": 776712994,
+ "quote": "Never before in December have I actually feared to fall through ice on a lake.",
+ "note": {
+  "text": "In St. Cloud the first twenty days of December averaged 10 °F above normal, and across Minnesota many large lakes stayed open well into the month. Ice on Minnesota's lakes now forms about nine days later than it did in 1967, and the season is about two weeks shorter. Worldwide, November 2026 was the first month on record more than 2 °C above the pre-industrial average, with a very strong El Niño on top of long-term warming.",
+  "sources": [
+   [
+    "National Weather Service, St. Cloud Regional Airport (December 2026)",
+    "https://www.weather.gov/media/mpx/Climate/STC/dec2026.pdf"
+   ],
+   [
+    "Minnesota DNR, \"HydroClim Minnesota\", December 2026",
+    "https://www.dnr.state.mn.us/hydroclim/hydroclim-minnesota-december-2026.html"
+   ],
+   [
+    "Minnesota Pollution Control Agency, lake ice fact sheet cc-wq2-1",
+    "https://www.pca.state.mn.us/sites/default/files/cc-wq2-1.pdf"
+   ],
+   [
+    "Copernicus Climate Change Service, November 2026",
+    "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels"
+   ]
+  ]
+ }
+}
