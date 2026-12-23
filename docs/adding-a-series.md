@@ -86,7 +86,8 @@ to the notes, pull them (step 1) and run, in `book/build/`:
 `python sync-notes.py inat-pull/observations.json`
 
 It copies the notes into `index.html` and the links into `notes.json`; `build.py` prints them in the footer, as page
-numbers. Never edit a note in `index.html` by hand.
+numbers. Never edit a note in `index.html` by hand. Where iNaturalist holds a tidied note, `his-notes.json` has his
+own wording and the book prints that. Never tidy, shorten or extend his notes.
 
 | File | What to add |
 |---|---|

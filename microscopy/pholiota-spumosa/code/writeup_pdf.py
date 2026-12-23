@@ -119,7 +119,7 @@ def main():
 
     story = []
     story += [P("Spore size of <i>Pholiota spumosa</i> from Saint John's Arboretum, Minnesota", h1),
-              P(f"Jacob Hadjiyanis, assisted by Claude · December 2026 · Version 2, with the collection coordinates corrected · CC BY 4.0 · "
+              P(f"Jacob Hadjiyanis, assisted by Claude · December 2026 · Version 2, corrected · CC BY 4.0 · "
                 f"<a href='https://doi.org/{DOI}' color='#9c6d14'>doi:{DOI}</a>", by),
               P(f"Supplement to <i>Fall Flush at Saint John's Arboretum (2026)</i>, doi:{BOOK_DOI} · "
                 f"data and code: {REPO.replace('https://', '')}", by), Spacer(1, 10)]
@@ -142,8 +142,8 @@ def main():
     # MIN 725535, 725539, 725546 and MICH 238347, Crow Wing Co., 1961-1968; TENN-F-054630, Beltrami Co., 1995;
     # MIN 956472, Carlton Co., 2013; NYSM NYSd9253, no locality).
     story += [P("Records in Minnesota", h2),
-              P("GBIF lists seven herbarium specimens of <i>P. spumosa</i> from Minnesota, collected 1961–2013 in Crow Wing, "
-                "Beltrami and Carlton counties; none is from Stearns County. On iNaturalist, 28 Minnesota observations are "
+              P("GBIF lists seven herbarium specimens of <i>P. spumosa</i> from Minnesota: six collected 1961–2013 "
+                "in Crow Wing, Beltrami and Carlton counties, and one with no date or county. None is recorded from Stearns County. On iNaturalist, 28 Minnesota observations are "
                 "identified as <i>P. spumosa</i>; none is research grade, and this is the only one whose description, comments "
                 "or fields mention spores or microscopy. Both checked 3 December 2026.")]
 
@@ -204,8 +204,8 @@ def main():
                 f"{50*SC*upp - sL['max']:.1f} µm above the longest spore measured, so it does not cut the distribution."),
               P(f"<b>Check by eye.</b> Each automatic fit was looked at without its ellipse drawn, and kept only if it was a "
                 f"single spore, in focus and not stacked. 99 of the spores had already passed this check in an earlier run "
-                f"on a smaller copy of the same frame and are matched by position (Appendix); of the 18 fits new to this run, "
-                f"12 passed and 6 failed (touching a neighbour, on the contact between two spores, soft or stacked, or "
+                f"on a smaller copy of the same frame and are matched by position (Appendix); 7 matched spots that check had rejected, and were left out; of the 18 fits new to "
+                f"this run, 12 passed and 6 failed (touching a neighbour, on the contact between two spores, soft or stacked, or "
                 f"debris). <b>n = {s['n']}.</b>")]
     story += [fig(os.path.join(FIG, "fig2_method.png"), 6.9 * inch,
                   "Fig. 2. The method on one spore. (a) The 48 rays, the 50% edge points and the fitted ellipse. "

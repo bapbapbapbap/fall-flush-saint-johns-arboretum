@@ -12,6 +12,7 @@ LABELS = ('Before', 'After', 'Host', 'Hosting', 'Same day', 'Same site', 'Compar
 
 obs = {str(r['id']): r for r in json.load(open(sys.argv[1], encoding='utf-8-sig'))}
 text = {k: r['description'] or '' for k, r in obs.items()}
+HIS = {k: v for k, v in json.load(open(f'{HERE}/his-notes.json', encoding='utf-8')).items() if k.isdigit()}   # his own wording wins over the tidied iNaturalist text
 if len(sys.argv) > 2:
     text.update({x['id']: x['new'] for x in json.load(open(sys.argv[2], encoding='utf-8-sig'))})
 
@@ -38,7 +39,7 @@ html = open(INDEX, encoding='utf-8', newline='').read()
 def row(m):
     k = m.group(1)
     if k not in obs: return m.group(0)
-    o = json.loads(m.group(2)); note, links = split(text[k])
+    o = json.loads(m.group(2)); note, links = split(text[k]); note = HIS.get(k, note)
     if o[3] != note: changed.append(k); o[3] = note
     o[0] = when.get(k, str(obs[k]['time'])[:16])
     field = next((f.split(' = ', 1)[1] for f in obs[k]['fields'] or [] if 'commons.wikimedia.org' in f), '')

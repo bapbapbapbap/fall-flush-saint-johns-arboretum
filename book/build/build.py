@@ -1075,14 +1075,14 @@ def build(path,pm):
      "Photographs and field notes by Jacob Hadjiyanis, Saint John's Arboretum, Collegeville, Minnesota, September 25 – December 21, 2026, and through the microscope on December 3. The oak and the fly agaric in About the author were found elsewhere in Minnesota. Every photograph was taken on a Samsung Galaxy S24 Ultra.",
      "Photographs and text are licensed under Creative Commons Attribution 4.0 (CC BY 4.0). Credit: Jacob Hadjiyanis.",
      "This book records what grew and how it changed; it is not a guide to identification or edibility. Many wild mushrooms are toxic, some fatally, and dangerous species can closely resemble edible ones.",
-     "Each visit carries its date, time, and the number of days since the first visit in its series, with a QR code to its record on iNaturalist (observer: ieatfrogsandbugsanddirt), where identifications, locations and every photo of the visit live. Click any photograph for its full-resolution original. Full-resolution photographs are on Wikimedia Commons as User:Manly unicorn 496. All links are listed at the back of the book.",
+     "Each visit carries its date and time, and in a series that runs longer than a day, the days since its first visit, with a QR code to its record on iNaturalist (observer: ieatfrogsandbugsanddirt), where identifications, locations and every photo of the visit live. Click any photograph for its full-resolution original. Full-resolution photographs are on Wikimedia Commons as User:Manly unicorn 496. All links are listed at the back of the book.",
      f"Identifications are the photographer's. A visit marked <i>research grade</i> has had its identification confirmed by the iNaturalist community as of {asof.strftime('%B')} {asof.day}, {asof.year}; other visits carry the photographer's identification. The QR code on each visit shows its current status.",
-     "Weather is from one station throughout, the National Weather Service's at St. Cloud Regional Airport, about 15 miles east of the arboretum.",
+     "Daily weather is from one station throughout, the National Weather Service's at St. Cloud Regional Airport, about 16 miles east of the arboretum.",
      f"DOI: doi.org/{DOI}",
      f'This book on iNaturalist: <a href="{JOURNAL}" color="#9c6d14">the journal post “Fall Flush at Saint John\'s Arboretum (2026), a free photo book”</a> by ieatfrogsandbugsanddirt, with a photo from every series.',
      f"Project files, scripts and source for this book: {REPO}",
      f"This book shows {len(FIG)-2} of the {sum(len(v[4]) for v in O.values())} photographs taken on these visits, each led by the photo its observation leads with on iNaturalist, and two taken through the microscope. Every photograph carries a figure number; the Image sources list at the back gives each figure's iNaturalist and Wikimedia Commons link.",
-     "Cover: every visit in the book, under its subject's name, each by its lead photograph; the small numbers are days since the first visit."]
+     "Cover: every visit in the book, each by its lead photograph, with each subject's name above its first; the small numbers are days since the first visit."]
     yy=b+sum(Paragraph(p,cs).wrap(W*0.72,9999)[1]+6 for p in txt)
     for p in txt: yy-=bk.para(p,l,yy,W*0.72,cs)+6
     QD=0.85*inch; bk.qr('https://doi.org/'+DOI,r-QD,b,QD,INK)

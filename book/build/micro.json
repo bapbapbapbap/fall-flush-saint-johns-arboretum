@@ -13,7 +13,7 @@
   "title": "Brown dust",
   "paras": [
    {
-    "text": "Three of the caps went gills-down on paper, half white and half black, so a print of any colour would show. Left alone, each drew a ring of brown dust: a copy of its own gills. Nothing touched the paper but the spores.",
+    "text": "Three of the caps went gills-down on paper, half white and half black, so a print of any color would show. Left alone, each drew a ring of brown dust: a copy of its own gills. Nothing touched the paper but the spores.",
     "sources": []
    }
   ],
@@ -50,7 +50,7 @@
   ],
   "paras": [
    {
-    "text": "What throws it is surface tension, the pull that holds a drop of water round: too weak to notice at human size, strong enough to throw at a spore's. The push is over in less than four millionths of a second, and the spore leaves at about a metre a second, accelerating more than ten thousand times harder than gravity pulls.",
+    "text": "What throws it is surface tension, the pull that holds a drop of water round: too weak to notice at human size, strong enough to throw at a spore's. The push is over in less than four millionths of a second, and the spore leaves at about a meter a second, accelerating more than ten thousand times harder than gravity pulls.",
     "sources": [
      [
       "Noblin, Yang & Dumais, \"Surface tension propulsion of fungal spores\"",
@@ -79,7 +79,7 @@
   "caption": "The cap on the paper, cut across its gills. Not to scale.",
   "paras": [
    {
-    "text": "Within a few thousandths of a second the air stops it, about a tenth of a millimetre out: clear of its own gill, short of the next. Then it sinks straight down the gap, far too slowly to see. In still air it would take {page_min} minutes to fall the height of this page.",
+    "text": "Within a few thousandths of a second the air stops it, about a tenth of a millimeter out: clear of its own gill, short of the next. Then it sinks straight down the gap, far too slowly to see. In still air it would take {page_min} minutes to fall the height of this page.",
     "sources": [
      [
       "Iapichino et al., \"A precise relationship among Buller's drop, ballistospore and gill morphology enables maximal packing of spores within gilled mushrooms\"",
@@ -104,7 +104,7 @@
     "sources": []
    },
    {
-    "text": "Outdoors, the fall ends under the cap in moving air. One gilled mushroom can let go of thirty thousand spores a second. Most come down close: in a model of six forest species, 95 in every 100 landed within 58 cm of the cap. The rest go where the air takes them, and high up a spore can be the seed a raindrop forms on.",
+    "text": "Outdoors, the fall ends under the cap in moving air. One gilled mushroom can let go of thirty thousand spores a second. Most come down close: in a model of six forest species, 95 in every 100 landed within 58 cm of the cap. The rest go where the air takes them, and high up a spore may be the seed a raindrop forms on.",
     "sources": [
      [
       "Hassett, Fischer & Money, \"Mushrooms as rainmakers: how spores act as nuclei for raindrops\"",
@@ -120,10 +120,10 @@
  },
  "scope": {
   "label": "SLENDER PHOLIOTA   ·   UNDER THE MICROSCOPE",
-  "title": "A fifth of a millimetre",
+  "title": "A fifth of a millimeter",
   "notes": [
    {
-    "text": "The small circle, at 40×, is the print itself: a brown speck too small for the phone's own lens to show, and through the microscope a heap of spores lying where they fell. The large circle is everything the microscope shows at 100×, a fifth of a millimetre across.",
+    "text": "The small circle, at 40×, is the print itself: a brown speck too small for the phone's own lens to show, and through the microscope a heap of spores lying where they fell. The large circle is everything the microscope shows at 100×, a fifth of a millimeter across.",
     "sources": [
      [
       "GitHub, \"fall-flush-saint-johns-arboretum/microscopy\"",
@@ -132,7 +132,7 @@
     ]
    },
    {
-    "text": "The spore beside this text is printed about {mag} times life size. It is one of {n} measured from this print. They average {L} by {W} thousandths of a millimetre, a little smaller than a human red blood cell, and the length of every one falls within the 5.5 to 8 thousandths the species' monograph gives for American collections.",
+    "text": "The spore beside this text is printed about {mag} times life size. It is one of {n} measured from this print. They average {L} by {W} thousandths of a millimeter, a little smaller than a human red blood cell, and the length of every one falls within the 5.5 to 8 thousandths the species' monograph gives for American collections.",
     "sources": [
      [
       "Hadjiyanis, \"Spore size of *Pholiota spumosa* from Saint John's Arboretum, Minnesota\"",
