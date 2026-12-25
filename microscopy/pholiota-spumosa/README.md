@@ -10,9 +10,12 @@ mean **6.90 × 4.10 µm**, Q 1.54–1.87, mean Q **1.68**. The range is the 5th�
 The 95% CI of the mean is 6.82–6.98 µm (length) and 4.06–4.13 µm (width).
 This supersedes the n = 114 run on the chat copy of the same frame (6.88 × 4.13 µm); see [200 MP rerun](#200-mp-rerun-camera-original).
 
-This matches published *P. spumosa*. Smith & Hesler (1968) give 7–9 × 4–4.5 µm, and they note that most
-North American herbarium collections under the name measure 5.5–8 × 4–4.5 µm. Spores alone do not
-separate *P. spumosa* from the rest of the "spumosa complex", so cystidia are still needed (see Next steps).
+The spores are consistent with published *P. spumosa*. Every length falls within the 5.5–8 µm that
+Smith & Hesler (1968) give for most American herbarium collections under the name, and 72 of 111 widths
+within their 4–4.5 µm; they also say the lack of macroscopic data on most of that material prevents its
+accurate identification. Their description gives 7–9 × 4–4.5 µm, from one Swedish collection whose spores
+their notes give as 7–9 × 4–5.5 µm. Separating *P. spumosa* from the rest of the "spumosa complex" would
+need cystidia (see Next steps); that is not the aim here.
 
 ![Length vs width of 111 spores from the 200 MP original, with the 40× pilot and published ranges](100x-water-200mp/figures/spore_LW.png)
 
@@ -107,9 +110,9 @@ Pairing: `100x-water-200mp/data/match_old.txt`. Per-spore data: `100x-water-200m
 | Min–max | 6.04–7.90 | 3.76–4.65 | 1.45–2.01 |
 
 **What the 7× pixels bought.** Same 99 spores, both resolutions: per-spore differences have sd 0.10 µm (length) and 0.03 µm (width);
-at equal calibration the means agree within 0.02 µm. The gain is in the edge: the 30%/70% edge-definition band on the means
-narrows from 0.21 to 0.16 µm in length and from 0.18 to 0.12 µm in width. More pixels cannot beat the optics: at 0.023 µm/px the frame
-is sampled well past what a 100× oil objective resolves (about 0.25 µm), so the original removes the undersampling and
+at equal calibration the means agree within 0.02 µm. The gain is in the edge: for the same 99 spores, the 30%/70% edge-definition
+band on the means narrows from 0.21 to 0.15 µm in length and from 0.17 to 0.12 µm in width. More pixels cannot beat the optics: at
+0.023 µm/px the frame is sampled well past what a 100× oil objective resolves (about 0.22 µm, λ/2NA at NA 1.25), so the original removes the undersampling and
 recompression of the chat copy rather than adding detail beyond the lens.
 
 | Source | Mean length (µm) | Mean width (µm) | Status |

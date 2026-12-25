@@ -111,11 +111,20 @@ def main():
     dL = [float(r["L_um"]) - float(old[pairs[r["id"]]]["L_um"]) for r in rows if r["id"] in pairs and old[pairs[r["id"]]]["clean"] == "1"]
     dW = [float(r["W_um"]) - float(old[pairs[r["id"]]]["W_um"]) for r in rows if r["id"] in pairs and old[pairs[r["id"]]]["clean"] == "1"]
     npair = len(dL)
+    # 30%/70% edge band on the means, for the same paired spores at both resolutions
+    prs = [(r, old[pairs[r["id"]]]) for r in rows if r["id"] in pairs and old[pairs[r["id"]]]["clean"] == "1"]
+    band = lambda rs, a: (np.mean([float(x[a + "_um_edge70"]) for x in rs]) - np.mean([float(x[a + "_um_edge30"]) for x in rs]))
+    bL_old, bW_old = band([o for _, o in prs], "L"), band([o for _, o in prs], "W")
+    bL_new, bW_new = band([r for r, _ in prs], "L"), band([r for r, _ in prs], "W")
 
     f = lambda x, d=2: f"{x:.{d}f}"
     sL, sW, sQ = s["L"], s["W"], s["Q"]
     notation = (f"({f(sL['min'])}–){f(sL['p5'],1)}–{f(sL['p95'],1)}(–{f(sL['max'])}) × "
                 f"({f(sW['min'])}–){f(sW['p5'],1)}–{f(sW['p95'],1)}(–{f(sW['max'])}) µm")
+
+    inL = int(((L >= 5.5) & (L <= 8)).sum()); inW = int(((W >= 4) & (W <= 4.5)).sum())
+    n7 = int((L >= 7).sum())
+    every_len = "every" if inL == len(L) else f"{inL} of {len(L)} spores'"
 
     story = []
     story += [P("Spore size of <i>Pholiota spumosa</i> from Saint John's Arboretum, Minnesota", h1),
@@ -125,13 +134,15 @@ def main():
                 f"data and code: {REPO.replace('https://', '')}", by), Spacer(1, 10)]
 
     res = Table([[P(f"<b>Summary.</b> This paper measures the spores of one collection of <i>Pholiota spumosa</i>, "
-                    f"photographed on 3 November 2026 at Saint John's Arboretum, Minnesota, from its spore print in water at "
+                    f"photographed on 3 November 2026 at Saint John's Arboretum, Minnesota, from its spore deposit in water at "
                     f"100× oil. Spores {notation}, mean <b>{f(sL['mean'])} × {f(sW['mean'])} µm</b>, "
-                    f"Q = {f(sQ['p5'])}–{f(sQ['p95'])}, Qm = <b>{f(sQ['mean'])}</b>, n = {s['n']}. "
-                    f"All {s['n']} spore lengths fall within the 5.5–8 µm Smith & Hesler (1968) report for North American "
-                    f"collections of the species, and the mean lies near the middle of their 5.5–8 × 4–4.5 µm. "
-                    f"A first record for Stearns County (GBIF holds none) and the only Minnesota iNaturalist observation of "
-                    f"the species with measured spores (3 December 2026).", box)]], colWidths=[6.9 * inch])
+                    f"Q = {f(sQ['p5'])}–{f(sQ['p95'])}, Qm = <b>{f(sQ['mean'])}</b>, n = {s['n']} spores from one collection. "
+                    f"They are consistent with published <i>P. spumosa</i>: {every_len} "
+                    f"length falls within the 5.5–8 µm that Smith & Hesler (1968) give for most American herbarium "
+                    f"collections under the name, and {inW} of {s['n']} widths within their 4–4.5 µm. "
+                    f"GBIF holds no Stearns County record of the species, and this is the only Minnesota iNaturalist "
+                    f"observation of it whose record mentions spores or microscopy (both checked 3 December 2026).", box)]],
+                colWidths=[6.9 * inch])
     res.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), HexColor('#f1ede4')), ("LEFTPADDING", (0, 0), (-1, -1), 10),
                              ("RIGHTPADDING", (0, 0), (-1, -1), 10), ("TOPPADDING", (0, 0), (-1, -1), 8),
                              ("BOTTOMPADDING", (0, 0), (-1, -1), 9)]))
@@ -155,12 +166,13 @@ def main():
                 f"14:11 "
                 f"(<a href='https://www.inaturalist.org/observations/{OBS}' color='#9c6d14'>inaturalist.org/observations/{OBS}</a>; "
                 f"revisited 6 November, <a href='https://www.inaturalist.org/observations/{OBS2}' color='#9c6d14'>observations/{OBS2}</a>). "
-                f"Dried specimen and mulch sample kept by the author. Both visits are photographed in <i>Fall Flush at Saint "
+                f"Voucher: dried, kept frozen by the author, with a mulch sample. Both visits are photographed in <i>Fall Flush at Saint "
                 f"John's Arboretum (2026)</i> (Hadjiyanis 2026, <a href='https://doi.org/{BOOK_DOI}' color='#9c6d14'>"
                 f"doi:{BOOK_DOI}</a>), the book this paper supplements.")]
 
     story += [P("2. Microscopy", h2),
-              P("Spores from the print were dispersed in water under a coverslip and examined on 3 December 2026 with an "
+              P("Spores from the deposit, made on 4 November and kept in an office until 3 December 2026, were dispersed in water "
+                "under a coverslip and examined that day with an "
                 "Evident (Olympus) CX23 brightfield microscope (CX23RTFS2): 10× eyepiece, field number 20, "
                 "Plan 100× oil-immersion objective. The image was taken by hand through the eyepiece "
                 "with a Samsung Galaxy S24 Ultra in its 200-megapixel mode (16320 × 12240 pixels; "
@@ -184,7 +196,7 @@ def main():
 
     story += [P("4. Measurement", h2),
               P("The method is in <font face='Fig'>code/measure_spores.py</font> and <font face='Fig'>code/spore_measure.py</font>. "
-                "Limits are given in µm at this frame's scale."),
+                "Limits are given in µm at this frame's scale. Spores in face and profile view were measured together."),
               P(f"<b>Image.</b> The green channel, the most densely sampled on a Bayer sensor, divided by its own background "
                 f"(Gaussian blur, σ = {80*SC*upp:.0f} µm) so that background reads 1."),
               P("<b>Candidates.</b> Laplacian-of-Gaussian blob detection at the scale of a spore finds candidate spots inside "
@@ -201,7 +213,7 @@ def main():
                 f"no uncovered arc wider than 150°; {18*SC*upp:.1f} &lt; <i>L</i> &lt; {50*SC*upp:.1f} µm, "
                 f"{12*SC*upp:.1f} &lt; <i>W</i> &lt; {36*SC*upp:.1f} µm and 1.0 ≤ Q &lt; 2.4; fitted centre within "
                 f"{12*SC*upp:.1f} µm of the candidate. 124 spores passed. The length limit sits "
-                f"{50*SC*upp - sL['max']:.1f} µm above the longest spore measured, so it does not cut the distribution."),
+                f"{50*SC*upp - sL['max']:.1f} µm above the longest spore measured; fits outside the limits are not recorded."),
               P(f"<b>Check by eye.</b> Each automatic fit was looked at without its ellipse drawn, and kept only if it was a "
                 f"single spore, in focus and not stacked. 99 of the spores had already passed this check in an earlier run "
                 f"on a smaller copy of the same frame and are matched by position (Appendix); 7 matched spots that check had rejected, and were left out; of the 18 fits new to "
@@ -227,8 +239,9 @@ def main():
               ["Minimum–maximum"] + [f"{f(s[k]['min'])}–{f(s[k]['max'])}" for k in "LWQ"]]
     story += [KeepTogether([res_head, table(rows_t, [1.7 * inch, 1.6 * inch, 1.6 * inch, 1.4 * inch]), Spacer(1, 8)])]
     story += [fig(os.path.join(FIG, "fig3_histograms.png"), 6.9 * inch,
-                  f"Fig. 3. Length, width and Q of the {s['n']} spores. Shaded: Smith & Hesler (1968), American herbarium "
-                  f"collections of <i>P. spumosa</i> (5.5–8 × 4–4.5 µm). Dashed: their Swedish collection's length (7–9 µm)."),
+                  f"Fig. 3. Length, width and Q of the {s['n']} spores. Shaded: Smith & Hesler (1968), most American herbarium "
+                  f"collections under the name (5.5–8 × 4–4.5 µm). Dashed: their description's length, from a Swedish "
+                  f"collection (7–9 µm)."),
               fig(os.path.join(FIG, "fig4_lw.png"), 4.8 * inch,
                   "Fig. 4. Length against width for each spore, with the ranges in Smith & Hesler (1968) and the three spores "
                   "of the 40× dry pilot (Appendix)."),
@@ -239,35 +252,34 @@ def main():
               table([["Source", "Mean length (µm)", "Mean width (µm)", "Note"],
                      [f"Sampling, n = {s['n']}", f"{f(sL['lo'])}–{f(sL['hi'])}", f"{f(sW['lo'])}–{f(sW['hi'])}", "95% CI"],
                      ["Edge definition, 30% / 70%", f"{f(e30L)}–{f(e70L)}", f"{f(e30W)}–{f(e70W)}", "where the edge is read"],
-                     ["Scale", "a few %", "a few %", Paragraph("rests on the nominal field number and objective "
-                      "magnification; ±3% is ±0.2 µm on length", ParagraphStyle('t', fontName='Fig', fontSize=8.6, leading=10.5, textColor=INK))]],
+                     ["Scale", "not measured", "not measured", Paragraph("rests on the nominal field number and objective "
+                      "magnification; no stage micrometer", ParagraphStyle('t', fontName='Fig', fontSize=8.6, leading=10.5, textColor=INK))]],
                     [1.75 * inch, 1.25 * inch, 1.25 * inch, 2.65 * inch]), Spacer(1, 6),
               P(f"Repeat measurement agrees: the same {npair} spores measured on a 7.4× smaller copy of the frame differ "
                 f"per spore by sd {np.std(dL, ddof=1):.2f} µm in length and {np.std(dW, ddof=1):.2f} µm in width, and that "
                 f"copy's field-stop fit lands within 0.5% of this one (Appendix).")]
 
-    inL = int(((L >= 5.5) & (L <= 8)).sum()); inW = int(((W >= 4) & (W <= 4.5)).sum())
-    ciL = s['t'] * sL['sd'] / math.sqrt(s['n']); ciW = s['t'] * sW['sd'] / math.sqrt(s['n'])
-    edL = max(sL['mean'] - e30L, e70L - sL['mean'])
-    wlo, whi = (sL['mean'] - ciL - edL) * 0.95, (sL['mean'] + ciL + edL) * 1.05
+    nWlo, nWhi = int((W < 4).sum()), int((W > 4.5).sum())
+    wparts = [f"{nWlo} lie below 4.0 µm (down to {f(sW['min'])})" if nWlo else "",
+              f"{nWhi} above 4.5 µm (up to {f(sW['max'])})" if nWhi else ""]
     story += [P("8. Comparison with published measurements", h2),
-              P("Smith & Hesler (1968) took the spore size in their description of <i>P. spumosa</i>, 7–9 × 4–4.5 µm, from a "
-                "single collection made in Sweden, and add that most collections under the name in American herbaria measure "
-                "5.5–8 × 4–4.5 µm. For a Minnesota collection the American figure is the comparison that applies (Fig. 3, Fig. 4)."),
-              P(f"<b>Length.</b> All {inL} of {s['n']} spores fall within 5.5–8 µm ({f(sL['min'])}–{f(sL['max'])} µm). The mean, "
-                f"{f(sL['mean'])} µm, sits near the middle of the range and stays inside it with every uncertainty taken at once: "
-                f"sampling, edge definition and a ±5% error in scale give {wlo:.1f}–{whi:.1f} µm."),
-              P(f"<b>Width.</b> {inW} of {s['n']} spores fall within 4–4.5 µm; the other {s['n']-inW} lie between "
-                f"{f(sW['min'])} and 4.0 µm. The mean, {f(sW['mean'])} µm, is inside."),
-              P(f"<b>Precision.</b> The 95% intervals on the means, ±{ciL:.2f} µm in length and ±{ciW:.2f} µm in width, are "
-                f"finer than the 0.5 µm steps in which the published ranges are written."),
+              P("Smith & Hesler (1968) give 7–9 × 4–4.5 µm in their description of <i>P. spumosa</i> and took its microscopic "
+                "data from a single collection made in Sweden, whose spores their notes give as 7–9 × 4–5.5 µm. They add that "
+                "most collections under the name in American herbaria measure 5.5–8 × 4–4.5 µm, and that the lack of "
+                "macroscopic data on most of that material prevents its accurate identification. Both ranges are "
+                "compared below (Fig. 3, Fig. 4)."),
+              P(f"<b>Length.</b> {'All' if inL == s['n'] else inL} {s['n'] if inL == s['n'] else 'of ' + str(s['n'])} spores "
+                f"fall within 5.5–8 µm ({f(sL['min'])}–{f(sL['max'])} µm); {n7} reach 7 µm, the lower end of the "
+                f"description's 7–9 µm."),
+              P(f"<b>Width.</b> {inW} of {s['n']} spores fall within 4–4.5 µm; of the rest, "
+                f"{' and '.join(x for x in wparts if x)}. The mean, {f(sW['mean'])} µm, is inside."),
               P("Together with the field characters (viscid caps, pale yellow young gills, clustered growth in wood-chip mulch, "
-                "a cinnamon-brown print), the spores are consistent with <i>P. spumosa</i> and support identification at species "
-                "rather than at genus.")]
+                "a cinnamon-brown print), the spores are consistent with <i>P. spumosa</i>.")]
 
     story += [P("9. Limitations", h2),
               P("The scale rests on the nominal field number and objective magnification; no stage micrometer image was "
-                "obtained. Cystidia and the germ pore were not examined. One collection, one print and one frame were measured.")]
+                "obtained. Face and profile views were not separated. Cystidia and the germ pore were not examined. "
+                "One collection, one print and one frame were measured.")]
 
     story += [P("10. Data and code", h2),
               P(f"Per-spore measurements, every automatic fit, the photographs, the code and the commands that reproduce "
@@ -292,13 +304,14 @@ def main():
     story += [P("Appendix: earlier measurements of the same print", h2),
               P(f"<b>40× dry pilot.</b> Print spores mounted dry, 40× / 0.65 objective, "
                 f"n = {len(Lp)}: {f(Lp.mean())} × {f(Wp.mean())} µm. A dry mount shifts the apparent spore edge, and three spores "
-                f"cannot give a mean; not used.", small),
+                f"are too few for a reliable mean; not used.", small),
               P(f"<b>100× frame, small copy.</b> The same frame, first measured on a copy 7.4 times smaller "
                 f"(1659 × 2212 px, recompressed): n = {s0['n']}, {f(s0['L']['mean'])} × {f(s0['W']['mean'])} µm, Q "
                 f"{f(s0['Q']['mean'])}. With every pixel limit scaled by 7.378, {npair} of those spores refit on the full frame "
                 f"and 15 did not. Per-spore differences average {np.mean(dL):+.2f} µm (length) and {np.mean(dW):+.2f} µm "
-                f"(width), mostly from the field-stop fit, which reads 0.5% wider on the full frame; the 30%/70% edge band "
-                f"narrows from 0.21 to {e70L-e30L:.2f} µm (length) and 0.18 to {e70W-e30W:.2f} µm (width).", small)]
+                f"(width), mostly from the field-stop fit, which reads 0.5% wider on the full frame. For the {npair} spores "
+                f"measured on both, the 30%/70% edge band narrows from {bL_old:.2f} to {bL_new:.2f} µm (length) and "
+                f"{bW_old:.2f} to {bW_new:.2f} µm (width).", small)]
 
     def page(c, doc):
         c.saveState()

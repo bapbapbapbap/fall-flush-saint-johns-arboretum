@@ -26,7 +26,7 @@ Lp, Wp = load(os.path.join(HERE, "..", "data", "clean_spores.csv"))
 
 fig, ax = plt.subplots(figsize=(7, 5.2), dpi=150)
 ax.add_patch(Rectangle((7, 4), 2, 0.5, fill=False, ls="--", lw=1.2, ec="#888"))
-ax.text(9.0, 4.52, "Smith & Hesler 1968, P. spumosa: 7–9 × 4–4.5", ha="right", va="bottom", fontsize=8, color="#666")
+ax.text(9.0, 4.52, "Smith & Hesler 1968, description: 7–9 × 4–4.5", ha="right", va="bottom", fontsize=8, color="#666")
 ax.add_patch(Rectangle((5.5, 4), 2.5, 0.5, fill=True, alpha=0.08, ec="none", fc="#444"))
 ax.text(5.52, 4.48, "US herbarium material\nunder that name: 5.5–8 × 4–4.5", va="top", fontsize=8, color="#666")
 ax.scatter(L, W, s=14, c="#2a6f97", alpha=0.75, lw=0, label=f"100× oil, water mount (n={len(L)})")
