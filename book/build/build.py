@@ -405,7 +405,7 @@ def visit_pages(bk,v,top0=None):
             off=(Hh-bh)*0.42
             draw_photos(bk,pl,l,top-off,v.oid)
         # footer: the series to scale, and the record
-        timeline(bk,v.story,v.oid,l,B+0.66*inch,2.4*inch)
+        if not oneday(v.story): timeline(bk,v.story,v.oid,l,B+0.66*inch,2.4*inch)   # a one-day series has no line to place it on
         if i==0:
             QS=0.56*inch; url=f'https://www.inaturalist.org/observations/{v.oid}'
             bk.qr(url,r-QS,B+0.26*inch,QS,INK)
@@ -521,27 +521,29 @@ def timemap(bk,story,l,W,ybot,ylim):
     yaxis=ythumb+th+0.62*inch
     ax0,ax1=l,l+W
     def ax(d): return ax0+(ax1-ax0)*(d/sp if sp else 0.5)
-    c.setStrokeColor(INK); c.setLineWidth(0.6); c.line(ax0,yaxis,ax1,yaxis)
+    if oneday(story): ax=lambda d: None   # one day: no time line, each thumbnail carries its clock time
+    else: c.setStrokeColor(INK); c.setLineWidth(0.6); c.line(ax0,yaxis,ax1,yaxis)
     # day ticks every 7 days, faint
     c.setFont('Fig',6.2)
     for d in [] if oneday(story) else range(0,sp+1,7 if sp>14 else (1 if sp<=7 else 2)):
         c.setStrokeColor(FAINT); c.setLineWidth(0.4); c.line(ax(d),yaxis,ax(d),yaxis+3)
     days=sorted({at(story,o) for o in obs}); clock={at(story,o):ftime(o) for o in obs} if oneday(story) else {}
     lastx=-99; lev=0
-    for d in days:
+    for d in ([] if clock else days):
         c.setFillColor(GOLD); c.circle(ax(d),yaxis,2.4,stroke=0,fill=1)
         lev=lev+1 if ax(d)-lastx<15 else 0; lastx=ax(d)
         if lev: c.setStrokeColor(FAINT); c.setLineWidth(0.4); c.line(ax(d),yaxis+3,ax(d),yaxis+5+lev*9)
         if clock:
             tw_=c.stringWidth(clock[d],'FigS',7.5); bk.text(min(max(ax(d)-tw_/2,ax0),ax1-tw_),yaxis+7+lev*9,clock[d],'FigS',7.5,GOLD)
         else: bk.text(ax(d),yaxis+7+lev*9,f'{d}','FigS',7.5,GOLD,center=True)
-    bk.text(ax0,yaxis+20+9*max(0,lev),fdate(obs[0]).upper() if clock else 'DAY','FigS',6,DIM,cs=1.4)
+    if not clock: bk.text(ax0,yaxis+20+9*max(0,lev),'DAY','FigS',6,DIM,cs=1.4)
     if SHOWRAIN and not oneday(story) and sp>=21: rainfall(bk,story,ax,yaxis+1.02*inch,sp)
     for k,o in enumerate(obs):
         x=x0+k*(side+G); p=PH_OF[o][0]
         c.setStrokeColor(FAINT); c.setLineWidth(0.45)
-        c.line(x+side/2,ythumb+th,x+side/2,ythumb+th+0.16*inch)
-        c.line(x+side/2,ythumb+th+0.16*inch,ax(at(story,o)),yaxis-3)
+        if not clock:
+            c.line(x+side/2,ythumb+th,x+side/2,ythumb+th+0.16*inch)
+            c.line(x+side/2,ythumb+th+0.16*inch,ax(at(story,o)),yaxis-3)
         c.drawImage(thumb(p,side,th),x,ythumb,side,th)
         c.linkRect('',f'o:{o}',(x,ythumb,x+side,ythumb+th),relative=0)
         bk.text(x,ythumb-9,clock[at(story,o)] if clock else fdate(o).upper(),'FigS',6,GOLD,cs=0.5)
@@ -672,7 +674,7 @@ def plate_cover(bk,ground):
         yb=yt-lab-side; c.drawImage(crop(PH_OF[o][0],*cr,px_) if cr else sqc(PH_OF[o][0],px_),x,yb,side,side)
         c.linkRect('',f'o:{o}',(x,yb,x+side,yb+side),relative=0)
         st_=next(x for x in S if o in x['o']); d=str(day(st_,o)-day(st_,f0)); c.setFont('FigS',6.4); tw_=c.stringWidth(d,'FigS',6.4)
-        if cv.get('all') and (oneday(st_) or start and (nxt is None or nxt[3])): continue      # seen on one day only: no days to count
+        if cv.get('all') and (not cv.get('numbers',True) or oneday(st_) or start and (nxt is None or nxt[3])): continue      # no day numbers on the cover
         c.setFillColor(Color(0.05,0.08,0.06,0.62)); c.rect(x,yb,tw_+6,10,stroke=0,fill=1)
         c.setFillColor(gold); c.drawString(x+3,yb+3,d)
     L=x0+M+edge; R=x0+TW-M-edge   # title and byline on the mosaic's edges
@@ -1082,7 +1084,7 @@ def build(path,pm):
      f'This book on iNaturalist: <a href="{JOURNAL}" color="#9c6d14">the journal post “Fall Flush at Saint John\'s Arboretum (2026), a free photo book”</a> by ieatfrogsandbugsanddirt, with a photo from every series.',
      f"Project files, scripts and source for this book: {REPO}",
      f"This book shows {len(FIG)-2} of the {sum(len(v[4]) for v in O.values())} photographs taken on these visits, each led by the photo its observation leads with on iNaturalist, and two taken through the microscope. Every photograph carries a figure number; the Image sources list at the back gives each figure's iNaturalist and Wikimedia Commons link.",
-     "Cover: every visit in the book, each by its lead photograph, with each subject's name above its first; the small numbers are days since the first visit."]
+     "Cover: every visit in the book, each by its lead photograph, with each subject's name above its first."]
     yy=b+sum(Paragraph(p,cs).wrap(W*0.72,9999)[1]+6 for p in txt)
     for p in txt: yy-=bk.para(p,l,yy,W*0.72,cs)+6
     QD=0.85*inch; bk.qr('https://doi.org/'+DOI,r-QD,b,QD,INK)

@@ -16,11 +16,11 @@ This repository is the project's home: the book, the photos, and everything used
 print and share. DOI: [10.5281/zenodo.24735471](https://doi.org/10.5281/zenodo.24735471), which always resolves to the newest version
 (archived on [Zenodo](https://doi.org/10.5281/zenodo.24735471)).
 
-- 228 photos across 56 visits, one visit to a page (a single-visit series shares its page with its opener), each led by its first photo with the days since its series began set large. Each page's photos are arranged to fill it.
-- Every series of more than one visit opens with its visits drawn to scale on a time axis; each of its visit pages carries the same axis with that visit marked.
+- 228 photos across 56 visits, one visit to a page (a single-visit series shares its page with its opener), each led by its first photo, with the days since its series began set large (the date or the clock time where a series has no days to count). Each page's photos are arranged to fill it.
+- Every series that runs over more than one day opens with its visits drawn to scale on a time axis, and each of its visit pages carries the same axis with that visit marked. One fallen tree, three visits on one morning, opens with its three photos and their clock times.
 - Field notes are printed in his own words (`book/build/his-notes.json`).
 - Fifteen photos are printed full-bleed, and five series close with a time-lapse plate (`book/build/layout.json`).
-- The cover shows every visit in the book, all 56, in an even grid, 8 by 7.
+- The cover shows every visit in the book, all 56, in an even grid, 8 by 7, with no numbers on the pictures.
 - Every photo has a figure number. The Image sources list at the back gives each figure's iNaturalist photo and
   Wikimedia Commons file, grouped by series and visit.
 - Print PDF: 8.5×11 in, 122 pages (the last blank), with bleed (8.625×11.25 in), fonts embedded, ready for a print shop or print-on-demand.

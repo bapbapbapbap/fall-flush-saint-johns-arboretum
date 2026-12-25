@@ -100,6 +100,7 @@
  "rain": true,
  "cover": {
   "all": true,
+  "numbers": false,
   "one_run": [
    "fallen-tree",
    "ant-flight"
