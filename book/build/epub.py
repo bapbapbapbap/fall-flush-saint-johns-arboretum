@@ -136,7 +136,10 @@ def lapse(st):
 def plate(sid):
     """time-lapse plate closing a series, as in print"""
     spec=LAYOUT['plates'][sid]; groups=[]
-    if spec=='pair':
+    if isinstance(spec,dict) and 'diptych' in spec:
+        ph=spec['diptych']; obs=[next(k for k,v in PH_OF.items() if p in v) for p in ph]
+        groups.append((next(t for t in S if t['id']==sid)['n'],list(zip(obs,ph))))
+    elif spec=='pair':
         ph=[p for p,*_ in LAYOUT['pair_crops']]; obs=[next(k for k,v in PH_OF.items() if p in v) for p in ph]
         groups.append(('Golden pholiota',list(zip(obs,ph))))
     else:

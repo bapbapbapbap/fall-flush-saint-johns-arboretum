@@ -1,5 +1,5 @@
 {
- "_comment": "Layout choices for the v4 book. full_bleed: photos (iNaturalist photo ids) printed edge to edge on their own page, right after their visit's first page; use photos with a full-resolution original. plates: series ids (from S.js) that close with a time-lapse plate, and the series whose repeat subjects it shows; \"pair\" uses pair_crops. pair_crops: the golden pholiota pair, [photo id, crop centre x, crop centre y, share of the short side kept]. Edit and rebuild. subjects: visits in a series that are not the series' own fruiting, by observation id, with the label shown under their thumbnail; they are kept out of the time-lapse rows. standing: the author's place in the arboretum's iNaturalist fungus and lichen project on the date checked, printed on the About the author page. one_page: visits (observation ids) held to a single page even if the lead photo prints smaller than usual. strip_height: caps the thumbnails of a series opener, in points, so an old page keeps its v5 size. rain: true draws daily rain above the time map of series of three weeks or more. cover: rows set by hand before and after the ones worked out from the series. hand: visits laid out by hand, same form as v5-pages.json; the two chicken of the woods visits face each other, lead photos the same size either side of the gutter. framing: photos printed as he cropped them for iNaturalist, as a box in upright pixels of the phone original. cover.leave_out: visits kept off the cover; the day numbers still count from the first visit.",
+ "_comment": "Layout choices for the v4 book. full_bleed: photos (iNaturalist photo ids) printed edge to edge on their own page, right after their visit's first page; use photos with a full-resolution original. plates: series ids (from S.js) that close with a time-lapse plate, and the series whose repeat subjects it shows; \"pair\" uses pair_crops; {\"diptych\": [before, after]} sets two photos side by side on a dark page, labelled by day; with \"first\": true it comes right after the series opener, before the visits. pair_crops: the golden pholiota pair, [photo id, crop centre x, crop centre y, share of the short side kept]. Edit and rebuild. subjects: visits in a series that are not the series' own fruiting, by observation id, with the label shown under their thumbnail; they are kept out of the time-lapse rows. standing: the author's place in the arboretum's iNaturalist fungus and lichen project on the date checked, printed on the About the author page. one_page: visits (observation ids) held to a single page even if the lead photo prints smaller than usual. strip_height: caps the thumbnails of a series opener, in points, so an old page keeps its v5 size. rain: true draws daily rain above the time map of series of three weeks or more. cover: rows set by hand before and after the ones worked out from the series. hand: visits laid out by hand, same form as v5-pages.json; the two chicken of the woods visits face each other, lead photos the same size either side of the gutter. framing: photos printed as he cropped them for iNaturalist, as a box in upright pixels of the phone original. cover.leave_out: visits kept off the cover; the day numbers still count from the first visit.",
  "subjects": {
   "405318852": "Another tree"
  },
@@ -16,12 +16,13 @@
   746756872,
   745412741,
   740657051,
-  740657078,
   741801721,
-  741803967,
-  776718242
+  776718242,
+  741801479,
+  741807650
  ],
  "plates": {
+  "chicken-of-the-woods": {"diptych": [740605604, 741791534], "first": true},
   "shaggy-scalycap": [
    "shaggy-scalycap"
   ],
@@ -162,15 +163,13 @@
      78.0,
      382.4,
      509.9
-    ]
-   ],
-   [
+    ],
     [
      741791584,
-     0,
-     212,
-     511.2,
-     383.4
+     388.72,
+     495.89,
+     122.68,
+     92.01
     ]
    ]
   ],

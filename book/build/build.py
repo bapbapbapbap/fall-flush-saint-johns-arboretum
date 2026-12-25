@@ -433,6 +433,21 @@ def plate_page(bk,key):
     c=bk.c; spec=PLATES[key]
     c.setFillColor(HexColor('#141b16')); c.rect(0,0,PW,PH,stroke=0,fill=1)
     ink=HexColor('#efe9dc'); gold=HexColor('#c9963a'); dim=HexColor('#8f978b')
+    if isinstance(spec,dict) and 'diptych' in spec:     # before and after, side by side, as large as the page allows
+        pair=spec['diptych']; obs=[oid_of(p) for p in pair]
+        st=next(x for x in S if x['id']==key)
+        gut=0.08*inch; side=0.35*inch
+        w=(PW-2*side-gut)/2; a=min(aspect(p) for p in pair); h=w/a
+        hmax=PH-2*B-1.6*inch
+        if h>hmax: h=hmax; w=h*a
+        x0=(PW-(2*w+gut))/2; y0=(PH-h)/2+0.15*inch
+        bk.text(x0,y0+h+0.3*inch,st['n'].upper(),'FigS',7,gold,cs=1.6)
+        for k,(p,o) in enumerate(zip(pair,obs)):
+            x=x0+k*(w+gut)
+            c.drawImage(thumb(p,w,h),x,y0,w,h); c.linkRect('',f'o:{o}',(x,y0,x+w,y0+h),relative=0)
+            bk.text(x,y0-0.24*inch,'DAY','FigS',6.4,gold,cs=1.2); bk.text(x+20,y0-0.245*inch,str(day(st,o)),'FigS',10,ink)
+            c.setFont('Fig',6.8); c.setFillColor(dim); c.drawString(x+36,y0-0.24*inch,'·   '+fdate(o).upper())
+        c.showPage(); bk.n+=1; return
     groups=[]
     if spec=='pair':
         obs=[next(k for k,v_ in PH_OF.items() if p in v_) for p,*_ in PLATE]
@@ -558,7 +573,7 @@ def timemap(bk,story,l,W,ybot,ylim):
 def subj(o): return LAYOUT.get('subjects',{}).get(str(o),O[o][2])
 def o_of(p): return next(k for k,v in PH_OF.items() if p in v)
 SUPPORT={406258913,406451182,407925409,413400285,404201726,413400017,403994840,410012355,406200623}
-DIVIDER={'After the rain':741801669,'Thin ice':768687697,'Peak fall colors 2026':749742814,'Stinky dick':750706107}
+DIVIDER={'After the rain':741801669,'Thin ice':776713021,'Peak fall colors 2026':749742814,'Stinky dick':750706107}
 def divider(bk,group,stories):
     c=bk.c; bk.mark('g:'+group); c.bookmarkPage('g:'+group)
     cand=[PH_OF[stories[0]['cover']][0]]+[PH_OF[o][0] for st in stories for o in st['o']]
@@ -567,9 +582,7 @@ def divider(bk,group,stories):
     if group=='About the author':
         c.setFillColor(HexColor('#16211a')); c.rect(0,0,PW,PH,stroke=0,fill=1)
     else:
-        bk.bleedimg(img(cand[0]),0.72,0.95,'g_'+re.sub(r'\W','',group))
-        c.setFont('Fig',6.5); c.setFillColor(Color(1,1,1,0.6)); xr=bk.x0+TW-(OUT if bk.recto else INN)
-        c.drawRightString(xr,B+0.42*inch,f'{FIG[cand[0]]}')
+        bk.bleedimg(img(cand[0]),0.72,0.95,'g_'+re.sub(r'\W','',group)+f'_{cand[0]}')   # no photo number: the photo is numbered where its series prints it
     l=bk.x0+(INN if bk.recto else OUT); Wd=TW-INN-OUT
     fs=58
     while c.stringWidth(group,'Disp',fs)>Wd and fs>24: fs-=1
@@ -1121,8 +1134,10 @@ def build(path,pm):
         for s in sts:
             c.addOutlineEntry(s['n'],'s:'+s['id'],1)
             top0=opener(bk,s)
+            first=isinstance(PLATES.get(s['id']),dict) and PLATES[s['id']].get('first') and not top0   # a plate set before the visits
+            if first: plate_page(bk,s['id'])
             for k,o in enumerate(s['o'],1): visit_pages(bk,Visit(s,o,k),top0 if k==1 else None)
-            if s['id'] in PLATES: plate_page(bk,s['id'])
+            if s['id'] in PLATES and not first: plate_page(bk,s['id'])
             if s['id']==MICRO['after']: micro_pages(bk,s)
             if s['id']==ICE['after']: ice_page(bk,s)
     # about the photographs
