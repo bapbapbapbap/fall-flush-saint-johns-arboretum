@@ -156,7 +156,7 @@
  },
  "record": {
   "label": "SLENDER PHOLIOTA   ·   ON THE RECORD",
-  "title": "Seven before this one",
+  "title": "Not yet on the record",
   "gbif_live": false,
   "paras": [
    {
@@ -182,11 +182,15 @@
     ]
    },
    {
-    "text": "GBIF has seven slender pholiota from Minnesota, every one a dried specimen in a herbarium, the oldest collected in 1961. One has no place or date at all. Not one of the seven comes with a measurement of its spores.",
+    "text": "GBIF has seven slender pholiota from Minnesota, every one a dried specimen in a herbarium. Two are parts of one collection, so they come from six finds; the oldest, labelled only \"Minnesota\", was collected in 1911. One, from Pelican Lake in 1961, has its spores measured: about 8.4 by 4.5 thousandths of a millimeter, from a slice of gill, written on a card in its packet.",
     "sources": [
      [
       "GBIF, *Pholiota spumosa* in Minnesota",
       "https://www.gbif.org/occurrence/search?taxon_key=9109424&country=US&state_province=Minnesota"
+     ],
+     [
+      "Hadjiyanis, \"Spore size of *Pholiota spumosa* from Saint John's Arboretum, Minnesota\"",
+      "https://doi.org/10.5281/zenodo.24811123"
      ]
     ]
    }
@@ -221,11 +225,11 @@
     ]
    ]
   },
-  "map_caption": "Slender pholiota from Minnesota in GBIF, by where they were collected; a seventh, filed under the old name *Flammula spumosa*, has no place. Gold: this collection.",
+  "map_caption": "Slender pholiota from Minnesota in GBIF, by where they were collected; one more, collected in 1911 and filed under the old name *Flammula spumosa*, has no place. Gold: this collection.",
   "points": [
    [
     "Pelican Lake, Crow Wing Co.",
-    "1961–68, four specimens",
+    "1961–68, three collections",
     46.551903,
     -94.172468,
     "Crow Wing",

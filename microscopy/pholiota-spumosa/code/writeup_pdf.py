@@ -142,7 +142,9 @@ def main():
                     f"length falls within the 5.5–8 µm that Smith & Hesler (1968) give for most American herbarium "
                     f"collections under the name, and {inW} of {s['n']} widths within their 4–4.5 µm. "
                     f"Neither GBIF nor MyCoPortal holds a Stearns County record of the species, and this is the only "
-                    f"Minnesota iNaturalist observation of it whose record mentions spores or microscopy.", box)]],
+                    f"Minnesota iNaturalist observation of it whose record mentions spores or microscopy. The one earlier Minnesota "
+                    f"spore size found, on the label of a 1961 collection, is about 8.36 × 4.54 µm, a single value from a gill "
+                    f"section, longer than any spore measured here.", box)]],
                 colWidths=[6.9 * inch])
     res.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), HexColor('#f1ede4')), ("LEFTPADDING", (0, 0), (-1, -1), 10),
                              ("RIGHTPADDING", (0, 0), (-1, -1), 10), ("TOPPADDING", (0, 0), (-1, -1), 8),
@@ -153,17 +155,26 @@ def main():
     # GBIF: api.gbif.org/v1/occurrence/search?taxonKey=9109424&country=US&stateProvince=Minnesota (7 preserved specimens:
     # MIN 725535, 725539, 725546 and MICH 238347, Crow Wing Co., 1961-1968; TENN-F-054630, Beltrami Co., 1995;
     # MIN 956472, Carlton Co., 2013; NYSM NYSd9253, no locality).
+    sp = lambda cat, key: f"<a href='{GBIF_OCC}{key}' color='#9c6d14'>{cat}</a>"
     story += [P("Records in Minnesota", h2),
-              P("GBIF lists seven herbarium specimens of <i>P. spumosa</i> from Minnesota: six collected 1961–2013 "
-                "in Crow Wing, Beltrami and Carlton counties, and one with no date or county. None is recorded from Stearns County. "
-                f"MyCoPortal, searched with synonyms, lists two Minnesota specimens: one of those seven (MICH 238347, Crow Wing "
-                f"County, 1961; <a href='{GBIF_OCC}1989208832' color='#9c6d14'>gbif.org/occurrence/1989208832</a>) and a "
-                f"1924 Minneapolis collection filed as <i>P. graveolens</i> (MICH 238030; "
-                f"<a href='{GBIF_OCC}1988681266' color='#9c6d14'>gbif.org/occurrence/1988681266</a>), which MyCoPortal lists as "
-                "a synonym and Smith & Hesler (1968) treat as a separate species of the complex. Neither is from Stearns County. "
-                "On iNaturalist, 28 Minnesota observations are "
-                "identified as <i>P. spumosa</i>; none is research grade, and this is the only one whose description, comments "
-                "or fields mention spores or microscopy. GBIF and iNaturalist checked 3 December 2026, MyCoPortal 25 December 2026.")]
+              P("GBIF lists seven herbarium specimens of <i>P. spumosa</i> from Minnesota; their labels, photographed and read on "
+                "25 December 2026, add what the database leaves out. Two are duplicates of one collection, M. G. Weaver's 10-4-61-P17 "
+                f"from Pelican Township, Crow Wing County, 4 October 1961 ({sp('MIN 725535', 2268239567)}, "
+                f"{sp('MICH 238347', 1989208832)}), determined by R. L. Shaffer; both packets hold a copy of Weaver's notes. "
+                f"Weaver's later collections from the same township ({sp('MIN 725539', 2268239571)}, 1964; "
+                f"{sp('MIN 725546', 2268239929)}, 1968) carry his own names with question marks. The rest are from Bemidji, "
+                f"Beltrami County ({sp('TENN-F-054630', 1990326699)}, 1995), Cloquet, Carlton County "
+                f"({sp('MIN 956472', 2268308494)}, 2013, recorded as sequenced), and one labelled only \"Minnesota\", collected "
+                f"by Mrs. M. S. Whetstone and dated 1911 ({sp('NYSM NYSd9253', 3414037235)}). Seven specimens, six "
+                "collections, none from Stearns County. MyCoPortal, searched with synonyms, adds a second Whetstone collection, "
+                f"from Minneapolis in October 1924, filed as <i>P. graveolens</i> ({sp('MICH 238030', 1988681266)}), which "
+                "MyCoPortal lists as a synonym and Smith & Hesler (1968) treat as a separate species of the complex."),
+              P("Weaver's notes for 10-4-61-P17 hold the only spore measurement on the labels online (TENN-F-054630 has no images): about 8.36 × 4.54 µm, "
+                "a single value from a gill section in KOH with no deposit saved, after a 1966 recalibration that moved it by "
+                "8–9% (first written as 7.7 × 4.2 µm). On iNaturalist, 28 Minnesota observations are identified as "
+                "<i>P. spumosa</i>; none is research grade, and this is the only one whose description, comments or fields "
+                "mention spores or microscopy. GBIF and iNaturalist checked 3 December 2026, MyCoPortal and the labels "
+                "25 December 2026.")]
 
     story += [P("1. Specimen", h2),
               P(f"A cluster in wood-chip mulch under a young cultivated Freeman maple (<i>Acer</i> × <i>freemanii</i>), "
@@ -280,6 +291,10 @@ def main():
                 f"description's 7–9 µm."),
               P(f"<b>Width.</b> {inW} of {s['n']} spores fall within 4–4.5 µm; of the rest, "
                 f"{' and '.join(x for x in wparts if x)}. The mean, {f(sW['mean'])} µm, is inside."),
+              P(f"<b>Minnesota.</b> The only other Minnesota spore size found, on the label of MICH 238347, is about "
+                f"8.36 × 4.54 µm: a single value with no count or range, from a gill section in KOH, after a recalibration "
+                f"that moved it by 8–9%. That is longer than any spore here ({f(sL['max'])} µm at most), within the 7–9 µm "
+                f"of Smith & Hesler's description."),
               P("Together with the field characters (viscid caps, pale yellow young gills, clustered growth in wood-chip mulch, "
                 "a cinnamon-brown print), the spores are consistent with <i>P. spumosa</i>.")]
 
@@ -305,10 +320,11 @@ def main():
         f"Wikimedia Commons, CC BY 4.0. <a href='{COMMONS_100}' color='#9c6d14'>commons.wikimedia.org</a>",
         f"Hadjiyanis J (2026). <i>Fall Flush at Saint John's Arboretum (2026)</i>. Zenodo. "
         f"<a href='https://doi.org/{BOOK_DOI}' color='#9c6d14'>doi:{BOOK_DOI}</a>",
-        f"MICH 238030. <i>Pholiota graveolens</i>, Minneapolis, Hennepin County, Minnesota, October 1924, M. S. Whetstone s. n. "
-        f"University of Michigan Herbarium. <a href='{GBIF_OCC}1988681266' color='#9c6d14'>gbif.org/occurrence/1988681266</a>",
-        f"MICH 238347. <i>Pholiota spumosa</i>, Pelican Township, Crow Wing County, Minnesota, 4 October 1961, M. G. Weaver "
-        f"10-4-61-P17. University of Michigan Herbarium. <a href='{GBIF_OCC}1989208832' color='#9c6d14'>gbif.org/occurrence/1989208832</a>",
+        f"Herbarium specimens, with label images, read 25 December 2026: MIN 725535, MICH 238347 (M. G. Weaver 10-4-61-P17, "
+        f"4 October 1961), MIN 725539 (Weaver 1110, 1964), MIN 725546 (Weaver 1713, 1968), TENN-F-054630 (1995), "
+        f"MIN 956472 (N. H. Nguyen, 2013), NYSM NYSd9253 (M. S. Whetstone, 1911), MICH 238030 (<i>P. graveolens</i>, "
+        f"Whetstone, 1924). GBIF occurrences 2268239567, 1989208832, 2268239571, 2268239929, 1990326699, 2268308494, "
+        f"3414037235, 1988681266: <a href='{GBIF_OCC}2268239567' color='#9c6d14'>gbif.org/occurrence/&lt;number&gt;</a>",
         "MyCoPortal (25 December 2026). <i>Pholiota spumosa</i> and synonyms, Minnesota, United States. "
         "Mycology Collections Portal, mycoportal.org",
         "Smith AH, Hesler LR (1968). <i>The North American Species of Pholiota</i>. Hafner, New York. Species 172, "
