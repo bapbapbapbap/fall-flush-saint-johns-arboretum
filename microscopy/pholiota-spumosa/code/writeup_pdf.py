@@ -31,6 +31,7 @@ BOOK_DOI = "10.5281/zenodo.24735471"
 DOI = "10.5281/zenodo.24811123"   # this paper, all versions: always resolves to the newest
 REPO = "https://github.com/bapbapbapbap/fall-flush-saint-johns-arboretum/tree/main/microscopy/pholiota-spumosa"
 OBS, OBS2 = 412858244, 413245827
+GBIF_OCC = "https://www.gbif.org/occurrence/"
 COMMONS_100 = ("https://commons.wikimedia.org/wiki/File:Pholiota_spumosa_spores%2C_100x_oil%2C_Collegeville_MN%2C_"
                "2026-12-03_%28iNaturalist_photo_771080548%29.jpg")
 FN, OBJ, RING_PX, RING_SD, RING_N = 20, 100, 8869.0, 2.1, 167
@@ -140,8 +141,8 @@ def main():
                     f"They are consistent with published <i>P. spumosa</i>: {every_len} "
                     f"length falls within the 5.5–8 µm that Smith & Hesler (1968) give for most American herbarium "
                     f"collections under the name, and {inW} of {s['n']} widths within their 4–4.5 µm. "
-                    f"GBIF holds no Stearns County record of the species, and this is the only Minnesota iNaturalist "
-                    f"observation of it whose record mentions spores or microscopy (both checked 3 December 2026).", box)]],
+                    f"Neither GBIF nor MyCoPortal holds a Stearns County record of the species, and this is the only "
+                    f"Minnesota iNaturalist observation of it whose record mentions spores or microscopy.", box)]],
                 colWidths=[6.9 * inch])
     res.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), HexColor('#f1ede4')), ("LEFTPADDING", (0, 0), (-1, -1), 10),
                              ("RIGHTPADDING", (0, 0), (-1, -1), 10), ("TOPPADDING", (0, 0), (-1, -1), 8),
@@ -154,9 +155,15 @@ def main():
     # MIN 956472, Carlton Co., 2013; NYSM NYSd9253, no locality).
     story += [P("Records in Minnesota", h2),
               P("GBIF lists seven herbarium specimens of <i>P. spumosa</i> from Minnesota: six collected 1961–2013 "
-                "in Crow Wing, Beltrami and Carlton counties, and one with no date or county. None is recorded from Stearns County. On iNaturalist, 28 Minnesota observations are "
+                "in Crow Wing, Beltrami and Carlton counties, and one with no date or county. None is recorded from Stearns County. "
+                f"MyCoPortal, searched with synonyms, lists two Minnesota specimens: one of those seven (MICH 238347, Crow Wing "
+                f"County, 1961; <a href='{GBIF_OCC}1989208832' color='#9c6d14'>gbif.org/occurrence/1989208832</a>) and a "
+                f"1924 Minneapolis collection filed as <i>P. graveolens</i> (MICH 238030; "
+                f"<a href='{GBIF_OCC}1988681266' color='#9c6d14'>gbif.org/occurrence/1988681266</a>), which MyCoPortal lists as "
+                "a synonym and Smith & Hesler (1968) treat as a separate species of the complex. Neither is from Stearns County. "
+                "On iNaturalist, 28 Minnesota observations are "
                 "identified as <i>P. spumosa</i>; none is research grade, and this is the only one whose description, comments "
-                "or fields mention spores or microscopy. Both checked 3 December 2026.")]
+                "or fields mention spores or microscopy. GBIF and iNaturalist checked 3 December 2026, MyCoPortal 25 December 2026.")]
 
     story += [P("1. Specimen", h2),
               P(f"A cluster in wood-chip mulch under a young cultivated Freeman maple (<i>Acer</i> × <i>freemanii</i>), "
@@ -298,10 +305,16 @@ def main():
         f"Wikimedia Commons, CC BY 4.0. <a href='{COMMONS_100}' color='#9c6d14'>commons.wikimedia.org</a>",
         f"Hadjiyanis J (2026). <i>Fall Flush at Saint John's Arboretum (2026)</i>. Zenodo. "
         f"<a href='https://doi.org/{BOOK_DOI}' color='#9c6d14'>doi:{BOOK_DOI}</a>",
+        f"MICH 238030. <i>Pholiota graveolens</i>, Minneapolis, Hennepin County, Minnesota, October 1924, M. S. Whetstone s. n. "
+        f"University of Michigan Herbarium. <a href='{GBIF_OCC}1988681266' color='#9c6d14'>gbif.org/occurrence/1988681266</a>",
+        f"MICH 238347. <i>Pholiota spumosa</i>, Pelican Township, Crow Wing County, Minnesota, 4 October 1961, M. G. Weaver "
+        f"10-4-61-P17. University of Michigan Herbarium. <a href='{GBIF_OCC}1989208832' color='#9c6d14'>gbif.org/occurrence/1989208832</a>",
+        "MyCoPortal (25 December 2026). <i>Pholiota spumosa</i> and synonyms, Minnesota, United States. "
+        "Mycology Collections Portal, mycoportal.org",
         "Smith AH, Hesler LR (1968). <i>The North American Species of Pholiota</i>. Hafner, New York. Species 172, "
         "<i>Pholiota spumosa</i>. Online edition: mykoweb.com/Pholiota")]
 
-    story += [P("Appendix: earlier measurements of the same print", h2),
+    story += [KeepTogether([P("Appendix: earlier measurements of the same print", h2),
               P(f"<b>40× dry pilot.</b> Print spores mounted dry, 40× / 0.65 objective, "
                 f"n = {len(Lp)}: {f(Lp.mean())} × {f(Wp.mean())} µm. A dry mount shifts the apparent spore edge, and three spores "
                 f"are too few for a reliable mean; not used.", small),
@@ -311,7 +324,7 @@ def main():
                 f"and 15 did not. Per-spore differences average {np.mean(dL):+.2f} µm (length) and {np.mean(dW):+.2f} µm "
                 f"(width), mostly from the field-stop fit, which reads 0.5% wider on the full frame. For the {npair} spores "
                 f"measured on both, the 30%/70% edge band narrows from {bL_old:.2f} to {bL_new:.2f} µm (length) and "
-                f"{bW_old:.2f} to {bW_new:.2f} µm (width).", small)]
+                f"{bW_old:.2f} to {bW_new:.2f} µm (width).", small)])]
 
     def page(c, doc):
         c.saveState()
